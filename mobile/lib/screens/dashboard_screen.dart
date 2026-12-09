@@ -1,0 +1,321 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../core/api_client.dart';
+import '../core/models.dart';
+import '../core/session.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common.dart';
+import 'add_transaction_screen.dart';
+import 'profile_screen.dart';
+
+/// Live dashboard (FR-06): balance, this month's totals, days to salary, latest transactions.
+/// Health Score (Module 6), Safe-to-Spend (Module 7) and bills (Step B.1) show "coming soon".
+class DashboardScreen extends StatefulWidget {
+  const DashboardScreen({super.key, required this.onSimulate, required this.onChanged, required this.refreshTick});
+
+  final VoidCallback onSimulate;
+  final VoidCallback onChanged; // tells the shell that data changed (other tabs reload)
+  final int refreshTick;
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  WalletSummary? _summary;
+  List<TxItem> _recent = [];
+  String? _error;
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(DashboardScreen old) {
+    super.didUpdateWidget(old);
+    if (old.refreshTick != widget.refreshTick) _load();
+  }
+
+  Future<void> _load() async {
+    final api = context.read<Session>().api;
+    try {
+      final results = await Future.wait([
+        api.get('/wallet/summary'),
+        api.get('/transactions', query: {'page_size': '3'}),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _summary = WalletSummary.fromJson(results[0] as Map<String, dynamic>);
+        _recent = ((results[1] as Map)['items'] as List)
+            .map((e) => TxItem.fromJson(e as Map<String, dynamic>))
+            .toList();
+        _error = null;
+      });
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _add(bool income) async {
+    final saved = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => AddTransactionScreen(income: income)));
+    if (saved == true) widget.onChanged();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final user = context.watch<Session>().user;
+    final s = _summary;
+    final hour = DateTime.now().hour;
+    final greeting = hour < 12 ? 'Good morning,' : (hour < 17 ? 'Good afternoon,' : 'Good evening,');
+
+    return SafeArea(
+      child: RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          children: [
+            Row(
+              children: [
+                InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: () async {
+                    final changed = await Navigator.of(context)
+                        .push<bool>(MaterialPageRoute(builder: (_) => const ProfileScreen()));
+                    if (changed == true) widget.onChanged();
+                  },
+                  child: CircleAvatar(
+                    radius: 22,
+                    backgroundColor: const Color(0xFFCCEDE8),
+                    child: Text(user?.initials ?? '?',
+                        style: const TextStyle(color: Color(0xFF0F5F58), fontWeight: FontWeight.w700)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(greeting, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                      Text(user?.fullName.split(' ').first ?? '',
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            if (_error != null)
+              AppCard(
+                color: const Color(0xFFFEF2F2),
+                child: Row(children: [
+                  const Icon(Icons.cloud_off, color: AppColors.red),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(_error!)),
+                  TextButton(onPressed: _load, child: const Text('Retry')),
+                ]),
+              ),
+            if (_loading && s == null)
+              const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator())),
+            if (s != null) ...[
+              AppCard(
+                color: AppColors.dark,
+                radius: 22,
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Wallet balance', style: TextStyle(fontSize: 13, color: AppColors.onDarkMuted)),
+                    const SizedBox(height: 4),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(formatMoney(s.balance), style: AppTheme.heading(34, color: Colors.white)),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _DarkTile(
+                            label: 'Safe-to-Spend',
+                            value: s.safeToSpend == null ? 'Module 7' : formatMoney(s.safeToSpend!),
+                            valueColor: AppColors.accent,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _DarkTile(
+                            label: 'Next salary',
+                            value: s.daysToSalary == null
+                                ? 'Not set'
+                                : s.daysToSalary == 0
+                                    ? 'Today'
+                                    : 'in ${s.daysToSalary} day${s.daysToSalary == 1 ? '' : 's'}',
+                            valueColor: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(child: _MonthTile(label: 'In this month', value: formatMoney(s.monthIncome), color: const Color(0xFF15803D))),
+                  const SizedBox(width: 10),
+                  Expanded(child: _MonthTile(label: 'Out this month', value: formatMoney(s.monthExpense), color: AppColors.text)),
+                ],
+              ),
+            ],
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(child: _QuickAction(icon: Icons.add, label: 'Add income', onTap: () => _add(true))),
+                const SizedBox(width: 10),
+                Expanded(child: _QuickAction(icon: Icons.remove, label: 'Add expense', onTap: () => _add(false))),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _QuickAction(
+                      icon: Icons.task_alt, label: 'Can I buy it?', primary: true, onTap: widget.onSimulate),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            AppCard(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Latest activity', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 6),
+                  if (_recent.isEmpty && !_loading)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      child: Text('No transactions yet. Add your income first.',
+                          style: TextStyle(color: AppColors.muted)),
+                    ),
+                  for (final t in _recent)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: InitialAvatar(t.isIncome ? '+' : (t.category?.name ?? 'O')[0],
+                          fg: CategoryStyle.of(t.isIncome ? 'Income' : t.category?.name ?? 'Other').fg,
+                          bg: CategoryStyle.of(t.isIncome ? 'Income' : t.category?.name ?? 'Other').bg),
+                      title: Text(t.merchant, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      subtitle: Text(t.isIncome ? 'Income' : t.category?.name ?? ''),
+                      trailing: Text(formatMoney(t.amount, withSign: true, negative: !t.isIncome),
+                          style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: t.isIncome ? const Color(0xFF15803D) : AppColors.text)),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            const AppCard(
+              child: Row(
+                children: [
+                  Icon(Icons.speed, color: AppColors.primary, size: 32),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Text('Spending Health Score and bill reminders unlock in the next modules.',
+                        style: TextStyle(color: AppColors.muted)),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DarkTile extends StatelessWidget {
+  const _DarkTile({required this.label, required this.value, required this.valueColor});
+  final String label;
+  final String value;
+  final Color valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(color: AppColors.darkCard, borderRadius: BorderRadius.circular(14)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: const TextStyle(fontSize: 12, color: AppColors.onDarkMuted)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: valueColor)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MonthTile extends StatelessWidget {
+  const _MonthTile({required this.label, required this.value, required this.color});
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      radius: 16,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: color)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({required this.icon, required this.label, required this.onTap, this.primary = false});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = primary ? Colors.white : AppColors.text;
+    return Material(
+      color: primary ? AppColors.primary : Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+          child: Column(
+            children: [
+              Icon(icon, color: primary ? Colors.white : AppColors.primary),
+              const SizedBox(height: 6),
+              Text(label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: fg)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

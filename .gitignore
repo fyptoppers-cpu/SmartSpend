@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ML data / large model binaries (CLAUDE.md §5)
+ml/data/raw/
+*.pt
+*.bin
+*.safetensors
+
+# Source spec documents (keep private)
+docs/source/
+
+# Flutter (mobile/.gitignore covers the rest)
+mobile/build/
+mobile/.dart_tool/
+
+# OS / editor
+.DS_Store
+Thumbs.db

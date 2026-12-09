@@ -1,0 +1,98 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import 'api_client.dart';
+import 'models.dart';
+
+enum SessionStatus { loading, signedOut, signedIn }
+
+/// Holds the logged-in user and the JWT (stored in the Android Keystore via
+/// flutter_secure_storage, SRDS Fig 5.4). Logout = forget the token.
+class Session extends ChangeNotifier {
+  Session() {
+    api = ApiClient(tokenProvider: () => _token, onUnauthorized: _expire);
+  }
+
+  static const _tokenKey = 'smartspend_token';
+  final _storage = const FlutterSecureStorage();
+  late final ApiClient api;
+
+  String? _token;
+  AppUser? user;
+  SessionStatus status = SessionStatus.loading;
+  String? notice; // e.g. "Session expired" shown once on the login screen
+
+  bool get isAdmin => user?.role == 'ADMIN';
+
+  Future<void> restore() async {
+    try {
+      _token = await _storage.read(key: _tokenKey);
+    } catch (_) {
+      _token = null;
+    }
+    if (_token == null) {
+      _set(SessionStatus.signedOut);
+      return;
+    }
+    try {
+      await refreshUser();
+      _set(SessionStatus.signedIn);
+    } on ApiException catch (e) {
+      if (e.status == 0) {
+        // server unreachable: keep the stored token so a later restart can still restore it
+        notice = e.message;
+        _token = null;
+      } else {
+        await _clear(); // token expired / user suspended
+      }
+      _set(SessionStatus.signedOut);
+    }
+  }
+
+  Future<void> refreshUser() async {
+    user = AppUser.fromJson(await api.get('/auth/me'));
+    notifyListeners();
+  }
+
+  Future<void> login(String email, String password) async {
+    final res = await api.post('/auth/login', {'email': email, 'password': password});
+    await _accept(res);
+  }
+
+  Future<void> register(String name, String email, String password) async {
+    final res = await api.post('/auth/register', {'full_name': name, 'email': email, 'password': password});
+    await _accept(res);
+  }
+
+  Future<void> logout() async {
+    await _clear();
+    _set(SessionStatus.signedOut);
+  }
+
+  Future<void> _accept(dynamic res) async {
+    _token = res['access_token'] as String;
+    await _storage.write(key: _tokenKey, value: _token);
+    user = AppUser.fromJson(res['user'] as Map<String, dynamic>);
+    notice = null;
+    _set(SessionStatus.signedIn);
+  }
+
+  void _expire() {
+    notice = 'Your session expired. Please log in again.';
+    _clear();
+    _set(SessionStatus.signedOut);
+  }
+
+  Future<void> _clear() async {
+    _token = null;
+    user = null;
+    try {
+      await _storage.delete(key: _tokenKey);
+    } catch (_) {}
+  }
+
+  void _set(SessionStatus s) {
+    status = s;
+    notifyListeners();
+  }
+}

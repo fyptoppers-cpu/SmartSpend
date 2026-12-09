@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+email-validator
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+alembic
+bcrypt
+PyJWT
+tzdata
+scikit-learn
+joblib
+pytest
+httpx
