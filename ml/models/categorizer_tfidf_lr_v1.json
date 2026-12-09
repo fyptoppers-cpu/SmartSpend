@@ -1,0 +1,23 @@
+{
+  "model_name": "tfidf_lr_v1",
+  "classes": [
+    "Food",
+    "Transport",
+    "Shopping",
+    "Bills",
+    "Education"
+  ],
+  "threshold": 0.7,
+  "C": 10.0,
+  "trained_at": "2026-12-09T15:49:47+00:00",
+  "sklearn": "1.9.1",
+  "python": "3.11.9",
+  "test_sha256": "3e1c910807a3ae957084e861d9fda6e1d367840e7b71f2c229bf0faa41aa70cb",
+  "test_metrics": {
+    "accuracy": 0.48333333333333334,
+    "precision_macro": 0.602464524271247,
+    "recall_macro": 0.4833333333333333,
+    "f1_macro": 0.5117526056705992
+  },
+  "beats_baselines": true
+}

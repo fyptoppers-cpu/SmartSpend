@@ -14,6 +14,7 @@ class Session extends ChangeNotifier {
   }
 
   static const _tokenKey = 'smartspend_token';
+  static const _serverKey = 'smartspend_server_url';
   final _storage = const FlutterSecureStorage();
   late final ApiClient api;
 
@@ -24,7 +25,23 @@ class Session extends ChangeNotifier {
 
   bool get isAdmin => user?.role == 'ADMIN';
 
+  String get serverUrl => api.baseUrl;
+
+  /// Saves the backend address on the phone. [url] must already be normalized.
+  Future<void> setServerUrl(String url) async {
+    api.baseUrl = url;
+    notice = null;
+    try {
+      await _storage.write(key: _serverKey, value: url);
+    } catch (_) {}
+    notifyListeners();
+  }
+
   Future<void> restore() async {
+    try {
+      final saved = normalizeServerUrl(await _storage.read(key: _serverKey));
+      if (saved != null) api.baseUrl = saved;
+    } catch (_) {}
     try {
       _token = await _storage.read(key: _tokenKey);
     } catch (_) {

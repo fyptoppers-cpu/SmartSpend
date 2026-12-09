@@ -5,6 +5,7 @@ import '../core/api_client.dart';
 import '../core/session.dart';
 import '../core/validators.dart';
 import '../theme/app_theme.dart';
+import 'server_dialog.dart';
 
 /// Login (FR-02, FR-14) and Register (FR-01). One file, two screens.
 class AuthScreen extends StatefulWidget {
@@ -68,7 +69,7 @@ class _AuthScreenState extends State<AuthScreen> {
     final notice = context.watch<Session>().notice;
     final title = widget.register ? 'Create account' : 'Welcome back';
     return Scaffold(
-      appBar: AppBar(backgroundColor: AppColors.bg),
+      appBar: AppBar(backgroundColor: AppColors.bg, actions: const [ServerSettingsButton()]),
       body: SafeArea(
         child: Form(
           key: _form,

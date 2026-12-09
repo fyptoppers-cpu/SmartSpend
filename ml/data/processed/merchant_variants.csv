@@ -1,0 +1,1693 @@
+text,label,group,base_merchant,split
+IBFT FKC,Food,0,KFC,val
+IBFT KFC PVT LTD,Food,0,KFC,val
+KFC,Food,0,KFC,val
+KFC (PVT) LTD,Food,0,KFC,val
+KFC *2584,Food,0,KFC,val
+KFC *3547 (VPT) LTD,Food,0,KFC,val
+KFC *5554,Food,0,KFC,val
+KFC Karachi,Food,0,KFC,val
+Kfc *7201,Food,0,KFC,val
+Kfc RWP,Food,0,KFC,val
+PAY* KFC (PVT) LTD,Food,0,KFC,val
+POS kfc RWP,Food,0,KFC,val
+IBFT McDonnald's,Food,1,McDonald's,train
+MCDONALD'S 2*796,Food,1,McDonald's,train
+McDnald's PK,Food,1,McDonald's,train
+McDonaald's,Food,1,McDonald's,train
+McDonald's,Food,1,McDonald's,train
+McDonald's (PVT) LTD,Food,1,McDonald's,train
+McDonald's *2084 (PVT) LTD,Food,1,McDonald's,train
+McDonald's *7216,Food,1,McDonald's,train
+McDonald's LHR,Food,1,McDonald's,train
+McDonalds Branch Lahore,Food,1,McDonald's,train
+Mcdnld'S,Food,1,McDonald's,train
+PAY* McDnld's *6930,Food,1,McDonald's,train
+HARDEE'S,Food,2,Hardee's,train
+Hardee'S *7304,Food,2,Hardee's,train
+Hardee's,Food,2,Hardee's,train
+Hardee's *5342 RWP,Food,2,Hardee's,train
+Hardee's *8433 LHR,Food,2,Hardee's,train
+Harrdee's PVT LTD,Food,2,Hardee's,train
+Hrd's,Food,2,Hardee's,train
+Hrd's Branch,Food,2,Hardee's,train
+PAY Hardee's,Food,2,Hardee's,train
+PAY* HARDEE'S *3103,Food,2,Hardee's,train
+hardee's pvt ltd *6947,Food,2,Hardee's,train
+hrds,Food,2,Hardee's,train
+CARD Pzz Hut *7669,Food,3,Pizza Hut,test
+IBFT PZZA HUT,Food,3,Pizza Hut,test
+IBFT Pizzza Hut Gulberg,Food,3,Pizza Hut,test
+PIZZA HUT,Food,3,Pizza Hut,test
+POS Pizza Hut *7735 POS,Food,3,Pizza Hut,test
+Pizza Hut,Food,3,Pizza Hut,test
+Pizza Hut KHI,Food,3,Pizza Hut,test
+Pizzza Hut *3167,Food,3,Pizza Hut,test
+Pziza Hut Dha,Food,3,Pizza Hut,test
+Pzz Hut,Food,3,Pizza Hut,test
+Pzz Hut *8397,Food,3,Pizza Hut,test
+pizza hut,Food,3,Pizza Hut,test
+CARD Domino's Pizza *4006 FSD,Food,4,Domino's Pizza,val
+DMN'S PZZA,Food,4,Domino's Pizza,val
+DOOMINO'S PIZZA POS,Food,4,Domino's Pizza,val
+Domin'os Pizza *8973,Food,4,Domino's Pizza,val
+Domino'S Pizza,Food,4,Domino's Pizza,val
+Domino'S Pizza Islamabad,Food,4,Domino's Pizza,val
+Domino's Pizza,Food,4,Domino's Pizza,val
+Domino's Pizza LHR *3697,Food,4,Domino's Pizza,val
+Domino's Pizza RWP,Food,4,Domino's Pizza,val
+POS Domino's Pizza,Food,4,Domino's Pizza,val
+POS Domino's Pzz KHI,Food,4,Domino's Pizza,val
+domino's pizza *8454,Food,4,Domino's Pizza,val
+IBFT sbwy,Food,5,Subway,train
+SUBWAY KHI Branch,Food,5,Subway,train
+Sbwy,Food,5,Subway,train
+Sbyw,Food,5,Subway,train
+Subway,Food,5,Subway,train
+Subway *5915 Lahore,Food,5,Subway,train
+Subway *9900,Food,5,Subway,train
+Subway PV LTD,Food,5,Subway,train
+SubwayD HA,Food,5,Subway,train
+Suway,Food,5,Subway,train
+pos subway,Food,5,Subway,train
+subway FSD,Food,5,Subway,train
+CARD Chzs,Food,6,Cheezious,train
+CRAD Cheezious ISB,Food,6,Cheezious,train
+Cheezious,Food,6,Cheezious,train
+Cheezious Islamabad (PV) LTD,Food,6,Cheezious,train
+Cheezious Online DHA *8007,Food,6,Cheezious,train
+Cheeziousmux,Food,6,Cheezious,train
+Cheezius,Food,6,Cheezious,train
+IBFT CHEEZIOUS,Food,6,Cheezious,train
+PAY* Cheeizous,Food,6,Cheezious,train
+PAY* cheezious,Food,6,Cheezious,train
+cheezious,Food,6,Cheezious,train
+cheezious *2512 branch,Food,6,Cheezious,train
+IBFT Savour Foods Lahore,Food,7,Savour Foods,train
+PAY* Savour Foods LHR,Food,7,Savour Foods,train
+SVR FOODS *5173,Food,7,Savour Foods,train
+Savour FFds,Food,7,Savour Foods,train
+Savour FFoods PK,Food,7,Savour Foods,train
+Savour Fds,Food,7,Savour Foods,train
+Savour Foods,Food,7,Savour Foods,train
+Savour Foods *1634,Food,7,Savour Foods,train
+Savour Foods *9821,Food,7,Savour Foods,train
+Savour Foods FSD *2137 PK,Food,7,Savour Foods,train
+Savour Foods PK *3608 DHA,Food,7,Savour Foods,train
+savour foods,Food,7,Savour Foods,train
+CARD Kababjees *4501,Food,8,Kababjees,train
+Kababejes (PVT) LTD,Food,8,Kababjees,train
+Kababjeees *3851,Food,8,Kababjees,train
+Kababjees,Food,8,Kababjees,train
+Kababjees  Fsd,Food,8,Kababjees,train
+Kababjees *6279,Food,8,Kababjees,train
+Kababjees LHR,Food,8,Kababjees,train
+Kbbjs Branch,Food,8,Kababjees,train
+Kbbjs PK,Food,8,Kababjees,train
+Kbbjs PK *5700,Food,8,Kababjees,train
+POS Kabbjees Gulberg,Food,8,Kababjees,train
+kababjees branch RWP,Food,8,Kababjees,train
+BUNDU KHAN *5082,Food,9,Bundu Khan,train
+Bundu Khan,Food,9,Bundu Khan,train
+Bundu Khan Branch FSD,Food,9,Bundu Khan,train
+Bundu Khan DHA,Food,9,Bundu Khan,train
+Bundu Khan Lahore,Food,9,Bundu Khan,train
+Bundu Khan MUX PK,Food,9,Bundu Khan,train
+Bundu Khna *5499 DHA,Food,9,Bundu Khan,train
+CARD Bundu  Khan,Food,9,Bundu Khan,train
+CARD Bundu Khan,Food,9,Bundu Khan,train
+CARD Bundu Khan *3607,Food,9,Bundu Khan,train
+Card Bundu Khan *4185,Food,9,Bundu Khan,train
+POS Bundu Kahn *3417,Food,9,Bundu Khan,train
+PAY* Student Biryani *8999,Food,10,Student Biryani,train
+POS Stdnt Biryani,Food,10,Student Biryani,train
+POS Student Biryani Islamabad *9751,Food,10,Student Biryani,train
+POS Student Bryn,Food,10,Student Biryani,train
+STUDENNT BIRYANI PEW,Food,10,Student Biryani,train
+Student Biryani,Food,10,Student Biryani,train
+Student Biryani PEW,Food,10,Student Biryani,train
+Student Biryani POS,Food,10,Student Biryani,train
+Student Bryn POS,Food,10,Student Biryani,train
+student biryani,Food,10,Student Biryani,train
+student biryani *6763,Food,10,Student Biryani,train
+student biryani *7624,Food,10,Student Biryani,train
+CARD OPTP,Food,11,OPTP,test
+IBFT OPTP *3977 LHR,Food,11,OPTP,test
+IBFT OPTP *7906,Food,11,OPTP,test
+OPTP,Food,11,OPTP,test
+OPTP ISB,Food,11,OPTP,test
+OPTP Online,Food,11,OPTP,test
+OPTP POS MUX,Food,11,OPTP,test
+Optp PVT LTD,Food,11,OPTP,test
+Otp,Food,11,OPTP,test
+PAY* OPTP Online,Food,11,OPTP,test
+POS OPTP Islamabad,Food,11,OPTP,test
+Pos Otp,Food,11,OPTP,test
+CARD Johnny & Jugnu,Food,12,Johnny & Jugnu,train
+IBFT Johnny&  Jugnu,Food,12,Johnny & Jugnu,train
+Jhnny & Jugnu *6325,Food,12,Johnny & Jugnu,train
+Johnn & Jugnu POS,Food,12,Johnny & Jugnu,train
+Johnny & JJugnu,Food,12,Johnny & Jugnu,train
+Johnny & Jgn,Food,12,Johnny & Jugnu,train
+Johnny & Jgn *7071,Food,12,Johnny & Jugnu,train
+Johnny & Jugnu,Food,12,Johnny & Jugnu,train
+Johnny & Jugnu POS,Food,12,Johnny & Jugnu,train
+PAY* Johnny & Jugnu *2245 KHI,Food,12,Johnny & Jugnu,train
+POS Johnny & Jugnu Online,Food,12,Johnny & Jugnu,train
+johnny & jugnu *2729,Food,12,Johnny & Jugnu,train
+CARD Ranchers Lahore *1282,Food,13,Ranchers,train
+IBFT Ranchers PK,Food,13,Ranchers,train
+POS Ranchers (PVT) LTD,Food,13,Ranchers,train
+Rancchers Islamabad,Food,13,Ranchers,train
+Rancers,Food,13,Ranchers,train
+Ranchers,Food,13,Ranchers,train
+Ranchers (PVT) LTD,Food,13,Ranchers,train
+Ranchers *4475,Food,13,Ranchers,train
+Ranchers *9698,Food,13,Ranchers,train
+Ranchers Dha Online,Food,13,Ranchers,train
+Rnchrs (PVT) LTD,Food,13,Ranchers,train
+Rnhrs,Food,13,Ranchers,train
+HOWDY *1878,Food,14,Howdy,train
+Howdy,Food,14,Howdy,train
+Howdy *9595 Online,Food,14,Howdy,train
+Howdy ISB PK,Food,14,Howdy,train
+Howdy KIH *5658,Food,14,Howdy,train
+Howdy POS,Food,14,Howdy,train
+Howdy RWP,Food,14,Howdy,train
+Howyd,Food,14,Howdy,train
+IBFT Howdy,Food,14,Howdy,train
+PAY* Howdy,Food,14,Howdy,train
+PAY* Howdy *6582,Food,14,Howdy,train
+POS Howdy,Food,14,Howdy,train
+CARD salt'n pepper Lahore,Food,15,Salt'n Pepper,test
+IBFT Salt'n Pepper,Food,15,Salt'n Pepper,test
+PAY* SLT'N PEPPER,Food,15,Salt'n Pepper,test
+PAY* Salt'n Pepper,Food,15,Salt'n Pepper,test
+PAY* Salt'n Pepper *9561,Food,15,Salt'n Pepper,test
+POS Salt'n Pepper SFD,Food,15,Salt'n Pepper,test
+SAL'TN PEPPER,Food,15,Salt'n Pepper,test
+Sallt'n Pepper *4824,Food,15,Salt'n Pepper,test
+Salt'n Pepper,Food,15,Salt'n Pepper,test
+Salt'n Pepper *8025 PK,Food,15,Salt'n Pepper,test
+Salt'n Pepper KHI,Food,15,Salt'n Pepper,test
+salt'n pepper DHA,Food,15,Salt'n Pepper,test
+Mnl Branch,Food,16,Monal,train
+Monal,Food,16,Monal,train
+Monal *6700,Food,16,Monal,train
+Monal *8141 Branch Lahore,Food,16,Monal,train
+Monal *9502,Food,16,Monal,train
+Monal FSD,Food,16,Monal,train
+Monal POS,Food,16,Monal,train
+Monnal *9847,Food,16,Monal,train
+PAY* Mnl PVT LTD,Food,16,Monal,train
+POS Mln,Food,16,Monal,train
+POS Monal Branch,Food,16,Monal,train
+monal *1653,Food,16,Monal,train
+CARD Gloria Jean's Coffees PVT LTD,Food,17,Gloria Jean's Coffees,val
+GLORIA JEAN'S COFFFEES,Food,17,Gloria Jean's Coffees,val
+GLR JEAN'S COFFEES *2858,Food,17,Gloria Jean's Coffees,val
+Gloria Jean's Coffees,Food,17,Gloria Jean's Coffees,val
+Gloria Jean's Coffees Karachi *3369,Food,17,Gloria Jean's Coffees,val
+Gloria Jean's Coffees POS,Food,17,Gloria Jean's Coffees,val
+Gloria Jn's Cofees,Food,17,Gloria Jean's Coffees,val
+Gloria Jn's Coffees,Food,17,Gloria Jean's Coffees,val
+GloriaJean'S Coffees *4920,Food,17,Gloria Jean's Coffees,val
+POS Gloria Jean's Coffees *1601 POS,Food,17,Gloria Jean's Coffees,val
+POS Gloriaa Jean's Coffees *4335,Food,17,Gloria Jean's Coffees,val
+card gloria jean's coffees,Food,17,Gloria Jean's Coffees,val
+CARD TIM HORTONS,Food,18,Tim Hortons,train
+CARD Tim Hortons,Food,18,Tim Hortons,train
+CARD Tim Hortons *4090,Food,18,Tim Hortons,train
+IBFT Tim Hortons *9318,Food,18,Tim Hortons,train
+Ibft Tim Hortons,Food,18,Tim Hortons,train
+POS Tim Hortons,Food,18,Tim Hortons,train
+Tim Horons *3492,Food,18,Tim Hortons,train
+Tim Hortons,Food,18,Tim Hortons,train
+Tim Hortons Islamabad,Food,18,Tim Hortons,train
+Tim Hortons Krch,Food,18,Tim Hortons,train
+Tim Hrtns *6446,Food,18,Tim Hortons,train
+Tim Hrtns RWP *1715,Food,18,Tim Hortons,train
+Btlrs Chocolate Cafe,Food,19,Butlers Chocolate Cafe,train
+Buters Chclt Cafe,Food,19,Butlers Chocolate Cafe,train
+Butlers Chclt Cafe,Food,19,Butlers Chocolate Cafe,train
+Butlers Chcoolate Cafe,Food,19,Butlers Chocolate Cafe,train
+Butlers Chocolate Cafe,Food,19,Butlers Chocolate Cafe,train
+Butlers Chocolate Cafe *5342,Food,19,Butlers Chocolate Cafe,train
+Butlers Chocolate Cafe *7717 ISB,Food,19,Butlers Chocolate Cafe,train
+Butlers Chocolate Cafe PVT LTD,Food,19,Butlers Chocolate Cafe,train
+CARD Butler sChocolate Cafe Islamabad,Food,19,Butlers Chocolate Cafe,train
+CARD Butlers Chocolate Cafe *2646,Food,19,Butlers Chocolate Cafe,train
+IBFT Butlers Chocolate Cafe *9864,Food,19,Butlers Chocolate Cafe,train
+PAY* Butlers Chocolate Cafe POS,Food,19,Butlers Chocolate Cafe,train
+Buregr Lab Lahore *5161,Food,20,Burger Lab,train
+Burge Lab *5949,Food,20,Burger Lab,train
+Burger Lab,Food,20,Burger Lab,train
+Burger Lab *1803 Online,Food,20,Burger Lab,train
+Burger Lab *8916,Food,20,Burger Lab,train
+Burger Lab Mux,Food,20,Burger Lab,train
+Burger Lab PEW,Food,20,Burger Lab,train
+Burger Lab PVT TD,Food,20,Burger Lab,train
+Burger LabRWP,Food,20,Burger Lab,train
+PAY* Burger Lab Online,Food,20,Burger Lab,train
+POS Burger LLab LHR,Food,20,Burger Lab,train
+POS Burger Lab Branch,Food,20,Burger Lab,train
+Ho n Spicy PVT LTD,Food,21,Hot n Spicy,val
+Hot N Spicy Islamabad *6374,Food,21,Hot n Spicy,val
+Hot N Spicy Mux POS,Food,21,Hot n Spicy,val
+Hot n Spicy,Food,21,Hot n Spicy,val
+Hot n Spicy *7038,Food,21,Hot n Spicy,val
+Hot n Spicy ISB,Food,21,Hot n Spicy,val
+Hot n Spicy Online,Food,21,Hot n Spicy,val
+Hot nSpicy PK,Food,21,Hot n Spicy,val
+IBFT Hot n Sppicy PVT LTD,Food,21,Hot n Spicy,val
+PAY* Hot n Spicy,Food,21,Hot n Spicy,val
+POS Hot n Spicy *6977,Food,21,Hot n Spicy,val
+POS Hot n Spiy *7464,Food,21,Hot n Spicy,val
+JALAL SONS LAHORE,Food,22,Jalal Sons,train
+Jalal Snos (PVT) LTD,Food,22,Jalal Sons,train
+Jalal Sons,Food,22,Jalal Sons,train
+Jalal Sons *9850 POS,Food,22,Jalal Sons,train
+Jalal Sons KHI Branch,Food,22,Jalal Sons,train
+Jallal Sons,Food,22,Jalal Sons,train
+Jlal Sons,Food,22,Jalal Sons,train
+Jlal Sons LHR,Food,22,Jalal Sons,train
+PAY* JALAL SONS,Food,22,Jalal Sons,train
+POS Jalal Soons Lahore,Food,22,Jalal Sons,train
+jalal sons,Food,22,Jalal Sons,train
+jalal sons *7070 (pvt) ltd,Food,22,Jalal Sons,train
+IBFT Imtiaz Super Market LHR,Food,23,Imtiaz Super Market,train
+Imtaz Super Market,Food,23,Imtiaz Super Market,train
+Imtiaz Super Maarket,Food,23,Imtiaz Super Market,train
+Imtiaz Super Market,Food,23,Imtiaz Super Market,train
+Imtiaz Super Market Karachi,Food,23,Imtiaz Super Market,train
+Imtiaz Super Market LHR,Food,23,Imtiaz Super Market,train
+Imtiaz Super Market PVT LTD,Food,23,Imtiaz Super Market,train
+PAY* Imtiaz Super Market,Food,23,Imtiaz Super Market,train
+POS Imtiaz Super Market Gulberg,Food,23,Imtiaz Super Market,train
+POS Imtiaz Super Market ISB PK,Food,23,Imtiaz Super Market,train
+POS Imtiaz Super Market POS,Food,23,Imtiaz Super Market,train
+imtiaz super mrkt dha,Food,23,Imtiaz Super Market,train
+A-Fth,Food,24,Al-Fatah,train
+A-lFatah *6277,Food,24,Al-Fatah,train
+Al-Fatah,Food,24,Al-Fatah,train
+Al-Fatah MUX *8430,Food,24,Al-Fatah,train
+Al-Fath *2557,Food,24,Al-Fatah,train
+Al-aFtah,Food,24,Al-Fatah,train
+Al-aFtah Branch,Food,24,Al-Fatah,train
+CARD Al-Fth,Food,24,Al-Fatah,train
+CARD al-fatah *2768,Food,24,Al-Fatah,train
+IBFT Al-Fatah Fsd,Food,24,Al-Fatah,train
+POS AL-FATAH,Food,24,Al-Fatah,train
+al-fth *4522,Food,24,Al-Fatah,train
+CARD Carreforu,Food,25,Carrefour,train
+CARRREFOUR *1502,Food,25,Carrefour,train
+Carrefour,Food,25,Carrefour,train
+Carrefour FSD,Food,25,Carrefour,train
+Carrefour PK,Food,25,Carrefour,train
+Crrfr Karachi,Food,25,Carrefour,train
+Crrfr Lahore *6585,Food,25,Carrefour,train
+Crrfr PVT LTD,Food,25,Carrefour,train
+Crrfr RPW,Food,25,Carrefour,train
+IBFT Carrefour,Food,25,Carrefour,train
+IBFT Crarefour PVT LTD,Food,25,Carrefour,train
+IBFT Crrffr,Food,25,Carrefour,train
+CARD metro cash & carrry,Food,26,Metro Cash & Carry,train
+CARD metro cash & carry,Food,26,Metro Cash & Carry,train
+IBFT Metro Cash & Carry FSD,Food,26,Metro Cash & Carry,train
+MTR CASH & CARRY,Food,26,Metro Cash & Carry,train
+Metro Cash & Carry,Food,26,Metro Cash & Carry,train
+Metro Cash & Carry *5640,Food,26,Metro Cash & Carry,train
+Metro Cash & Carry PEW,Food,26,Metro Cash & Carry,train
+Metro Cash & Crry *5475,Food,26,Metro Cash & Carry,train
+Mtr Cash &C arry PEW,Food,26,Metro Cash & Carry,train
+Mtr Csah & Carry PVT LTD,Food,26,Metro Cash & Carry,train
+PAY* Metro Cash & Carry *1744,Food,26,Metro Cash & Carry,train
+POS Metro Cash & Carry,Food,26,Metro Cash & Carry,train
+CHASE UP *6129,Food,27,Chase Up,train
+CHASE UP Online,Food,27,Chase Up,train
+Chase Up,Food,27,Chase Up,train
+Chase Up *7484,Food,27,Chase Up,train
+Chase Up ISB PVT LTD,Food,27,Chase Up,train
+Chase Up Islamabad,Food,27,Chase Up,train
+Chase Up PEW,Food,27,Chase Up,train
+IBT Chase Up,Food,27,Chase Up,train
+PA*Y Chase Up FSD,Food,27,Chase Up,train
+POS Chase Up,Food,27,Chase Up,train
+POS Chase Up *7843,Food,27,Chase Up,train
+chaseu p,Food,27,Chase Up,train
+CARD Naheed Sprmrkt,Food,28,Naheed Supermarket,train
+CARD Naheed Supermarket,Food,28,Naheed Supermarket,train
+IBFT Naheed Superrmarket,Food,28,Naheed Supermarket,train
+IBFT naheed supermarket,Food,28,Naheed Supermarket,train
+Naheed Sprmrkt,Food,28,Naheed Supermarket,train
+Naheed Supermarket,Food,28,Naheed Supermarket,train
+Naheed Supermarket Online,Food,28,Naheed Supermarket,train
+Naheed Supermarket POS,Food,28,Naheed Supermarket,train
+Naheeed Supermarket,Food,28,Naheed Supermarket,train
+Nhd Supermarket *83668,Food,28,Naheed Supermarket,train
+Nhd Supermarket Lahore,Food,28,Naheed Supermarket,train
+naheed supermarket *5961,Food,28,Naheed Supermarket,train
+CARD Fdpnd,Food,29,Foodpanda,train
+CARD Foodpanda POS,Food,29,Foodpanda,train
+FDPND DHA,Food,29,Foodpanda,train
+Fdpnd,Food,29,Foodpanda,train
+Fdpnd *3093,Food,29,Foodpanda,train
+Fdpnd *9564,Food,29,Foodpanda,train
+Fooddpanda *3463 PK,Food,29,Foodpanda,train
+Foodpanda,Food,29,Foodpanda,train
+Foodpanda Banch,Food,29,Foodpanda,train
+Foodpanda PK,Food,29,Foodpanda,train
+Foodpanda PVT LTD,Food,29,Foodpanda,train
+IBFT Foodpanda,Food,29,Foodpanda,train
+CARD Gourmet Bakers *7256 (PVT) LTD,Food,30,Gourmet Bakers,train
+CARD Gourmet Bakers PEW,Food,30,Gourmet Bakers,train
+Gourmet Bakers,Food,30,Gourmet Bakers,train
+Gourmet Bakers Branch,Food,30,Gourmet Bakers,train
+Gourmet Bakers ISB,Food,30,Gourmet Bakers,train
+Gourmet Bakers MUX,Food,30,Gourmet Bakers,train
+Gourmet Bakers PVT LTD,Food,30,Gourmet Bakers,train
+Gourmet Bkrs,Food,30,Gourmet Bakers,train
+IBFT Gouret Bakers,Food,30,Gourmet Bakers,train
+PAY* Gourmet Bakers *6070 Lahore,Food,30,Gourmet Bakers,train
+PAY* Gourmet Bakers ISB,Food,30,Gourmet Bakers,train
+POS Gouurmet Bkrs,Food,30,Gourmet Bakers,train
+Bnd Khan Restaurant POS,Food,31,Bundu Khan Restaurant,train
+Bundu Khan Restauarnt,Food,31,Bundu Khan Restaurant,train
+Bundu Khan Restaurant,Food,31,Bundu Khan Restaurant,train
+Bundu Khan Restaurant (PVT) LTD,Food,31,Bundu Khan Restaurant,train
+Bundu Khan Restaurant *1872,Food,31,Bundu Khan Restaurant,train
+Bundu Khan Restaurant PVT LTD,Food,31,Bundu Khan Restaurant,train
+BunduK han Restaurant PK Lahore,Food,31,Bundu Khan Restaurant,train
+CARD Bundu Khan Restaurant Islamabad *1086,Food,31,Bundu Khan Restaurant,train
+PAY* Bundu Khan Restaurant,Food,31,Bundu Khan Restaurant,train
+bundu khan reestaurant,Food,31,Bundu Khan Restaurant,train
+bundu khan restaurant Lahore,Food,31,Bundu Khan Restaurant,train
+bundu khan restaurant rwp *8391,Food,31,Bundu Khan Restaurant,train
+CARD KOLACHI RESTAURANT,Food,32,Kolachi Restaurant,train
+CARD Klch Restauarnt,Food,32,Kolachi Restaurant,train
+KOLACHI RESTAURANT *6780,Food,32,Kolachi Restaurant,train
+KOLACHI RESTAURANT *9576 MUX,Food,32,Kolachi Restaurant,train
+Kolacchi Restaurant,Food,32,Kolachi Restaurant,train
+Kolachi Restaurant,Food,32,Kolachi Restaurant,train
+Kolchi Restaurant *1266 PK,Food,32,Kolachi Restaurant,train
+PAY* Klch Restaurant,Food,32,Kolachi Restaurant,train
+PAY* Kolachi Restaurant,Food,32,Kolachi Restaurant,train
+PAY* Kolachi Rstrnt,Food,32,Kolachi Restaurant,train
+POS Kolachi Restaurant *9189,Food,32,Kolachi Restaurant,train
+kolachi restaurant,Food,32,Kolachi Restaurant,train
+ARCADIAN CAFE PVT LTD,Food,33,Arcadian Cafe,train
+Arcadian Cafe,Food,33,Arcadian Cafe,train
+Arcadian Cafe *5150,Food,33,Arcadian Cafe,train
+Arcdaian Cafe DHA,Food,33,Arcadian Cafe,train
+Arcdn Cafe PK,Food,33,Arcadian Cafe,train
+CARD Arcadian Cafe *4060 Branch,Food,33,Arcadian Cafe,train
+PAY* Arcadian Caafe,Food,33,Arcadian Cafe,train
+PAY* Arcadian Cafe,Food,33,Arcadian Cafe,train
+POS Arcadian Cafe PK Karachi,Food,33,Arcadian Cafe,train
+arcadian cafe,Food,33,Arcadian Cafe,train
+arcadian cafe POS,Food,33,Arcadian Cafe,train
+arcadian cafe branch,Food,33,Arcadian Cafe,train
+IBFT Tehzeeb Bakers *1693 Branch,Food,34,Tehzeeb Bakers,train
+IBFT Tehzeeb Bakers *3956,Food,34,Tehzeeb Bakers,train
+IBFT tehzeeb bakers,Food,34,Tehzeeb Bakers,train
+TEHZEEB BAKERS,Food,34,Tehzeeb Bakers,train
+Tehezeb Bakers *4866,Food,34,Tehzeeb Bakers,train
+Tehzeeb Bakers,Food,34,Tehzeeb Bakers,train
+Tehzeeb Bakers *2229 Branch,Food,34,Tehzeeb Bakers,train
+Tehzeeb Bakers Brnch,Food,34,Tehzeeb Bakers,train
+Tehzeeb Bakers Online *1530,Food,34,Tehzeeb Bakers,train
+Tehzeeb Bakes MUX *2259,Food,34,Tehzeeb Bakers,train
+Tehzeeb Bkrs PEW Branch,Food,34,Tehzeeb Bakers,train
+Thzb Bakers *7981,Food,34,Tehzeeb Bakers,train
+CARD CAREEM ISB,Transport,35,Careem,train
+CAREEM,Transport,35,Careem,train
+Careem,Transport,35,Careem,train
+Careem *3828,Transport,35,Careem,train
+Careem *5678 DHA,Transport,35,Careem,train
+Careem *6692 PVT LTD,Transport,35,Careem,train
+Careem *9482,Transport,35,Careem,train
+Careem Lhr,Transport,35,Careem,train
+Careem Online,Transport,35,Careem,train
+Crm (PVT) LTD *2412,Transport,35,Careem,train
+CrmBranch,Transport,35,Careem,train
+crm,Transport,35,Careem,train
+IBFT Uber DHA,Transport,36,Uber,train
+PAY* Uber ISB PK,Transport,36,Uber,train
+POS Uber,Transport,36,Uber,train
+Uber,Transport,36,Uber,train
+Uber *842,Transport,36,Uber,train
+Uber *9238,Transport,36,Uber,train
+Uber *9938,Transport,36,Uber,train
+Uber KHI POS,Transport,36,Uber,train
+Uber Onlline Gulberg,Transport,36,Uber,train
+Uber PK,Transport,36,Uber,train
+Uberr PVT LTD,Transport,36,Uber,train
+Ubre,Transport,36,Uber,train
+inDrive,Transport,37,inDrive,train
+inDrive *3308 KHI,Transport,37,inDrive,train
+inDrive *6346 Islamabad,Transport,37,inDrive,train
+inDrive *6573 Islamabad,Transport,37,inDrive,train
+inDrive *7809,Transport,37,inDrive,train
+inDrive *9433,Transport,37,inDrive,train
+inDrive Branch,Transport,37,inDrive,train
+inDrive POS,Transport,37,inDrive,train
+inDrive PVT LTD *1981,Transport,37,inDrive,train
+inDrvie Branch,Transport,37,inDrive,train
+inDrvie PK,Transport,37,inDrive,train
+indrv PVT LTD,Transport,37,inDrive,train
+Byk,Transport,38,Bykea,train
+Byk *2946 PVT LTD,Transport,38,Bykea,train
+Byk POS,Transport,38,Bykea,train
+Bykea,Transport,38,Bykea,train
+Bykea *9148 PVT LTD,Transport,38,Bykea,train
+Bykea *9281,Transport,38,Bykea,train
+Bykea Branch,Transport,38,Bykea,train
+IBFT Bykea *1741,Transport,38,Bykea,train
+IBFT Bykea Islamabad,Transport,38,Bykea,train
+IBFT Bykea Online,Transport,38,Bykea,train
+byk,Transport,38,Bykea,train
+bykea,Transport,38,Bykea,train
+CARD yango MUX,Transport,39,Yango,val
+YNG *1742,Transport,39,Yango,val
+Yango,Transport,39,Yango,val
+Yango *4340,Transport,39,Yango,val
+Yango *7229 ISB,Transport,39,Yango,val
+Yango Islamabad,Transport,39,Yango,val
+Yango MUX (PVT) LTD,Transport,39,Yango,val
+Yango POS *3440,Transport,39,Yango,val
+Yanngo Onln,Transport,39,Yango,val
+Yng,Transport,39,Yango,val
+Yng PK *6427,Transport,39,Yango,val
+yango *1436,Transport,39,Yango,val
+CARD Daewoo Exprss Karachi,Transport,40,Daewoo Express,train
+Daewoo Express,Transport,40,Daewoo Express,train
+Daewoo Express *5480 PK,Transport,40,Daewoo Express,train
+Daewoo Express *8531 Online MUX,Transport,40,Daewoo Express,train
+Daewoo Express Branch,Transport,40,Daewoo Express,train
+Daewoo Express POS,Transport,40,Daewoo Express,train
+Daewoo Expresss Lahore,Transport,40,Daewoo Express,train
+Daewoo Exprss,Transport,40,Daewoo Express,train
+Dw Express PK,Transport,40,Daewoo Express,train
+PAY* Daewoo Express Olnine,Transport,40,Daewoo Express,train
+PAY* Daewoo Express PK,Transport,40,Daewoo Express,train
+POS Daewoo Exprss,Transport,40,Daewoo Express,train
+Faiisal Movers Branch Islamabad,Transport,41,Faisal Movers,test
+Faisal MMovers (PVT) LTD *5442,Transport,41,Faisal Movers,test
+Faisal Moovers *4267,Transport,41,Faisal Movers,test
+Faisal Movers,Transport,41,Faisal Movers,test
+Faisal Movers *1084 ISB,Transport,41,Faisal Movers,test
+Faisal Movers LHR,Transport,41,Faisal Movers,test
+Faisal Movres,Transport,41,Faisal Movers,test
+Fsl Movrs KHI,Transport,41,Faisal Movers,test
+PAY* FAIAL MOVERS,Transport,41,Faisal Movers,test
+PAY* Faisal Movers *5742,Transport,41,Faisal Movers,test
+POS Faisal Movers Branch,Transport,41,Faisal Movers,test
+faisal movers,Transport,41,Faisal Movers,test
+POS Skywys *6372,Transport,42,Skyways,train
+Skkyways *4050 PK,Transport,42,Skyways,train
+Skwyays Branch,Transport,42,Skyways,train
+Skyways,Transport,42,Skyways,train
+Skyways (PVT) LTD,Transport,42,Skyways,train
+Skyways *6026,Transport,42,Skyways,train
+Skyways *8319 FSD,Transport,42,Skyways,train
+Skywys *5470 RWP,Transport,42,Skyways,train
+Skywys Branch,Transport,42,Skyways,train
+Skyywys,Transport,42,Skyways,train
+skywyas MUX,Transport,42,Skyways,train
+skywys Branch,Transport,42,Skyways,train
+CARD PAKISTAN RAILWAYS,Transport,43,Pakistan Railways,train
+IBFT Pkstn Railways ISB,Transport,43,Pakistan Railways,train
+Ibft Pakistan Railways Pk,Transport,43,Pakistan Railways,train
+PAKISTAN RAILWAYS *9008 Karachi,Transport,43,Pakistan Railways,train
+PAKISTAN RAILWAYYS PVT LTD,Transport,43,Pakistan Railways,train
+Pakistan Railways,Transport,43,Pakistan Railways,train
+Pakistan Railways *9233,Transport,43,Pakistan Railways,train
+Pakistan Railways DHA *7121,Transport,43,Pakistan Railways,train
+Pakistan Railways ISB,Transport,43,Pakistan Railways,train
+Pakistan Railwways,Transport,43,Pakistan Railways,train
+Pakistan Rlwys,Transport,43,Pakistan Railways,train
+Pkstn Railwas,Transport,43,Pakistan Railways,train
+CARD Sell Pakistan LHR,Transport,44,Shell Pakistan,train
+CARD Shell Pakistan,Transport,44,Shell Pakistan,train
+CARD Shell Pakistan *7184,Transport,44,Shell Pakistan,train
+CARD Shell Pkstn *1945,Transport,44,Shell Pakistan,train
+SHELL PAKISTAN *4570 Online,Transport,44,Shell Pakistan,train
+SHELL PAKSITAN,Transport,44,Shell Pakistan,train
+Shell Pakistan,Transport,44,Shell Pakistan,train
+Shell Pakisttan,Transport,44,Shell Pakistan,train
+Shell Pkstn,Transport,44,Shell Pakistan,train
+Shell aPkistan,Transport,44,Shell Pakistan,train
+shell pakistan,Transport,44,Shell Pakistan,train
+shell pakistan (PVT) LTD,Transport,44,Shell Pakistan,train
+Crad Pso Petrol Pump,Transport,45,PSO Petrol Pump,train
+IBFT PSO Petrol Pump,Transport,45,PSO Petrol Pump,train
+PSO PETORL PUMP *9843,Transport,45,PSO Petrol Pump,train
+PSO PETROL PUMP,Transport,45,PSO Petrol Pump,train
+PSO Petro Pump *5055,Transport,45,PSO Petrol Pump,train
+PSO Petro Pump LHR *6642,Transport,45,PSO Petrol Pump,train
+PSO Petrol Pump,Transport,45,PSO Petrol Pump,train
+PSO Petrol Pump FSD *1998 Online,Transport,45,PSO Petrol Pump,train
+PSO Petrol Pump PK RWP,Transport,45,PSO Petrol Pump,train
+PSO Pterol Pump Branch,Transport,45,PSO Petrol Pump,train
+PSO Ptrl Pump,Transport,45,PSO Petrol Pump,train
+Pso Ptrl Pump *1797,Transport,45,PSO Petrol Pump,train
+CARD TotalEnergies Parco,Transport,46,TotalEnergies Parco,train
+IBFT TotalEnergies Parco,Transport,46,TotalEnergies Parco,train
+PAY* TotalEnergeis Parco,Transport,46,TotalEnergies Parco,train
+PAY* TotalEnergies Parco,Transport,46,TotalEnergies Parco,train
+PAY* TotalEnergies Parco *9683,Transport,46,TotalEnergies Parco,train
+PAY* Totalenergies Parco Lahore,Transport,46,TotalEnergies Parco,train
+TOTALENERGIES PRCO,Transport,46,TotalEnergies Parco,train
+TotalEnergiees Prc *7821,Transport,46,TotalEnergies Parco,train
+TotalEnergies Parco,Transport,46,TotalEnergies Parco,train
+TotalEnergies Parco (PVT) LTD,Transport,46,TotalEnergies Parco,train
+TotalEnergies Parco POS,Transport,46,TotalEnergies Parco,train
+Totaleneries Parco Gulberg,Transport,46,TotalEnergies Parco,train
+ATTOCK PETROLEUM DHA,Transport,47,Attock Petroleum,test
+Attck Petroleum,Transport,47,Attock Petroleum,test
+Attock Petroleum,Transport,47,Attock Petroleum,test
+Attock Petroleum *4214 PK RWP,Transport,47,Attock Petroleum,test
+Attock Petroleum *4921,Transport,47,Attock Petroleum,test
+Attock Petroleum Karachi Online,Transport,47,Attock Petroleum,test
+Attock Petroleum MUX POS,Transport,47,Attock Petroleum,test
+Attock Petrolum,Transport,47,Attock Petroleum,test
+Attock Petrroleum,Transport,47,Attock Petroleum,test
+Attock Ptrlm POS,Transport,47,Attock Petroleum,test
+CARD Attock Petroleum,Transport,47,Attock Petroleum,test
+IBFT Attock Petroleum POS *6053,Transport,47,Attock Petroleum,test
+CARD GO PETROLEUM LHR,Transport,48,Go Petroleum,val
+CARD Go Petrolleum Branch,Transport,48,Go Petroleum,val
+GO PETROLEUM,Transport,48,Go Petroleum,val
+Go Petroleum,Transport,48,Go Petroleum,val
+Go Petroleum *3252,Transport,48,Go Petroleum,val
+Go Petroleum *7919,Transport,48,Go Petroleum,val
+Go Petroleum *9584 LHR,Transport,48,Go Petroleum,val
+Go Ptrlm,Transport,48,Go Petroleum,val
+Go Ptrlm Branch,Transport,48,Go Petroleum,val
+Go Ptrlm Karachi,Transport,48,Go Petroleum,val
+Go ePtroleum MUX,Transport,48,Go Petroleum,val
+POS Go Petroleum,Transport,48,Go Petroleum,val
+CARD Hascol Petroleum,Transport,49,Hascol Petroleum,val
+HASCOL PTROLEUM Gulberg,Transport,49,Hascol Petroleum,val
+HSCL PETROLEUM,Transport,49,Hascol Petroleum,val
+Hascol Petroleum,Transport,49,Hascol Petroleum,val
+Hascol Petroleum *4984,Transport,49,Hascol Petroleum,val
+Hascol Petroleum Branch,Transport,49,Hascol Petroleum,val
+Hascol Petroleuum,Transport,49,Hascol Petroleum,val
+Hscl Petroleum *8798,Transport,49,Hascol Petroleum,val
+IBFT Hascol Petroleum,Transport,49,Hascol Petroleum,val
+IBFT Hascol Petroleum Islambad,Transport,49,Hascol Petroleum,val
+POS Hascol Petroleum *7112,Transport,49,Hascol Petroleum,val
+hascol petroleum,Transport,49,Hascol Petroleum,val
+IBFT Metro Bus Service,Transport,50,Metro Bus Service,train
+IBFT Mtr Bus Service *7288,Transport,50,Metro Bus Service,train
+MTR BU SSERVICE,Transport,50,Metro Bus Service,train
+MTR BUS SEVICE,Transport,50,Metro Bus Service,train
+Merto Bus Service,Transport,50,Metro Bus Service,train
+Metro Bus Service,Transport,50,Metro Bus Service,train
+Metro Bus Service DHA *3527,Transport,50,Metro Bus Service,train
+Metro Bus Service Islaabad,Transport,50,Metro Bus Service,train
+Metro Bus Service Karachi POS,Transport,50,Metro Bus Service,train
+Metro Bus Service Mux,Transport,50,Metro Bus Service,train
+Metro Bus eSrvice KHI *4939,Transport,50,Metro Bus Service,train
+Mtr Bus Service *5478 POS,Transport,50,Metro Bus Service,train
+Oange Line Metro Train *2745 PVT LTD,Transport,51,Orange Line Metro Train,train
+Orang Line Metro Train ISB *5933,Transport,51,Orange Line Metro Train,train
+Orange Line Metro Train,Transport,51,Orange Line Metro Train,train
+Orange Line Metro Train *2036 ISB,Transport,51,Orange Line Metro Train,train
+Orange Line Metro Train *4977,Transport,51,Orange Line Metro Train,train
+Orange Line Metro Train PEW,Transport,51,Orange Line Metro Train,train
+Orange Line Metro Train PK,Transport,51,Orange Line Metro Train,train
+Orange Line Metro Train PK *8933,Transport,51,Orange Line Metro Train,train
+PAY* Orange Line Metro Train PVT LTD,Transport,51,Orange Line Metro Train,train
+POS Orange Line Metro Trn,Transport,51,Orange Line Metro Train,train
+oange line metro trn,Transport,51,Orange Line Metro Train,train
+orange line metro train,Transport,51,Orange Line Metro Train,train
+CARD Ppls Bus Service DHA,Transport,52,Peoples Bus Service,test
+PAY* Peoples Bus Serviice,Transport,52,Peoples Bus Service,test
+PEOPLES BUS SERVICE ISB *5991,Transport,52,Peoples Bus Service,test
+Peoples Bus Service,Transport,52,Peoples Bus Service,test
+Peoples Bus Service *7437 PK,Transport,52,Peoples Bus Service,test
+Peoples Bus Service Branch,Transport,52,Peoples Bus Service,test
+Peoples Bus Service Branch *3230,Transport,52,Peoples Bus Service,test
+Peoples Bus Service DHA *2133 POS,Transport,52,Peoples Bus Service,test
+Peoples Bus Service POS MUX,Transport,52,Peoples Bus Service,test
+Peoples Bus Serviice,Transport,52,Peoples Bus Service,test
+Peoples Bus Srvc POS,Transport,52,Peoples Bus Service,test
+Ppls Bus Service,Transport,52,Peoples Bus Service,test
+Greeen Line BRT Islamabad,Transport,53,Green Line BRT,train
+Green Line BRT,Transport,53,Green Line BRT,train
+Green Line BRT (PVT) LTD,Transport,53,Green Line BRT,train
+Green Line BRT *4965 FSD Branch,Transport,53,Green Line BRT,train
+Green Line BRT *8851,Transport,53,Green Line BRT,train
+Green Line BRT POS *9199,Transport,53,Green Line BRT,train
+Green Line BRT PVT LTD,Transport,53,Green Line BRT,train
+Green Lne BRT,Transport,53,Green Line BRT,train
+Grn Line BRT  *7853,Transport,53,Green Line BRT,train
+Grn Lline Brt,Transport,53,Green Line BRT,train
+PAY* Green Line BRT,Transport,53,Green Line BRT,train
+POS Green ine BRT *1172,Transport,53,Green Line BRT,train
+CARD M-Tag Motorway Toll *2599 POS,Transport,54,M-Tag Motorway Toll,train
+M-TAG MOTORWAY TOLL Branch,Transport,54,M-Tag Motorway Toll,train
+M-Tag MMotorway Toll Gulberg,Transport,54,M-Tag Motorway Toll,train
+M-Tag Motorway Toll,Transport,54,M-Tag Motorway Toll,train
+M-Tag Mottorway Toll ISB,Transport,54,M-Tag Motorway Toll,train
+M-Tag Mtrwy Toll PEW POS,Transport,54,M-Tag Motorway Toll,train
+PAY* M-Tag Motorway Toll,Transport,54,M-Tag Motorway Toll,train
+PAY* M-Tag Motorway Toll POS,Transport,54,M-Tag Motorway Toll,train
+m-tag motorway toll,Transport,54,M-Tag Motorway Toll,train
+m-tag motorway toll *4232,Transport,54,M-Tag Motorway Toll,train
+m-tag motorway toll PVT LTD,Transport,54,M-Tag Motorway Toll,train
+pay* m-tag motorway toll *4519,Transport,54,M-Tag Motorway Toll,train
+PIA,Transport,55,PIA,train
+PIA *9646,Transport,55,PIA,train
+PIA *9804,Transport,55,PIA,train
+PIA Branch,Transport,55,PIA,train
+PIA ISB,Transport,55,PIA,train
+PIA Online,Transport,55,PIA,train
+PIA Online *3826,Transport,55,PIA,train
+PIA Onln *2871,Transport,55,PIA,train
+PIA PEW,Transport,55,PIA,train
+PIA POS KHI,Transport,55,PIA,train
+PIA RWP PK,Transport,55,PIA,train
+Pos Pia,Transport,55,PIA,train
+AIRBLUE Online,Transport,56,Airblue,train
+Airblue,Transport,56,Airblue,train
+Airblue Islamabad *9115,Transport,56,Airblue,train
+CARD AIRBLUE,Transport,56,Airblue,train
+CARD Airblue MUX,Transport,56,Airblue,train
+CARD Arbl,Transport,56,Airblue,train
+IBFT arbl,Transport,56,Airblue,train
+IFT Airblue FSD,Transport,56,Airblue,train
+PAY* Airblue,Transport,56,Airblue,train
+PAY* airblue (PVT) LTD,Transport,56,Airblue,train
+PAY** Airblue *9006,Transport,56,Airblue,train
+pay* airblue *2677,Transport,56,Airblue,train
+CARD Serene Air Lahore,Transport,57,Serene Air,train
+PAY* Serene Air,Transport,57,Serene Air,train
+PAY* Serene iAr,Transport,57,Serene Air,train
+POS Serene Airr *2237,Transport,57,Serene Air,train
+POS Serene Ar POS,Transport,57,Serene Air,train
+SERENE AIR (PVT) LTD,Transport,57,Serene Air,train
+Serene Air,Transport,57,Serene Air,train
+Serene Air DHA,Transport,57,Serene Air,train
+Serene Air RWP *9105,Transport,57,Serene Air,train
+Serene Air(PVT) LTD,Transport,57,Serene Air,train
+SereneA ir *9756,Transport,57,Serene Air,train
+Srn iAr Online,Transport,57,Serene Air,train
+AIRSIAL *3161,Transport,58,AirSial,train
+AirSial,Transport,58,AirSial,train
+AirSial Islamabad,Transport,58,AirSial,train
+AirSial Lahore,Transport,58,AirSial,train
+AirrSial POS KHI,Transport,58,AirSial,train
+Airsial Branch,Transport,58,AirSial,train
+ArSl,Transport,58,AirSial,train
+IBFT AirSial PVT LTD Gulberg,Transport,58,AirSial,train
+PAY* AirSial PK,Transport,58,AirSial,train
+POS AirSial *1752 PVT LTD,Transport,58,AirSial,train
+airsial,Transport,58,AirSial,train
+pos airsial *3588,Transport,58,AirSial,train
+CARD Fly Jinnah  PEW,Transport,59,Fly Jinnah,train
+Card Fly Jinnah,Transport,59,Fly Jinnah,train
+FLY JINNAH,Transport,59,Fly Jinnah,train
+Fly Jinah *3290 (PVT) LTD,Transport,59,Fly Jinnah,train
+Fly Jinnah,Transport,59,Fly Jinnah,train
+Fly Jinnah *2160,Transport,59,Fly Jinnah,train
+Fly Jinnah *2463,Transport,59,Fly Jinnah,train
+Fly Jjinnah,Transport,59,Fly Jinnah,train
+IBFT fly jinnah,Transport,59,Fly Jinnah,train
+PAY* Fly Jinnah KHI,Transport,59,Fly Jinnah,train
+POS Fly Jinnah,Transport,59,Fly Jinnah,train
+ibft lfy jinnah,Transport,59,Fly Jinnah,train
+DARAZ,Shopping,60,Daraz,train
+Daraz,Shopping,60,Daraz,train
+Daraz *7895,Shopping,60,Daraz,train
+Drz,Shopping,60,Daraz,train
+Drz (PVT) LTD,Shopping,60,Daraz,train
+Drz POS,Shopping,60,Daraz,train
+IBFT Drz Gulberg,Shopping,60,Daraz,train
+IBFT drz,Shopping,60,Daraz,train
+PAY* Daraz,Shopping,60,Daraz,train
+Pos Daraz,Shopping,60,Daraz,train
+daraz,Shopping,60,Daraz,train
+daraz *4949,Shopping,60,Daraz,train
+KHAADI Online,Shopping,61,Khaadi,train
+Khaadi,Shopping,61,Khaadi,train
+Khaadi *1901,Shopping,61,Khaadi,train
+Khaadi Brnch *2083,Shopping,61,Khaadi,train
+Khaadi Ib,Shopping,61,Khaadi,train
+Khaaid *1948 PEW,Shopping,61,Khaadi,train
+Khd,Shopping,61,Khaadi,train
+Khd *9808,Shopping,61,Khaadi,train
+PAY* Kahadi Branch,Shopping,61,Khaadi,train
+PAY* Khaadi,Shopping,61,Khaadi,train
+POS Khaadi,Shopping,61,Khaadi,train
+kaadi,Shopping,61,Khaadi,train
+Gul Ahmd,Shopping,62,Gul Ahmed,train
+Gul Ahmed,Shopping,62,Gul Ahmed,train
+Gul Ahmed (PVT) LTD,Shopping,62,Gul Ahmed,train
+Gul Ahmed (PVT) LTD *3932,Shopping,62,Gul Ahmed,train
+Gul Ahmed *2129,Shopping,62,Gul Ahmed,train
+Gul Ahmed Karachi,Shopping,62,Gul Ahmed,train
+Gul Ahmed LHR,Shopping,62,Gul Ahmed,train
+Gul Ahmed PVT LTD,Shopping,62,Gul Ahmed,train
+GulA hmed Online,Shopping,62,Gul Ahmed,train
+PAY* Gul Ahmed,Shopping,62,Gul Ahmed,train
+POS GULL AHMED,Shopping,62,Gul Ahmed,train
+gul aahmed *1908,Shopping,62,Gul Ahmed,train
+IBFT Sapphire PK,Shopping,63,Sapphire,train
+SAPPHIRE,Shopping,63,Sapphire,train
+Sapphire,Shopping,63,Sapphire,train
+Sapphire (PVT) LTD,Shopping,63,Sapphire,train
+Sapphire FSD,Shopping,63,Sapphire,train
+Sapphire LHR,Shopping,63,Sapphire,train
+Sapphire MUX,Shopping,63,Sapphire,train
+Spphr,Shopping,63,Sapphire,train
+Spphr *9954,Shopping,63,Sapphire,train
+Spphr POS,Shopping,63,Sapphire,train
+ibbft sapphire,Shopping,63,Sapphire,train
+sappphire (pvt) ltd,Shopping,63,Sapphire,train
+IBFT J. Junaid Jamshed *6211,Shopping,64,J. Junaid Jamshed,train
+J. JJunaid Jamshed *8511 PVT LTD,Shopping,64,J. Junaid Jamshed,train
+J. JUNAID JAMSHED,Shopping,64,J. Junaid Jamshed,train
+J. Jnaid Jamshed,Shopping,64,J. Junaid Jamshed,train
+J. Jnaid Jamshed FSD,Shopping,64,J. Junaid Jamshed,train
+J. Jnd Jamshed PVT LTD,Shopping,64,J. Junaid Jamshed,train
+J. Junaid Jamshed,Shopping,64,J. Junaid Jamshed,train
+J. Junaid Jamshed *7660 PVT LTD,Shopping,64,J. Junaid Jamshed,train
+J. Junaid Jamshed KHHI *2020,Shopping,64,J. Junaid Jamshed,train
+J. Junaid Jamshed PK Lahore *5341,Shopping,64,J. Junaid Jamshed,train
+J. Junaid Jamshed PVT LTD RWP,Shopping,64,J. Junaid Jamshed,train
+POS J. Junaid Jamshed,Shopping,64,J. Junaid Jamshed,train
+CARD OUTFITTERS *7270,Shopping,65,Outfitters,train
+OTFTTRS PVT LTD,Shopping,65,Outfitters,train
+OUTFITTERS,Shopping,65,Outfitters,train
+OUTFITTERS *6432 KHI,Shopping,65,Outfitters,train
+Ofttrs,Shopping,65,Outfitters,train
+Outfitters,Shopping,65,Outfitters,train
+Outfitters PEW,Shopping,65,Outfitters,train
+Outfitters RWP,Shopping,65,Outfitters,train
+Outfitters rBanch,Shopping,65,Outfitters,train
+PAY* Outfitters,Shopping,65,Outfitters,train
+otfttrs,Shopping,65,Outfitters,train
+outfitters,Shopping,65,Outfitters,train
+Breakout,Shopping,66,Breakout,train
+Breakout Islamabad,Shopping,66,Breakout,train
+Breakout Onln,Shopping,66,Breakout,train
+Breakout PVT LTD MUX,Shopping,66,Breakout,train
+Breakout RWP *9614,Shopping,66,Breakout,train
+Breakoutt Lahore POS,Shopping,66,Breakout,train
+Breakuot,Shopping,66,Breakout,train
+IBFT Breaakout,Shopping,66,Breakout,train
+IBFT Breakout FSD,Shopping,66,Breakout,train
+PAY* Breakout,Shopping,66,Breakout,train
+breakout,Shopping,66,Breakout,train
+breakout lhr Online,Shopping,66,Breakout,train
+BONANZA SATRANGI,Shopping,67,Bonanza Satrangi,train
+Bnnz Sartangi Online,Shopping,67,Bonanza Satrangi,train
+Bnnz Satrangi,Shopping,67,Bonanza Satrangi,train
+Bnnz Satrangi POS,Shopping,67,Bonanza Satrangi,train
+Bonanza Satrangi,Shopping,67,Bonanza Satrangi,train
+Bonanza Satrangi Gulberg,Shopping,67,Bonanza Satrangi,train
+Bonanza Satrangi Islamabad,Shopping,67,Bonanza Satrangi,train
+Bonanza Satrangi Online,Shopping,67,Bonanza Satrangi,train
+Bonanza Strng,Shopping,67,Bonanza Satrangi,train
+IBFT Bonanza Satranig,Shopping,67,Bonanza Satrangi,train
+PAY* Bonanza Satrangi,Shopping,67,Bonanza Satrangi,train
+bnnz satrangi MUX,Shopping,67,Bonanza Satrangi,train
+Alkara mStudio LHR,Shopping,68,Alkaram Studio,val
+Alkaram Stduio Branch,Shopping,68,Alkaram Studio,val
+Alkaram Studio,Shopping,68,Alkaram Studio,val
+Alkaram Studio Branch,Shopping,68,Alkaram Studio,val
+Alkaram Studio DHA,Shopping,68,Alkaram Studio,val
+Alkrm Studio,Shopping,68,Alkaram Studio,val
+Allkaram Studio,Shopping,68,Alkaram Studio,val
+CARD Alkara mStudio,Shopping,68,Alkaram Studio,val
+IBFT Alkaram Studio,Shopping,68,Alkaram Studio,val
+PAY* Alkarram Std,Shopping,68,Alkaram Studio,val
+alkaram std *6514,Shopping,68,Alkaram Studio,val
+alkaram studio *3983,Shopping,68,Alkaram Studio,val
+CARD Nishat Linen,Shopping,69,Nishat Linen,train
+IBFT Nishat Linen,Shopping,69,Nishat Linen,train
+NISHAT LINEN (PVT) LTD,Shopping,69,Nishat Linen,train
+NSIHAT LINEN Branch,Shopping,69,Nishat Linen,train
+Nishat Linen,Shopping,69,Nishat Linen,train
+Nishat Linen (PVT) LTD,Shopping,69,Nishat Linen,train
+Nishat Linen *9946 POS,Shopping,69,Nishat Linen,train
+Nishat Lnn KHI,Shopping,69,Nishat Linen,train
+NishatLinen *7875,Shopping,69,Nishat Linen,train
+POS Nisat Linen LHR,Shopping,69,Nishat Linen,train
+nishat linen ISB Branch,Shopping,69,Nishat Linen,train
+nishat linen PVT LTD,Shopping,69,Nishat Linen,train
+LIMELIGHT *1421 RWP,Shopping,70,Limelight,train
+Limelght ISB,Shopping,70,Limelight,train
+Limelight,Shopping,70,Limelight,train
+Limelight Branch,Shopping,70,Limelight,train
+Limelight PEW,Shopping,70,Limelight,train
+LimelightK HI,Shopping,70,Limelight,train
+Limmelight *5341,Shopping,70,Limelight,train
+Lmlght *6911 LHR,Shopping,70,Limelight,train
+PAY* Lmlht,Shopping,70,Limelight,train
+POS Lmlght,Shopping,70,Limelight,train
+limelight,Shopping,70,Limelight,train
+limelight pvt ltd *7512,Shopping,70,Limelight,train
+CARD ChenOne,Shopping,71,ChenOne,val
+CARD Chnn,Shopping,71,ChenOne,val
+ChenOne,Shopping,71,ChenOne,val
+ChenOne *7249 MUX (PVT) LTD,Shopping,71,ChenOne,val
+ChenOne Islamabad PVT LTD,Shopping,71,ChenOne,val
+ChenOne KHI *7468 Branch,Shopping,71,ChenOne,val
+ChenOne RWP,Shopping,71,ChenOne,val
+ChennOne,Shopping,71,ChenOne,val
+Chnn,Shopping,71,ChenOne,val
+PAY* ChenOne,Shopping,71,ChenOne,val
+POS ChenOne,Shopping,71,ChenOne,val
+chenone POS,Shopping,71,ChenOne,val
+CARD INTERWOOD,Shopping,72,Interwood,train
+IBFT Interwood,Shopping,72,Interwood,train
+IBFT Intrwd,Shopping,72,Interwood,train
+Interwood,Shopping,72,Interwood,train
+Interwood **8955,Shopping,72,Interwood,train
+Interwood LHR,Shopping,72,Interwood,train
+Intrwd,Shopping,72,Interwood,train
+Intrwd Online,Shopping,72,Interwood,train
+Iterwood,Shopping,72,Interwood,train
+POS Interwood Islamabad,Shopping,72,Interwood,train
+interwood PEW,Shopping,72,Interwood,train
+intterwood,Shopping,72,Interwood,train
+CARD Service Shoes,Shopping,73,Service Shoes,train
+IBFT Service Shoes Branch,Shopping,73,Service Shoes,train
+IBFT Service Shoes PK,Shopping,73,Service Shoes,train
+POS Service Sheos,Shopping,73,Service Shoes,train
+Service Shoes,Shopping,73,Service Shoes,train
+Service Shoes *1920 (PVT) LTD,Shopping,73,Service Shoes,train
+Service Shoes *6431,Shopping,73,Service Shoes,train
+Service Shoes Branch,Shopping,73,Service Shoes,train
+Service Shs,Shopping,73,Service Shoes,train
+Service Shs *1474 ISB,Shopping,73,Service Shoes,train
+SrvcShoes,Shopping,73,Service Shoes,train
+service shoes fsd *1331,Shopping,73,Service Shoes,train
+Baata,Shopping,74,Bata,test
+Bata,Shopping,74,Bata,test
+Bata *1500,Shopping,74,Bata,test
+Bata Branch,Shopping,74,Bata,test
+Bata FSD,Shopping,74,Bata,test
+Bata PK,Shopping,74,Bata,test
+Bata POS,Shopping,74,Bata,test
+Bata RWP,Shopping,74,Bata,test
+PAY* Bata *6730 MUX,Shopping,74,Bata,test
+POS Bata,Shopping,74,Bata,test
+POS Bta,Shopping,74,Bata,test
+bata,Shopping,74,Bata,test
+CARD Sttylo,Shopping,75,Stylo,train
+CARD Sylo POS,Shopping,75,Stylo,train
+IBFTS tylo Branch,Shopping,75,Stylo,train
+PAY* Stylo (PVT) LTD,Shopping,75,Stylo,train
+PAY* Stylo *1578,Shopping,75,Stylo,train
+POS Styl POS,Shopping,75,Stylo,train
+Stylo,Shopping,75,Stylo,train
+Stylo *1120,Shopping,75,Stylo,train
+Stylo FSD *9530,Shopping,75,Stylo,train
+Stylo PK,Shopping,75,Stylo,train
+card stylo gulberg,Shopping,75,Stylo,train
+stylo guberg,Shopping,75,Stylo,train
+CARD Ideas by Gul Ahmed,Shopping,76,Ideas by Gul Ahmed,train
+CARD Idss by Gul Ahmed,Shopping,76,Ideas by Gul Ahmed,train
+IBFT Ideas by Gul Ahmed RWP,Shopping,76,Ideas by Gul Ahmed,train
+IDEAS BY GUL AHMED (PVT) LTD *3250,Shopping,76,Ideas by Gul Ahmed,train
+IDEAS BY GUL AHMED *5237,Shopping,76,Ideas by Gul Ahmed,train
+Ideas by Gul Ahmd PK,Shopping,76,Ideas by Gul Ahmed,train
+Ideas by Gul Ahmed,Shopping,76,Ideas by Gul Ahmed,train
+Ideas by Gul Ahmed *1879,Shopping,76,Ideas by Gul Ahmed,train
+Ideas by Gul Ahmed *8496,Shopping,76,Ideas by Gul Ahmed,train
+Ideas by Gul Amed FSD,Shopping,76,Ideas by Gul Ahmed,train
+Ideas by Gull Ahmed LHR,Shopping,76,Ideas by Gul Ahmed,train
+PAY Ideas by Gul Ahmed,Shopping,76,Ideas by Gul Ahmed,train
+CRAD Hush Puppies *8821,Shopping,77,Hush Puppies,train
+Hush Puppies,Shopping,77,Hush Puppies,train
+Hush Puppies *5481,Shopping,77,Hush Puppies,train
+Hush Puppies Branch *9524,Shopping,77,Hush Puppies,train
+Hush Puppies PK *9031,Shopping,77,Hush Puppies,train
+Hush Puuppies LHR (PVT) LTD,Shopping,77,Hush Puppies,train
+Huush Puppies,Shopping,77,Hush Puppies,train
+PAY* Hush Ppps,Shopping,77,Hush Puppies,train
+PAY* Hush Puppies,Shopping,77,Hush Puppies,train
+PAY* Hush Puppies FSD PVT LTD,Shopping,77,Hush Puppies,train
+POS Hush Puppies,Shopping,77,Hush Puppies,train
+POS Hush Puppies ISB *8105,Shopping,77,Hush Puppies,train
+CARD Tlmrt,Shopping,78,Telemart,val
+IBFT Tlemart,Shopping,78,Telemart,val
+PAY* TELEMART ISLAMABAD,Shopping,78,Telemart,val
+PAY* Telemart PEW,Shopping,78,Telemart,val
+PAY* telemart,Shopping,78,Telemart,val
+POS Tlmrt,Shopping,78,Telemart,val
+Telemart,Shopping,78,Telemart,val
+Telemart PVT LTD *9524,Shopping,78,Telemart,val
+Telemart RWP,Shopping,78,Telemart,val
+Tellemart Gulberg,Shopping,78,Telemart,val
+Tlmrt,Shopping,78,Telemart,val
+pos teleart,Shopping,78,Telemart,val
+ISHOPPING.PK,Shopping,79,iShopping.pk,train
+Ishopping.Pk,Shopping,79,iShopping.pk,train
+Ishopping.Pk *9383 Khi,Shopping,79,iShopping.pk,train
+PAY* iShopping.pk,Shopping,79,iShopping.pk,train
+POS ISHOPPING.PK,Shopping,79,iShopping.pk,train
+iShopping.p kLahore,Shopping,79,iShopping.pk,train
+iShopping.pk,Shopping,79,iShopping.pk,train
+iShopping.pk PVT LTD Karachi,Shopping,79,iShopping.pk,train
+iShopping.pk RWP PK,Shopping,79,iShopping.pk,train
+iShoppinng.pk PK,Shopping,79,iShopping.pk,train
+iShoppng.pk Islamabad PK,Shopping,79,iShopping.pk,train
+ishopping.pk PK FSD,Shopping,79,iShopping.pk,train
+CARD priceoye Islamabad,Shopping,80,PriceOye,train
+PAY* PriceOye,Shopping,80,PriceOye,train
+POS PriceOye POS,Shopping,80,PriceOye,train
+PRICEOY PVT LTD,Shopping,80,PriceOye,train
+PirceOye DHA,Shopping,80,PriceOye,train
+Prcy Branch,Shopping,80,PriceOye,train
+PriceOye,Shopping,80,PriceOye,train
+PriceOye Branch *8835,Shopping,80,PriceOye,train
+PriceOye Gulberg *7305 (PVT) LTD,Shopping,80,PriceOye,train
+Priceye *6875 Islamabad,Shopping,80,PriceOye,train
+priceoye,Shopping,80,PriceOye,train
+priceoye *7738,Shopping,80,PriceOye,train
+CARD Mega.pk,Shopping,81,Mega.pk,train
+IBFT Mega.pk,Shopping,81,Mega.pk,train
+IBFT Mg.pk,Shopping,81,Mega.pk,train
+Mega.pk,Shopping,81,Mega.pk,train
+Mega.pk *2944 POS,Shopping,81,Mega.pk,train
+Mega.pk FSD PVT LTD,Shopping,81,Mega.pk,train
+Mg.pk *8341,Shopping,81,Mega.pk,train
+Mg.pk MUX *1889,Shopping,81,Mega.pk,train
+Mg.pk PEW *2291,Shopping,81,Mega.pk,train
+MgPk,Shopping,81,Mega.pk,train
+POS MEGAPK,Shopping,81,Mega.pk,train
+mega.pk,Shopping,81,Mega.pk,train
+CARD HomeShopping.pk,Shopping,82,HomeShopping.pk,train
+Card Homeshopping.Pk Gulberg,Shopping,82,HomeShopping.pk,train
+HOMESHOPPIN.PK *4633,Shopping,82,HomeShopping.pk,train
+HmShppng.pk,Shopping,82,HomeShopping.pk,train
+HomeShopping.pk,Shopping,82,HomeShopping.pk,train
+HomeShopping.pk KHI,Shopping,82,HomeShopping.pk,train
+HomeShopping.pk Lahore,Shopping,82,HomeShopping.pk,train
+HomeShopping.pk Online,Shopping,82,HomeShopping.pk,train
+HomeShopping.pk RWP *6536,Shopping,82,HomeShopping.pk,train
+HomeShoppingg.pk,Shopping,82,HomeShopping.pk,train
+IBFT HomeShopping.pk Branch,Shopping,82,HomeShopping.pk,train
+PAY* HmShppng.pk *9328,Shopping,82,HomeShopping.pk,train
+IBFT Sana SSfnz,Shopping,83,Sana Safinaz,test
+Sana  Safinaz DHA,Shopping,83,Sana Safinaz,test
+Sana Safinaz,Shopping,83,Sana Safinaz,test
+Sana Safinaz *5819 POS,Shopping,83,Sana Safinaz,test
+Sana Safinaz FSD,Shopping,83,Sana Safinaz,test
+Sana Safinaz PEW,Shopping,83,Sana Safinaz,test
+Sana Safinaz POS *5067,Shopping,83,Sana Safinaz,test
+Sana Sfnz,Shopping,83,Sana Safinaz,test
+Sana afinaz *1209,Shopping,83,Sana Safinaz,test
+Sanaa Safinaz Branch,Shopping,83,Sana Safinaz,test
+sana safinaz,Shopping,83,Sana Safinaz,test
+sana safinaz Onln,Shopping,83,Sana Safinaz,test
+IBFT Maria B *9955 DHA,Shopping,84,Maria B,train
+IBFT maria b *5572,Shopping,84,Maria B,train
+Marai B,Shopping,84,Maria B,train
+Maria B,Shopping,84,Maria B,train
+Maria B Branch,Shopping,84,Maria B,train
+Maria B DHA,Shopping,84,Maria B,train
+Marria B *1769,Shopping,84,Maria B,train
+POS Maria B,Shopping,84,Maria B,train
+POS Maria B *4675,Shopping,84,Maria B,train
+POS Maria B *6122,Shopping,84,Maria B,train
+POS Maria B SFD,Shopping,84,Maria B,train
+maria b dha,Shopping,84,Maria B,train
+CARD Engine (PVT) LTD,Shopping,85,Engine,train
+ENGINE,Shopping,85,Engine,train
+ENGN ONLINE,Shopping,85,Engine,train
+Engine,Shopping,85,Engine,train
+Engine Islamabad,Shopping,85,Engine,train
+Engn,Shopping,85,Engine,train
+Engn Karachi *7609,Shopping,85,Engine,train
+IBFT Engine Gulberg,Shopping,85,Engine,train
+IBFT Engn PEW,Shopping,85,Engine,train
+POS ENINE,Shopping,85,Engine,train
+engine Branch,Shopping,85,Engine,train
+engn,Shopping,85,Engine,train
+CHARCOAAL,Shopping,86,Charcoal,test
+CHARCOAL,Shopping,86,Charcoal,test
+Charcal Online,Shopping,86,Charcoal,test
+Charcoal,Shopping,86,Charcoal,test
+Charcoal *5203,Shopping,86,Charcoal,test
+Charcoal *5856,Shopping,86,Charcoal,test
+Charcoal *6434,Shopping,86,Charcoal,test
+Charcoal *9810 DHA,Shopping,86,Charcoal,test
+Charcoal FSD,Shopping,86,Charcoal,test
+Charcoal Online,Shopping,86,Charcoal,test
+Chrlc,Shopping,86,Charcoal,test
+chrcl PEW,Shopping,86,Charcoal,test
+CARD Cougar *1504,Shopping,87,Cougar,train
+CGR,Shopping,87,Cougar,train
+CGR ONLINE,Shopping,87,Cougar,train
+Cgr,Shopping,87,Cougar,train
+Coougar,Shopping,87,Cougar,train
+Cougaar,Shopping,87,Cougar,train
+Cougaar *2394,Shopping,87,Cougar,train
+Cougaar Online ISB,Shopping,87,Cougar,train
+Cougar,Shopping,87,Cougar,train
+Couggar DHA,Shopping,87,Cougar,train
+Cougr *1276,Shopping,87,Cougar,train
+IBT Cougar,Shopping,87,Cougar,train
+BORAJN,Shopping,88,Borjan,train
+BORJAN ISLAMABAD (PVT) LTD,Shopping,88,Borjan,train
+Borjan,Shopping,88,Borjan,train
+Borjan RWP,Shopping,88,Borjan,train
+Brjn *3100 Branch,Shopping,88,Borjan,train
+CARD Brjn MUX,Shopping,88,Borjan,train
+Card Borjan,Shopping,88,Borjan,train
+IBFT Borjan *6379,Shopping,88,Borjan,train
+PAY* Boran *6432,Shopping,88,Borjan,train
+PAY* Borjan,Shopping,88,Borjan,train
+POS Borjan (PVT) LTD Gulberg,Shopping,88,Borjan,train
+borjan,Shopping,88,Borjan,train
+CARD Habitt ISB *3395,Shopping,89,Habitt,train
+Habitt,Shopping,89,Habitt,train
+Habitt (PVT) LTD FSD,Shopping,89,Habitt,train
+Habitt PVT LTD,Shopping,89,Habitt,train
+Habittt Online KHI,Shopping,89,Habitt,train
+Hbtt,Shopping,89,Habitt,train
+Hbtt *7430 RWP,Shopping,89,Habitt,train
+IBFT Habitt *6877,Shopping,89,Habitt,train
+IBFT Hbtt *1600,Shopping,89,Habitt,train
+PAY* Habitt,Shopping,89,Habitt,train
+POS Haabitt,Shopping,89,Habitt,train
+habitt RWP,Shopping,89,Habitt,train
+CARD K-Electric POS,Bills,90,K-Electric,train
+CARD K-lctrc MUX,Bills,90,K-Electric,train
+K-Electric,Bills,90,K-Electric,train
+K-Electric ISB,Bills,90,K-Electric,train
+K-Electric Online,Bills,90,K-Electric,train
+K-Electric PK,Bills,90,K-Electric,train
+K-LTRC,Bills,90,K-Electric,train
+K-lctrc,Bills,90,K-Electric,train
+POS K-Electric *1760,Bills,90,K-Electric,train
+card k-electric DHA,Bills,90,K-Electric,train
+k-electric brnch,Bills,90,K-Electric,train
+k-lctrc RWP,Bills,90,K-Electric,train
+CARD LESCO FSD,Bills,91,LESCO,train
+IBFT LESCO ISB,Bills,91,LESCO,train
+LESCO,Bills,91,LESCO,train
+LESCO *2778 LHR,Bills,91,LESCO,train
+LESCO *8723,Bills,91,LESCO,train
+LESCO *8844,Bills,91,LESCO,train
+LESCO ISB,Bills,91,LESCO,train
+LESCO LHR,Bills,91,LESCO,train
+LESOC,Bills,91,LESCO,train
+LSC,Bills,91,LESCO,train
+LSC Online *2127,Bills,91,LESCO,train
+PAY* LESCO PEW,Bills,91,LESCO,train
+CARD IESCO,Bills,92,IESCO,train
+IECO *1711,Bills,92,IESCO,train
+IESCO,Bills,92,IESCO,train
+IESCO *1089 Branch DHA,Bills,92,IESCO,train
+IESCO *1639,Bills,92,IESCO,train
+IESCO Lahore (PVT) LTD,Bills,92,IESCO,train
+IESCO Online,Bills,92,IESCO,train
+ISC,Bills,92,IESCO,train
+ISC Branch,Bills,92,IESCO,train
+Iesco *6175 PEW,Bills,92,IESCO,train
+Isc,Bills,92,IESCO,train
+iesco Gulberg,Bills,92,IESCO,train
+CARD MEPCO KHI *4513,Bills,93,MEPCO,train
+IBFT MEPCO POS,Bills,93,MEPCO,train
+MEPCO,Bills,93,MEPCO,train
+MEPCO *6641 Brranch,Bills,93,MEPCO,train
+MEPCO 5*310,Bills,93,MEPCO,train
+MEPCO Online,Bills,93,MEPCO,train
+MPC,Bills,93,MEPCO,train
+MPCO *8904,Bills,93,MEPCO,train
+Mepco Karachi,Bills,93,MEPCO,train
+POS MEPCO,Bills,93,MEPCO,train
+mepcco *9536,Bills,93,MEPCO,train
+mpeco,Bills,93,MEPCO,train
+CARD FSC,Bills,94,FESCO,train
+FEESCO LHR,Bills,94,FESCO,train
+FESCO,Bills,94,FESCO,train
+FESCO *7618,Bills,94,FESCO,train
+FESCO POS,Bills,94,FESCO,train
+FESSCO *4281,Bills,94,FESCO,train
+FSECO,Bills,94,FESCO,train
+Fesco Islamabad,Bills,94,FESCO,train
+IBFT FESO,Bills,94,FESCO,train
+PAY* FESCO Online,Bills,94,FESCO,train
+fesco Online KHI,Bills,94,FESCO,train
+fsc Online,Bills,94,FESCO,train
+IBFT PESCO (PVT) LTD,Bills,95,PESCO,val
+PECSO,Bills,95,PESCO,val
+PEESCO RWP,Bills,95,PESCO,val
+PESCCO RWP,Bills,95,PESCO,val
+PESCO,Bills,95,PESCO,val
+PESCO *9462 Online,Bills,95,PESCO,val
+PESCO PVT LTD,Bills,95,PESCO,val
+PESOC,Bills,95,PESCO,val
+PESOC *8896,Bills,95,PESCO,val
+PSC,Bills,95,PESCO,val
+PSC *6565,Bills,95,PESCO,val
+Pesco *6603,Bills,95,PESCO,val
+GEEPCO PVT LTD,Bills,96,GEPCO,train
+GEPCO,Bills,96,GEPCO,train
+GEPCO *2650,Bills,96,GEPCO,train
+GEPCO *9374 FSD,Bills,96,GEPCO,train
+GPC ISB,Bills,96,GEPCO,train
+GPC Online,Bills,96,GEPCO,train
+GPC PK,Bills,96,GEPCO,train
+Gepco Pvt Ltd Khi,Bills,96,GEPCO,train
+PAY* GEPCO RWP,Bills,96,GEPCO,train
+POS GECO *9232,Bills,96,GEPCO,train
+POS GEPCO DHA *9490,Bills,96,GEPCO,train
+gpc *9871,Bills,96,GEPCO,train
+Card Hesco,Bills,97,HESCO,train
+HECO PK,Bills,97,HESCO,train
+HECSO,Bills,97,HESCO,train
+HESCO,Bills,97,HESCO,train
+HESCO *25577,Bills,97,HESCO,train
+HESCO Karaachi,Bills,97,HESCO,train
+HESCO PEW,Bills,97,HESCO,train
+HESCO PEW *4449,Bills,97,HESCO,train
+HSC ISB,Bills,97,HESCO,train
+IBFT HESCO *5111,Bills,97,HESCO,train
+IBFT HESCO POS Islamabad,Bills,97,HESCO,train
+PAY* HESCO *3389 Lahore,Bills,97,HESCO,train
+CARD QESCO Oline,Bills,98,QESCO,test
+IBFT QESCO PK,Bills,98,QESCO,test
+IBFT QSC FSD,Bills,98,QESCO,test
+QEESCO MUX,Bills,98,QESCO,test
+QESCO,Bills,98,QESCO,test
+QESCO *5694,Bills,98,QESCO,test
+QESCO *6752,Bills,98,QESCO,test
+QESCO LHR,Bills,98,QESCO,test
+QESCO MUX,Bills,98,QESCO,test
+QESCO PK,Bills,98,QESCO,test
+QESO,Bills,98,QESCO,test
+QSSC,Bills,98,QESCO,test
+IBFT Sui Northern Gas POS *9987,Bills,99,Sui Northern Gas,train
+PAY* Sui NorthernG as,Bills,99,Sui Northern Gas,train
+POS Sui Northern Gas *2702,Bills,99,Sui Northern Gas,train
+SUI NORTHERN GAS,Bills,99,Sui Northern Gas,train
+Sui NNorthern Gas,Bills,99,Sui Northern Gas,train
+Sui Noorthern Gas *3071,Bills,99,Sui Northern Gas,train
+Sui Norrthern Gas Karachi,Bills,99,Sui Northern Gas,train
+Sui Northern Gas,Bills,99,Sui Northern Gas,train
+Sui Northern Gas (PVT) LTD DHA,Bills,99,Sui Northern Gas,train
+Sui Northern Gas *2687,Bills,99,Sui Northern Gas,train
+Sui Northern Gas Gulberg,Bills,99,Sui Northern Gas,train
+sui northern gas,Bills,99,Sui Northern Gas,train
+CARD Sui Southern Gas *1149 PK,Bills,100,Sui Southern Gas,train
+CARD Sui Southern Gas *3675 PEW,Bills,100,Sui Southern Gas,train
+CARD Sui Southern Gas PK,Bills,100,Sui Southern Gas,train
+IBFT Sui Southern Gas POS,Bills,100,Sui Southern Gas,train
+SUI SOUTHERN GAS MUX,Bills,100,Sui Southern Gas,train
+Sui Southeern Gas DHA,Bills,100,Sui Southern Gas,train
+Sui Southern Gas,Bills,100,Sui Southern Gas,train
+Sui Southern Gas **8126,Bills,100,Sui Southern Gas,train
+Sui Southern Gas *4721,Bills,100,Sui Southern Gas,train
+Sui Southern Gas ISB,Bills,100,Sui Southern Gas,train
+Sui Southern Gas Online *1136,Bills,100,Sui Southern Gas,train
+Sui Southern Gas PVT LTD,Bills,100,Sui Southern Gas,train
+IBFT PTCL,Bills,101,PTCL,train
+PCTL Lahore,Bills,101,PTCL,train
+PTCL,Bills,101,PTCL,train
+PTCL *1317 ISB,Bills,101,PTCL,train
+PTCL *8257,Bills,101,PTCL,train
+PTCL Branch *1519,Bills,101,PTCL,train
+PTCL FSD,Bills,101,PTCL,train
+PTCL LHR,Bills,101,PTCL,train
+PTCL PEW PK,Bills,101,PTCL,train
+Pos Ptcl,Bills,101,PTCL,train
+ptcl,Bills,101,PTCL,train
+ptl,Bills,101,PTCL,train
+NAYATEEL,Bills,102,Nayatel,test
+NAYATEL *1688 Islamabad,Bills,102,Nayatel,test
+Nayate l*6113,Bills,102,Nayatel,test
+Nayatel,Bills,102,Nayatel,test
+Nayatel *2497,Bills,102,Nayatel,test
+Nayatel Gulberg,Bills,102,Nayatel,test
+Nyaatel,Bills,102,Nayatel,test
+Nyt l*3539,Bills,102,Nayatel,test
+Nytl Pk,Bills,102,Nayatel,test
+PAY* Nayatel PVT LTD Gulberg,Bills,102,Nayatel,test
+nayatel (pvt) ltd,Bills,102,Nayatel,test
+nytl,Bills,102,Nayatel,test
+CARD StormFiber,Bills,103,StormFiber,train
+IBFT StormFiber POS,Bills,103,StormFiber,train
+PAY* StormFiber *1349,Bills,103,StormFiber,train
+POS StormFiber Lahore,Bills,103,StormFiber,train
+StormFiber,Bills,103,StormFiber,train
+StormFiber *5107 PVT LTD Lahore,Bills,103,StormFiber,train
+StormFiber *9892 (PVT) LTD,Bills,103,StormFiber,train
+StormFiber Karachi Branch,Bills,103,StormFiber,train
+StormFiber MUX PK,Bills,103,StormFiber,train
+Stormfiebr,Bills,103,StormFiber,train
+Strmfbr Mux,Bills,103,StormFiber,train
+StromFiber,Bills,103,StormFiber,train
+Card Jazz Postpaid,Bills,104,Jazz Postpaid,val
+JAZZ POSTPAID,Bills,104,Jazz Postpaid,val
+JAZZ POSTPAID *5355 ONLINE,Bills,104,Jazz Postpaid,val
+Jaz zPostpaid Online,Bills,104,Jazz Postpaid,val
+Jazz Postpaid,Bills,104,Jazz Postpaid,val
+Jazz Postpaid DHA,Bills,104,Jazz Postpaid,val
+Jazz Postpaid Gulberg,Bills,104,Jazz Postpaid,val
+Jazz Postpaid LHR,Bills,104,Jazz Postpaid,val
+Jazz Postpaid Online,Bills,104,Jazz Postpaid,val
+Jazz Pstpd *5638 PEW,Bills,104,Jazz Postpaid,val
+POS Jazz Postppaid *5193,Bills,104,Jazz Postpaid,val
+jazz postpaid,Bills,104,Jazz Postpaid,val
+CARD Zong Postpaid Branch *6299,Bills,105,Zong Postpaid,train
+PAY* Zong Postpaid Karachi,Bills,105,Zong Postpaid,train
+POS ZONG POSTPAID Online,Bills,105,Zong Postpaid,train
+Zng Postpaid,Bills,105,Zong Postpaid,train
+Zong  Postpaid,Bills,105,Zong Postpaid,train
+Zong Postaid DHA,Bills,105,Zong Postpaid,train
+Zong Postpaid,Bills,105,Zong Postpaid,train
+Zong Postpaid Oline MUX,Bills,105,Zong Postpaid,train
+Zong Postpaid POS *7505,Bills,105,Zong Postpaid,train
+Zong Pstpd,Bills,105,Zong Postpaid,train
+Zong Pstpd PVT LTD *3733,Bills,105,Zong Postpaid,train
+Zong Pstpdd RWP,Bills,105,Zong Postpaid,train
+CARD Telenor Postpaid *2974,Bills,106,Telenor Postpaid,train
+IBFT Telenor Postpaid,Bills,106,Telenor Postpaid,train
+IBFT Telenor Postpaid FSD,Bills,106,Telenor Postpaid,train
+PAY* Telenor Postpaid *8999,Bills,106,Telenor Postpaid,train
+POS Telenor Postpaid *6478,Bills,106,Telenor Postpaid,train
+POS Telenor Postpaid FSD Online,Bills,106,Telenor Postpaid,train
+PS Tlnr Postpaid,Bills,106,Telenor Postpaid,train
+TELENOR PSSTPD,Bills,106,Telenor Postpaid,train
+Telenor Postpaid,Bills,106,Telenor Postpaid,train
+Telenor Postpaid MUX,Bills,106,Telenor Postpaid,train
+Tlnr Postpaid DHA,Bills,106,Telenor Postpaid,train
+tlnr postpaid FSD,Bills,106,Telenor Postpaid,train
+PAY* Ufone Postpaid Karachi *8993,Bills,107,Ufone Postpaid,val
+POS Ufone Postpaid,Bills,107,Ufone Postpaid,val
+Ufn Postpaid,Bills,107,Ufone Postpaid,val
+Ufone Postpaaid,Bills,107,Ufone Postpaid,val
+Ufone Postpad,Bills,107,Ufone Postpaid,val
+Ufone Postpaid,Bills,107,Ufone Postpaid,val
+Ufone Postpaid (PVT) LTD *3165,Bills,107,Ufone Postpaid,val
+Ufone Postpaid *1807,Bills,107,Ufone Postpaid,val
+Ufone Postpaid Online,Bills,107,Ufone Postpaid,val
+Ufone Postpid,Bills,107,Ufone Postpaid,val
+Ufone Pstpd DHA (PVT) LTD,Bills,107,Ufone Postpaid,val
+ufone postpaid *7529 online,Bills,107,Ufone Postpaid,val
+IBFT Wateen,Bills,108,Wateen,test
+PAY* Wateen *6706 PK,Bills,108,Wateen,test
+Waeten Online,Bills,108,Wateen,test
+Wateen,Bills,108,Wateen,test
+Wateen Branch,Bills,108,Wateen,test
+Wateen Islamabad,Bills,108,Wateen,test
+Wateen Islamabad POS,Bills,108,Wateen,test
+Wateen POS,Bills,108,Wateen,test
+Wateen Rwp *4271,Bills,108,Wateen,test
+Watteen KHI,Bills,108,Wateen,test
+Wtn,Bills,108,Wateen,test
+wateen,Bills,108,Wateen,test
+IBFT WASA Lahore Krch,Bills,109,WASA Lahore,train
+PS WASA Lahore Branch,Bills,109,WASA Lahore,train
+WASA LAHORE Branch,Bills,109,WASA Lahore,train
+WASA LHR BRANCH,Bills,109,WASA Lahore,train
+WASA Lahore,Bills,109,WASA Lahore,train
+WASA Lahore (PVT) LTD,Bills,109,WASA Lahore,train
+WASA Lahore *5445,Bills,109,WASA Lahore,train
+WASA Lahore *9709,Bills,109,WASA Lahore,train
+WASA Lahore Karachi,Bills,109,WASA Lahore,train
+WASA Lahore Karachi *2631,Bills,109,WASA Lahore,train
+WSAA Lahore,Bills,109,WASA Lahore,train
+Wasa Lahhore Gulberg,Bills,109,WASA Lahore,train
+Karaachi Water & Sewerage PEW,Bills,110,Karachi Water & Sewerage,train
+Karachi Water & Sewerage,Bills,110,Karachi Water & Sewerage,train
+Karachi Water & Sewerage MUX,Bills,110,Karachi Water & Sewerage,train
+Karachi Water & Sewerage PVT LTD,Bills,110,Karachi Water & Sewerage,train
+Karachi Water & Swrg PK,Bills,110,Karachi Water & Sewerage,train
+Karachi Water &Swrg ISB,Bills,110,Karachi Water & Sewerage,train
+Karachi Water &Swrg Islamabad,Bills,110,Karachi Water & Sewerage,train
+Karachi Waterr & Sewerage PK,Bills,110,Karachi Water & Sewerage,train
+Karachi Wter & Sewerage,Bills,110,Karachi Water & Sewerage,train
+Karachi Wtr&  Sewerage,Bills,110,Karachi Water & Sewerage,train
+PAY* Karachi Water & Sewerage POS *1301,Bills,110,Karachi Water & Sewerage,train
+PAY* Karahi Water & Sewerage Islamabad,Bills,110,Karachi Water & Sewerage,train
+CARD Netflix *7126 ISB,Bills,111,Netflix,train
+IBFT Netflix,Bills,111,Netflix,train
+Neftlix,Bills,111,Netflix,train
+Neftlix (PVT) LTD ISB,Bills,111,Netflix,train
+Netflix,Bills,111,Netflix,train
+Netflix *8258 Branch,Bills,111,Netflix,train
+Netflix LHR,Bills,111,Netflix,train
+Netflix Lahore,Bills,111,Netflix,train
+Netflix PVT LTD,Bills,111,Netflix,train
+PAY* Netflix *3253,Bills,111,Netflix,train
+PAY* Ntflx Gulberg,Bills,111,Netflix,train
+ibft netflix,Bills,111,Netflix,train
+IBFT Spotify *5989,Bills,112,Spotify,train
+Spotfy *8496 POS,Bills,112,Spotify,train
+Spotify,Bills,112,Spotify,train
+Spotify Branch *9784,Bills,112,Spotify,train
+Spotify FSD *1893,Bills,112,Spotify,train
+Spotify Islamabad,Bills,112,Spotify,train
+Spotify Lahore,Bills,112,Spotify,train
+Sptfy,Bills,112,Spotify,train
+Sptfy *4110,Bills,112,Spotify,train
+Sptfy KHI *9202,Bills,112,Spotify,train
+Sptfy MUX *8387,Bills,112,Spotify,train
+stfy,Bills,112,Spotify,train
+CARD Tamasha Branch,Bills,113,Tamasha,train
+IBFT taamasha,Bills,113,Tamasha,train
+PAY* Tamasha,Bills,113,Tamasha,train
+PAY* msh,Bills,113,Tamasha,train
+POS Tamasha,Bills,113,Tamasha,train
+TMSH,Bills,113,Tamasha,train
+Tamasha,Bills,113,Tamasha,train
+Tamasha *9153,Bills,113,Tamasha,train
+Tmaasha RWP,Bills,113,Tamasha,train
+Tmasha MUX *3686,Bills,113,Tamasha,train
+Tmsh,Bills,113,Tamasha,train
+Tsmh,Bills,113,Tamasha,train
+CARD Transworld Internet,Bills,114,Transworld Internet,train
+POS Transworld Internet *2300,Bills,114,Transworld Internet,train
+TRANSWORLD INTERNET PVT LTD *5496,Bills,114,Transworld Internet,train
+Transworld Internet,Bills,114,Transworld Internet,train
+Transworld Internet Gulberg,Bills,114,Transworld Internet,train
+Transworld Internet Pvt Ltd Islamabad,Bills,114,Transworld Internet,train
+Transworld Intrnt,Bills,114,Transworld Internet,train
+Trnswrld  Internet,Bills,114,Transworld Internet,train
+Trnswrld Internet *4425,Bills,114,Transworld Internet,train
+Trnswrld Internet LHR,Bills,114,Transworld Internet,train
+pos transworld internet pvt ltd,Bills,114,Transworld Internet,train
+transworld iternet pk,Bills,114,Transworld Internet,train
+CARD Fbrlnk Online,Bills,115,Fiberlink,train
+CARD Fiberlink PEW,Bills,115,Fiberlink,train
+FIBERLINK,Bills,115,Fiberlink,train
+Fbrlnk Branch,Bills,115,Fiberlink,train
+Fbrrlnk PK,Bills,115,Fiberlink,train
+Fibberlink,Bills,115,Fiberlink,train
+Fiberlink,Bills,115,Fiberlink,train
+Fiberlink *2932,Bills,115,Fiberlink,train
+IBFT Fiberlikn *4812,Bills,115,Fiberlink,train
+POS Fbrlnk,Bills,115,Fiberlink,train
+fbrlnk branch,Bills,115,Fiberlink,train
+fiberlink pk,Bills,115,Fiberlink,train
+CARD COMSATS University POS,Education,116,COMSATS University,train
+COMSAS University,Education,116,COMSATS University,train
+COMSAT SUniversity *1477,Education,116,COMSATS University,train
+COMSATS Universiity,Education,116,COMSATS University,train
+COMSATS University,Education,116,COMSATS University,train
+COMSATS University *4893,Education,116,COMSATS University,train
+COMSATS University FSD,Education,116,COMSATS University,train
+COMSATS University POS,Education,116,COMSATS University,train
+COSATS University POS,Education,116,COMSATS University,train
+IBFT CMOSATS University PK,Education,116,COMSATS University,train
+IBFT COMSATS University *1917,Education,116,COMSATS University,train
+POS COMSATS Unvrsty ISB,Education,116,COMSATS University,train
+IBFT NUST RWP PK,Education,117,NUST,test
+IBFT Nust,Education,117,NUST,test
+NST,Education,117,NUST,test
+NSUT,Education,117,NUST,test
+NUST,Education,117,NUST,test
+NUST *4116,Education,117,NUST,test
+NUST *4541 Online,Education,117,NUST,test
+NUST MUX,Education,117,NUST,test
+NUST PK *3446,Education,117,NUST,test
+NUT,Education,117,NUST,test
+PAY* NUST,Education,117,NUST,test
+nust,Education,117,NUST,test
+FAST NCS,Education,118,FAST NUCES,train
+FAST NCS PVT LTD,Education,118,FAST NUCES,train
+FAST NUCES,Education,118,FAST NUCES,train
+FAST NUCES DHA,Education,118,FAST NUCES,train
+FAST NUCES Islammabad,Education,118,FAST NUCES,train
+FAST NUCES KHI,Education,118,FAST NUCES,train
+IBFT FAST NUCES Branch Islamabad,Education,118,FAST NUCES,train
+POS FAST NUCES (PVT) LTD,Education,118,FAST NUCES,train
+POS FAST NUCES *7987,Education,118,FAST NUCES,train
+POS Fast Nuces,Education,118,FAST NUCES,train
+fast nuces,Education,118,FAST NUCES,train
+fast nuces *8625,Education,118,FAST NUCES,train
+IBFT LUMS ISB,Education,119,LUMS,test
+IBFT LUMS MUX,Education,119,LUMS,test
+LUMMS,Education,119,LUMS,test
+LUMS,Education,119,LUMS,test
+LUMS *6412 MUX,Education,119,LUMS,test
+LUMS *7773,Education,119,LUMS,test
+LUMS Isamabad,Education,119,LUMS,test
+LUMS POS,Education,119,LUMS,test
+PAY* LUMS (PVT) LTD,Education,119,LUMS,test
+POS LUMS Lhr,Education,119,LUMS,test
+POS LUMS PEW,Education,119,LUMS,test
+lums *2070,Education,119,LUMS,test
+CARD University of the unjab PVT LTD,Education,120,University of the Punjab,train
+IBFT UNIVERSITY OF THE PUNJAB PVT LTD,Education,120,University of the Punjab,train
+Univeersity of the Pnjb *6330,Education,120,University of the Punjab,train
+University f the Punjab,Education,120,University of the Punjab,train
+University of the Punjab,Education,120,University of the Punjab,train
+University of the Punjab ISB,Education,120,University of the Punjab,train
+University of the Punjab Online *8326,Education,120,University of the Punjab,train
+Unvrsty Of The Punjab,Education,120,University of the Punjab,train
+pay* university of thep unjab,Education,120,University of the Punjab,train
+university of the punjab *7648 KHI,Education,120,University of the Punjab,train
+universityo f the punjab,Education,120,University of the Punjab,train
+unvrsty f the punjab,Education,120,University of the Punjab,train
+CARD Virtual University Karachi,Education,121,Virtual University,train
+CARD Virtual Universtiy,Education,121,Virtual University,train
+CARD Virutal University *3224,Education,121,Virtual University,train
+PAY* Virtual Universit y*8130,Education,121,Virtual University,train
+PAY* Virtual University *5726,Education,121,Virtual University,train
+POS VIRTUAL UNIVERSITY KHI,Education,121,Virtual University,train
+POS Virtual University PEW,Education,121,Virtual University,train
+Virtual Uiversity *9220 Karachi,Education,121,Virtual University,train
+Virtual University,Education,121,Virtual University,train
+Virtual Unvrrsty,Education,121,Virtual University,train
+Virtual Unvrsty *7303,Education,121,Virtual University,train
+virtual university onlie,Education,121,Virtual University,train
+ALLAMA IQBAL OPEN UNIVERSITY (PVT) LTD *9283,Education,122,Allama Iqbal Open University,train
+Allama Iqabl Open Unvrsty,Education,122,Allama Iqbal Open University,train
+Allama Iqbal Open Uniiversity,Education,122,Allama Iqbal Open University,train
+Allama Iqbal Open University,Education,122,Allama Iqbal Open University,train
+Allama Iqbal Open University *2279,Education,122,Allama Iqbal Open University,train
+Allama Iqbal Open University Gulberg,Education,122,Allama Iqbal Open University,train
+Allama Iqbal Open Unvrsty,Education,122,Allama Iqbal Open University,train
+Allama IqbalOpen University PK *3744,Education,122,Allama Iqbal Open University,train
+Allm Iqbal Open University,Education,122,Allama Iqbal Open University,train
+Card Allama Iqbal Open University *8687,Education,122,Allama Iqbal Open University,train
+IBFT Allm Iqbaal Open University,Education,122,Allama Iqbal Open University,train
+allama iqbal open university Lhr,Education,122,Allama Iqbal Open University,train
+BEACONHOUSE SCHOOL SSYTEM,Education,123,Beaconhouse School System,test
+Beaconhose School System *9724,Education,123,Beaconhouse School System,test
+Beaconhouse School System,Education,123,Beaconhouse School System,test
+Beaconhouse School System Islamabad,Education,123,Beaconhouse School System,test
+Beaconhouse School Systm FSD,Education,123,Beaconhouse School System,test
+Beaconhouse School Systm LHR,Education,123,Beaconhouse School System,test
+Beaconhouse cShool System FSD *4869,Education,123,Beaconhouse School System,test
+CARD Beaconhouse School System,Education,123,Beaconhouse School System,test
+IBFT Beaconhouse School System,Education,123,Beaconhouse School System,test
+PAY* Beaconhouse School System *8211,Education,123,Beaconhouse School System,test
+POS Beaconhouse School SSystem MUX,Education,123,Beaconhouse School System,test
+beaconhouse school system pvt) ltd,Education,123,Beaconhouse School System,test
+CARD The Ctiy School *9690,Education,124,The City School,train
+IBFT The City School *4193 Gulberg,Education,124,The City School,train
+IBFT The City School *6488,Education,124,The City School,train
+POS The City School DHA,Education,124,The City School,train
+The City SSchool PVT LTD,Education,124,The City School,train
+The City Schl,Education,124,The City School,train
+The City School,Education,124,The City School,train
+The City School *5641 PK RWP,Education,124,The City School,train
+The City School LHR Branch,Education,124,The City School,train
+The City School POS,Education,124,The City School,train
+The City School Pk,Education,124,The City School,train
+the city school,Education,124,The City School,train
+PAY* Roots Millennium Schools,Education,125,Roots Millennium Schools,train
+POS Roots Millennium Scohols,Education,125,Roots Millennium Schools,train
+ROOTS MILLENNIUM SCHOOLS FSD,Education,125,Roots Millennium Schools,train
+Roots  Millennium Schools Lahore Branch,Education,125,Roots Millennium Schools,train
+Roots Millennium Schls,Education,125,Roots Millennium Schools,train
+Roots Millennium Schools,Education,125,Roots Millennium Schools,train
+Roots Millennium Schools *1984 PK,Education,125,Roots Millennium Schools,train
+Roots Millennium Schools *5243,Education,125,Roots Millennium Schools,train
+Roots Millennium Schools Branch *6298,Education,125,Roots Millennium Schools,train
+Roots Millennium Schools KHI *9056,Education,125,Roots Millennium Schools,train
+Roots MillenniumS chools,Education,125,Roots Millennium Schools,train
+Roots Mllnnm Schools,Education,125,Roots Millennium Schools,train
+Card The Educators Pk,Education,126,The Educators,train
+Ibft The Educators *6463,Education,126,The Educators,train
+PAY* THE EDUCATORS,Education,126,The Educators,train
+THE EDUCATORS,Education,126,The Educators,train
+THE EDUCATORS *1014,Education,126,The Educators,train
+The Edcators,Education,126,The Educators,train
+The Edctrs,Education,126,The Educators,train
+The Eduators,Education,126,The Educators,train
+The Educators,Education,126,The Educators,train
+The Educators Karachi,Education,126,The Educators,train
+the edctrs *7617,Education,126,The Educators,train
+the educators *2485,Education,126,The Educators,train
+Lahore Grammar School,Education,127,Lahore Grammar School,train
+Lahore Grammar School *1312,Education,127,Lahore Grammar School,train
+Lahore Grammar School *4129,Education,127,Lahore Grammar School,train
+Lahore Grammar School Gulberg,Education,127,Lahore Grammar School,train
+Lahore Grammar School LHR,Education,127,Lahore Grammar School,train
+Lahore Grammar School PVT LTD,Education,127,Lahore Grammar School,train
+Lahore Grmmr School *34440,Education,127,Lahore Grammar School,train
+Lahore Grmmr School KHI *9856,Education,127,Lahore Grammar School,train
+Lahorre Grammar School *6886,Education,127,Lahore Grammar School,train
+Lhr Grammar School,Education,127,Lahore Grammar School,train
+Lhr Grammar School POS *1268,Education,127,Lahore Grammar School,train
+lahore rgammar school,Education,127,Lahore Grammar School,train
+CARD Coursera,Education,128,Coursera,train
+Courseera,Education,128,Coursera,train
+Courser Branch,Education,128,Coursera,train
+Coursera,Education,128,Coursera,train
+Coursera (PVT) LTD,Education,128,Coursera,train
+Coursera *3796,Education,128,Coursera,train
+Coursera UMX,Education,128,Coursera,train
+Crsr,Education,128,Coursera,train
+Crsr LHR,Education,128,Coursera,train
+IBFT COURSERA GULBERG,Education,128,Coursera,train
+PA*Y coursera,Education,128,Coursera,train
+PAY* coursera,Education,128,Coursera,train
+PAY* Udemy 3*617,Education,129,Udemy,val
+UDEMY,Education,129,Udemy,val
+UDEMY *4860,Education,129,Udemy,val
+UDEMY RWP PVT LTD,Education,129,Udemy,val
+Udeemy Islamabad *5934,Education,129,Udemy,val
+Udemy,Education,129,Udemy,val
+Udemy (PVT) LTTD,Education,129,Udemy,val
+Udemy Gulberg,Education,129,Udemy,val
+Udmy,Education,129,Udemy,val
+Udmy *4919,Education,129,Udemy,val
+Udmy Branch *3079,Education,129,Udemy,val
+udemy,Education,129,Udemy,val
+CARD Edx Islamabad,Education,130,edX,train
+CARD edX RWP,Education,130,edX,train
+EDX Lahore,Education,130,edX,train
+edX,Education,130,edX,train
+edX (PVT) LTD,Education,130,edX,train
+edX *2710,Education,130,edX,train
+edX *3374,Education,130,edX,train
+edX *7119,Education,130,edX,train
+edX *8936,Education,130,edX,train
+edX Branch *6336 RWP,Education,130,edX,train
+edX DHA,Education,130,edX,train
+edX POS FSD,Education,130,edX,train
+PAY* Saeed Book Bank PK LHR,Education,131,Saeed Book Bank,train
+POS SAEED BOOK BANK *8711,Education,131,Saeed Book Bank,train
+SD BOOK BANK POS,Education,131,Saeed Book Bank,train
+Saeed Book Bank,Education,131,Saeed Book Bank,train
+Saeed Book Bank *4181,Education,131,Saeed Book Bank,train
+Saeed Book Bank *6629 RWP,Education,131,Saeed Book Bank,train
+Saeed Book Bank *8757 Lahore,Education,131,Saeed Book Bank,train
+Saeed Book Bank ISB,Education,131,Saeed Book Bank,train
+Saeed Book Bank Islamabad,Education,131,Saeed Book Bank,train
+Saeed Book Bank MUX,Education,131,Saeed Book Bank,train
+Saeed Boook Bank,Education,131,Saeed Book Bank,train
+saeed book bank,Education,131,Saeed Book Bank,train
+Lbrty Ooks,Education,132,Liberty Books,val
+Libeerty Books POS,Education,132,Liberty Books,val
+Liberty Bks *2605,Education,132,Liberty Books,val
+Liberty Books,Education,132,Liberty Books,val
+Liberty Books *2361 Karachi,Education,132,Liberty Books,val
+Liberty Books *9887 Online,Education,132,Liberty Books,val
+Liberty Books Gulberg POS,Education,132,Liberty Books,val
+Liberty Books PK,Education,132,Liberty Books,val
+LibertyB ooks,Education,132,Liberty Books,val
+Liebrty Books,Education,132,Liberty Books,val
+POS Liberty Books,Education,132,Liberty Books,val
+POS liberty  books,Education,132,Liberty Books,val
+FBISE,Education,133,FBISE,train
+FBISE Branch Karachi,Education,133,FBISE,train
+FBISE NOLINE,Education,133,FBISE,train
+FBISE Online *1669,Education,133,FBISE,train
+FBS (PVT) LTD,Education,133,FBISE,train
+FBS *9629,Education,133,FBISE,train
+FBS RWP,Education,133,FBISE,train
+FBSS,Education,133,FBISE,train
+Fbisse *4437,Education,133,FBISE,train
+IBFT FBISE FSD Online,Education,133,FBISE,train
+PAY* fbise,Education,133,FBISE,train
+fbise *2038 pk,Education,133,FBISE,train
+BIS Lahore,Education,134,BISE Lahore,train
+BISE LAHORE LHR,Education,134,BISE Lahore,train
+BISE Laahore Branch *6346,Education,134,BISE Lahore,train
+BISE Lahore,Education,134,BISE Lahore,train
+BISE Lahore *3634 DHA,Education,134,BISE Lahore,train
+BISE Lahore POS *1351,Education,134,BISE Lahore,train
+BISELhr,Education,134,BISE Lahore,train
+Bise Lahhore (PVT) LTD,Education,134,BISE Lahore,train
+CARD BISE Lahore FSD (PVT) LTD,Education,134,BISE Lahore,train
+IBFT BISE LAHORE,Education,134,BISE Lahore,train
+PAY* BISE Lahore,Education,134,BISE Lahore,train
+bise lahore (pvt) ltd,Education,134,BISE Lahore,train
+BRITISH COUNCIL EILTS,Education,135,British Council IELTS,train
+British Cncl IELTS PPK,Education,135,British Council IELTS,train
+British Council IELTS,Education,135,British Council IELTS,train
+British Council IELTS Branch DDHA,Education,135,British Council IELTS,train
+British Council IELTS MUX *4022 (PVT) LTD,Education,135,British Council IELTS,train
+British Council IELTS RWP,Education,135,British Council IELTS,train
+British Council Ielts,Education,135,British Council IELTS,train
+Brtsh Council IELTS KHI POS,Education,135,British Council IELTS,train
+CARD British Council IELTS,Education,135,British Council IELTS,train
+CARD British Council IELTS MUX,Education,135,British Council IELTS,train
+british council ielts,Education,135,British Council IELTS,train
+british counicl ielts POS,Education,135,British Council IELTS,train
+CARD NTSS Test Fee,Education,136,NTS Test Fee,train
+NTS Tes Fee,Education,136,NTS Test Fee,train
+NTS Test Fee,Education,136,NTS Test Fee,train
+NTS Test Fee *6206,Education,136,NTS Test Fee,train
+NTS Test Fee *6855,Education,136,NTS Test Fee,train
+NTS Test Fee Online *2435,Education,136,NTS Test Fee,train
+NTS Test Fee PVT LTD,Education,136,NTS Test Fee,train
+NTS Test eFe FSD,Education,136,NTS Test Fee,train
+Nts Test Fee,Education,136,NTS Test Fee,train
+ibft nts test fee,Education,136,NTS Test Fee,train
+nts test fee Online,Education,136,NTS Test Fee,train
+nts test fee pk,Education,136,NTS Test Fee,train
+Aga Khan University Examination Board,Education,137,Aga Khan University Examination Board,train
+Aga Khan University Examination Board *8571 DHA,Education,137,Aga Khan University Examination Board,train
+Aga Khan University Examination Board FSD,Education,137,Aga Khan University Examination Board,train
+Aga Khan University Examination Board PK,Education,137,Aga Khan University Examination Board,train
+Aga Khan University Examinatioon Board,Education,137,Aga Khan University Examination Board,train
+Aga KhanU niversity Exmntn Board,Education,137,Aga Khan University Examination Board,train
+IBFT Aga Khan University Examination Board,Education,137,Aga Khan University Examination Board,train
+IBFT Aga Khan University Examination Board *3683,Education,137,Aga Khan University Examination Board,train
+IBFT Aga Khan University ExaminationB oard,Education,137,Aga Khan University Examination Board,train
+PAY* Aga Khan Univerrsity Examination Board PEW,Education,137,Aga Khan University Examination Board,train
+POS Aga Khan University Examination Board **3286,Education,137,Aga Khan University Examination Board,train
+Pos Aga Khan University Examination Board *7708,Education,137,Aga Khan University Examination Board,train
+CARD Dar-e-Arqam Schools *5225,Education,138,Dar-e-Arqam Schools,train
+DR--RRQM SCHOOLS,Education,138,Dar-e-Arqam Schools,train
+Da-e-Arqam Schools PK,Education,138,Dar-e-Arqam Schools,train
+Dar-E-Arqam Schls,Education,138,Dar-e-Arqam Schools,train
+Dar-e-Arqam Schools,Education,138,Dar-e-Arqam Schools,train
+Dar-e-Arqam Schools DHA *5009,Education,138,Dar-e-Arqam Schools,train
+IBFT Dar-e-Arqam Schls MUX,Education,138,Dar-e-Arqam Schools,train
+IBFT Dar-e-Arqam cShools,Education,138,Dar-e-Arqam Schools,train
+dar-e-arqam schools,Education,138,Dar-e-Arqam Schools,train
+dar-e-arqam schools DHA (PVT) LTD,Education,138,Dar-e-Arqam Schools,train
+dar-e-arqam schools fsd,Education,138,Dar-e-Arqam Schools,train
+pos dar-e-arqam schools (PVT) LTD,Education,138,Dar-e-Arqam Schools,train
+ALLIED SCHOOLS,Education,139,Allied Schools,train
+Allied Schls PVT LTD DHA,Education,139,Allied Schools,train
+Allied Schools,Education,139,Allied Schools,train
+Allied Schools *2830,Education,139,Allied Schools,train
+Allied Schools ISB,Education,139,Allied Schools,train
+CARD Allied Schools,Education,139,Allied Schools,train
+IBFT Allied Schools Branch,Education,139,Allied Schools,train
+IBFT Allied Schools POS *3671,Education,139,Allied Schools,train
+PAY* Allie dSchools FSD,Education,139,Allied Schools,train
+POS ALLIED SCHOOLS,Education,139,Allied Schools,train
+POS Allied Schools Islmbd,Education,139,Allied Schools,train
+allied schools,Education,139,Allied Schools,train
+KIPS ACADEMY LHR,Education,140,Kips Academy,train
+Kips Aacdemy,Education,140,Kips Academy,train
+Kips Academy,Education,140,Kips Academy,train
+Kips Academy DHA,Education,140,Kips Academy,train
+Kips Acdmy (PVT) LTD,Education,140,Kips Academy,train
+Kips Acdmy Lahore,Education,140,Kips Academy,train
+PAY* Kips Academy,Education,140,Kips Academy,train
+PAY* Kips cAademy,Education,140,Kips Academy,train
+POS Kips Academy,Education,140,Kips Academy,train
+POS Kipss Academy FSD,Education,140,Kips Academy,train
+kips academy,Education,140,Kips Academy,train
+pos kips acdmy,Education,140,Kips Academy,train

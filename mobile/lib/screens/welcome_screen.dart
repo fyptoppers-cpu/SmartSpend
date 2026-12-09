@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'auth_screens.dart';
+import 'server_dialog.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -47,6 +48,8 @@ class WelcomeScreen extends StatelessWidget {
                                 style: TextStyle(fontSize: 13, color: AppColors.onDarkMuted)),
                           ],
                         ),
+                        const Spacer(),
+                        const ServerSettingsButton(color: AppColors.onDarkMuted),
                       ],
                     ),
                     const SizedBox(height: 48),
