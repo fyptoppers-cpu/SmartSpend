@@ -14,7 +14,13 @@ class Session extends ChangeNotifier {
   }
 
   static const _tokenKey = 'smartspend_token';
-  static const _serverKey = 'smartspend_server_url';
+
+  /// Address the user chose on purpose in the ⚙ dialog (v0.3.0+).
+  static const _serverKey = 'smartspend_server_url_v2';
+
+  /// Address saved by builds before v0.3.0 (usually a laptop IP or localhost).
+  /// Release builds ignore and delete it so the cloud default wins; debug builds still use it.
+  static const _legacyServerKey = 'smartspend_server_url';
   final _storage = const FlutterSecureStorage();
   late final ApiClient api;
 
@@ -23,25 +29,50 @@ class Session extends ChangeNotifier {
   SessionStatus status = SessionStatus.loading;
   String? notice; // e.g. "Session expired" shown once on the login screen
 
+  /// True while restore() waits for a sleeping server to wake up.
+  bool waking = false;
+
   bool get isAdmin => user?.role == 'ADMIN';
 
   String get serverUrl => api.baseUrl;
 
   /// Saves the backend address on the phone. [url] must already be normalized.
+  /// Saving the default address removes the override, so the app follows the default.
   Future<void> setServerUrl(String url) async {
     api.baseUrl = url;
     notice = null;
     try {
-      await _storage.write(key: _serverKey, value: url);
+      if (url == defaultApiBaseUrl) {
+        await _storage.delete(key: _serverKey);
+      } else {
+        await _storage.write(key: _serverKey, value: url);
+      }
     } catch (_) {}
     notifyListeners();
   }
 
-  Future<void> restore() async {
+  Future<void> _loadServerUrl() async {
     try {
-      final saved = normalizeServerUrl(await _storage.read(key: _serverKey));
+      var saved = normalizeServerUrl(await _storage.read(key: _serverKey));
+      final legacy = normalizeServerUrl(await _storage.read(key: _legacyServerKey));
+      if (legacy != null) {
+        if (kReleaseMode) {
+          await _storage.delete(key: _legacyServerKey);
+        } else {
+          saved ??= legacy;
+        }
+      }
       if (saved != null) api.baseUrl = saved;
     } catch (_) {}
+  }
+
+  Future<void> restore() async {
+    await _loadServerUrl();
+    // A Render free-tier server sleeps when idle; GET /health wakes it (up to ~60 s).
+    waking = true;
+    notifyListeners();
+    await api.wakeUp();
+    waking = false;
     try {
       _token = await _storage.read(key: _tokenKey);
     } catch (_) {

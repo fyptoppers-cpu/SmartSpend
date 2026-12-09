@@ -82,6 +82,19 @@ flutter run            # emulator running
 6. Log out → log in as the admin → user list. (Postman/Swagger: a USER token on `/admin/users` gives 403.)
 7. Show the Supabase tables and `docs/ml_reports/categorization_baselines.md` to the committee.
 
+## Cloud backend (Render) — app works on any phone, any network
+- **URL:** https://smartspend-jc57.onrender.com (Swagger: `/docs`, health: `/health`). This is the app's default server since v0.3.0.
+- **Cold start:** the Render free tier sleeps after ~15 min idle. The first request wakes it, which can take about 60 s. The app calls `GET /health` (75 s timeout) at start and shows "Waking up the server…". If login/register times out, it says "The server is waking up, please try again in a few seconds". Before a demo, open `/health` in a browser a minute early.
+- **Redeploy:** Render redeploys the backend automatically on every `git push` to `main`.
+- **Local backend instead:** ⚙ Server address → enter the laptop IP (same Wi-Fi), or build with `--dart-define=API_BASE_URL=http://10.0.2.2:8000` (emulator). "Use default" in the dialog switches back to the cloud. Release builds only allow HTTPS servers; plain-HTTP laptop addresses need a debug build (`flutter run`).
+- **Rebuild the release APK:**
+```powershell
+cd C:\dev\smartspend-ai\mobile
+flutter analyze; flutter test
+flutter build apk --release   # -> build\app\outputs\flutter-apk\app-release.apk
+```
+Install on a phone: copy the APK and open it (allow "Install unknown apps"), or `adb install -r build\app\outputs\flutter-apk\app-release.apk`.
+
 ## Troubleshooting
 | Problem | Fix |
 |---|---|

@@ -66,7 +66,8 @@ class _ServerDialogState extends State<ServerDialog> {
       _status = null;
     });
     try {
-      final res = await http.get(Uri.parse('$url/health')).timeout(const Duration(seconds: 6));
+      // Long timeout: the cloud server may be asleep and need up to a minute to start.
+      final res = await http.get(Uri.parse('$url/health')).timeout(const Duration(seconds: 75));
       final body = jsonDecode(res.body);
       final db = body is Map ? body['database'] : null;
       _ok = res.statusCode == 200 && body is Map && body['api'] == 'ok';
@@ -75,10 +76,10 @@ class _ServerDialogState extends State<ServerDialog> {
           : 'That address answered, but it is not the SmartSpend server.';
     } on TimeoutException {
       _ok = false;
-      _status = 'No answer. Check the address, same Wi-Fi, and that the backend is running.';
+      _status = 'No answer. Check the address and your internet connection.';
     } catch (_) {
       _ok = false;
-      _status = 'Cannot connect. Check the address, same Wi-Fi, and that the backend is running.';
+      _status = 'Cannot connect. Check the address and your internet connection.';
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -98,7 +99,9 @@ class _ServerDialogState extends State<ServerDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('The laptop running the SmartSpend backend. Phone and laptop must be on the same Wi-Fi.',
+          const Text(
+              'Default: the SmartSpend cloud server ($cloudApiBaseUrl). '
+              'For local testing, enter the laptop running the backend (same Wi-Fi).',
               style: TextStyle(fontSize: 13)),
           const SizedBox(height: 12),
           TextField(
@@ -129,6 +132,17 @@ class _ServerDialogState extends State<ServerDialog> {
         ],
       ),
       actions: [
+        TextButton(
+          key: const Key('server_use_default'),
+          onPressed: _busy
+              ? null
+              : () => setState(() {
+                    _ctrl.text = defaultApiBaseUrl;
+                    _error = null;
+                    _status = null;
+                  }),
+          child: const Text('Use default'),
+        ),
         TextButton(
           onPressed: _busy ? null : _test,
           child: _busy

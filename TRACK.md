@@ -45,6 +45,6 @@ Owner: K = Kafayat Ullah (AI/logic) · H = Hamza Rauf (app/API/DB) — per PROP 
 | 10.2 | Admin category management | FR-16 | H | [ ] |
 | 10.3 | Admin analytics + AI health + adapter switch | FR-17, 18 | H+K | [ ] |
 | 11.1 | Full integration + performance tests | PR-01..05 | K+H | [ ] |
-| 11.2 | HTTPS cloud deployment + final docs | SRDS 3.4.4, 4.3.4 | H | [ ] |
+| 11.2 | HTTPS cloud deployment + final docs | SRDS 3.4.4, 4.3.4 | H | [~] partly: Render deploy (https://smartspend-jc57.onrender.com) + release APK v0.3.0 defaults to it; final docs pending |
 
 Progress: 0 / 33 build steps (Planning done)

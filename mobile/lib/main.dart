@@ -5,6 +5,7 @@ import 'core/session.dart';
 import 'screens/admin_users_screen.dart';
 import 'screens/home_shell.dart';
 import 'screens/profile_screen.dart';
+import 'screens/waking_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -40,6 +41,7 @@ class _Root extends StatelessWidget {
     final session = context.watch<Session>();
     switch (session.status) {
       case SessionStatus.loading:
+        if (session.waking) return const WakingScreen();
         return const Scaffold(body: Center(child: CircularProgressIndicator()));
       case SessionStatus.signedOut:
         return const WelcomeScreen();

@@ -1,11 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Talks to the FastAPI backend on the laptop over plain HTTP on the local Wi-Fi. -->
+    <!-- Talks to the FastAPI backend over HTTPS (Render). Cleartext HTTP is allowed only in the debug manifest. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="smartspend_mobile"
+        android:label="SmartSpend AI"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
-        android:usesCleartextTraffic="true">
+        android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"
