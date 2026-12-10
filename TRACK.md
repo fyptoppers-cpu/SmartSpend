@@ -18,6 +18,7 @@ Owner: K = Kafayat Ullah (AI/logic) · H = Hamza Rauf (app/API/DB) — per PROP 
 | 1.3 | Auth UI | login, register, profile, logout, admin user list | FR-01..03, 14 | H | [~] | step_1.3.md | |
 | 2.1 | Wallet API | income, expense, balance, searchable history | FR-04..06, SR-03 | H | [~] | step_2.1.md | |
 | 2.2 | Wallet UI | dashboard balance, add income/expense, history filters | FR-04..06 | H | [~] | step_2.2.md | |
+| 2.3 | Delete transaction (soft delete): DELETE endpoint + app action; balance restored in one DB transaction; row kept, marked deleted (audit); deleting income refused if the balance would go below 0 (D8) | not in FR-04..06; user request 2026-12-11 | H | [ ] planned, after 6.2 approval |
 | 3.1 | Dataset prep | dataset profile report, cleaned + split data | PROP Pt 1, 4 | K | [~] | dataset_profile.md | |
 | 3.2 | Baselines | majority / keyword / TF-IDF+LR metrics + model file | PROP Pt 4 | K | [~] | categorization_baselines.md | |
 | 3.3 | AI categorization live | auto-category on expense, confirm, override + log | FR-19, 09; PR-02 | K+H | [~] | step_3.3.md | |

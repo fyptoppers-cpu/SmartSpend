@@ -8,6 +8,7 @@ Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤
 - **DONE (last):** 6.2 on `step-6.2-health-ui` (branched from 6.1): dashboard Health Score card (gauge colour from server band), details screen (messages, 4 components with points, history, pull-to-refresh). flutter test 79/79 twice, analyze 0 errors. Manual rows M-01..06 in docs/test_logs/step_6.2.md still to fill
 - **Before that:** 6.1 on `step-6.1-health-score`: engine + /health-score + /history; pytest 170 passed, 1 skipped (twice)
 - **NEXT (needs user's yes):** user runs the manual checks for 6.2 and approves 6.1 + 6.2; then decide merge order (6.1 → main, then 6.2). Render serves main, so the APK shows "Couldn't load your Health Score" until 6.1 is merged and pushed
+- **PLANNED (user, 2026-12-11):** Step 2.3 delete transaction (soft delete, balance restored, income delete refused if balance < 0) after 6.2 approval. D21 savings colour added in 6.2
 - **ALSO PENDING:** Step C phone test results (APK on real phone → docs/test_logs/step_30pct_app.md); uncommitted `mobile/web/` (Edge dev run, user hasn't said whether to commit)
 - **THEN:** §3 train categorizer (/health then shows tfidf_lr_v1; re-run the skipped latency test) → Step 3.1 Kaggle dataset profile
 - **Step 11.1 note:** Run RUN_LATENCY_TESTS=1 against Render for GET /health-score (and the categorizer latency test). Check that Render's region is close to Supabase's (Sydney); if not, that is the PR-01 fix, not query merging.

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../core/models.dart';
 import '../theme/app_theme.dart';
 
 /// Colour for a Health Score band from the server (GREEN / YELLOW / RED).
@@ -82,3 +83,11 @@ class GaugePainter extends CustomPainter {
   bool shouldRepaint(GaugePainter oldDelegate) =>
       oldDelegate.value != value || oldDelegate.color != color || oldDelegate.stroke != stroke;
 }
+
+/// D21 colour for the savings part: red below 10%, amber 10%–<20%, green 20%+, muted if no income.
+Color savingsColor(SavingsLevel level) => switch (level) {
+      SavingsLevel.low => AppColors.red,
+      SavingsLevel.medium => AppColors.warning,
+      SavingsLevel.good => AppColors.green,
+      SavingsLevel.none => AppColors.muted,
+    };

@@ -325,4 +325,61 @@ void main() {
       expect(healthCalls, 3);
     });
   });
+
+  group('D21 savings colour (display only)', () {
+    Map<String, dynamic> withRate(String rate, {String income = '100000.00'}) {
+      final j = hsJson();
+      final sv = ((j['explanation'] as Map)['components'] as Map)['savings'] as Map;
+      sv['savings_rate'] = rate;
+      sv['income'] = income;
+      return j;
+    }
+
+    test('exact boundaries at 10% and 20%', () {
+      for (final (rate, level) in [
+        ('0.0000', SavingsLevel.low),
+        ('0.0500', SavingsLevel.low),
+        ('0.0999', SavingsLevel.low),
+        ('0.1000', SavingsLevel.medium),
+        ('0.1999', SavingsLevel.medium),
+        ('0.2000', SavingsLevel.good),
+        ('0.6300', SavingsLevel.good),
+        ('1.0000', SavingsLevel.good),
+      ]) {
+        expect(savingsLevel(HealthScore.fromJson(withRate(rate))), level, reason: rate);
+      }
+      expect(savingsLevel(HealthScore.fromJson(withRate('0.0000', income: '0.00'))), SavingsLevel.none);
+      expect([for (final l in SavingsLevel.values) savingsColor(l)],
+          [AppColors.muted, AppColors.red, AppColors.warning, AppColors.green]);
+    });
+
+    testWidgets('card: 5% savings line is red while the overall gauge stays green', (tester) async {
+      await pumpApp(
+          tester,
+          Scaffold(body: DashboardScreen(onSimulate: () {}, onChanged: () {}, refreshTick: 0)),
+          fakeServer({
+            '/wallet/summary': (200, summaryJson),
+            '/transactions': (200, {'items': <Object>[], 'total': 0, 'page': 1, 'page_size': 3}),
+            '/health-score': (200, withRate('0.0500')..['score'] = '81.25'),
+          }, []));
+      final line = tester.widget<Text>(find.byKey(const Key('health_spend_line')));
+      expect(line.data, startsWith('Saving 5% of income this month'));
+      expect(line.style!.color, AppColors.red);
+      expect(arcColor(tester), AppColors.green, reason: 'overall band is unchanged (SRDS formula)');
+    });
+
+    testWidgets('details: savings bar amber at 10%, other bars keep their colours', (tester) async {
+      await pumpApp(tester, HealthScoreScreen(initial: HealthScore.fromJson(withRate('0.1000'))),
+          fakeServer({'/health-score/history': (200, <Object>[])}, []));
+      Color barColor(String key) => tester
+          .widget<LinearProgressIndicator>(find.descendant(
+              of: find.byKey(ValueKey('component_$key')), matching: find.byType(LinearProgressIndicator)))
+          .color!;
+      expect(barColor('savings'), AppColors.warning);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('component_detail_savings'))).style!.color,
+          AppColors.warning);
+      expect(barColor('budget'), AppColors.primary, reason: 'weakest keeps its highlight');
+      expect(barColor('trend'), AppColors.green);
+    });
+  });
 }

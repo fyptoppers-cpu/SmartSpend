@@ -200,3 +200,24 @@ String? healthSpendLine(HealthScore h) {
   if (s['income'].toString() == '0.00') return '$spent spent this month · set your income to score savings';
   return 'Saving ${formatFractionPct(s['savings_rate'].toString())} of income this month · $spent spent';
 }
+
+/// D21 (user, 2026-12-11): warning level for the SAVINGS part only (display rule; the overall
+/// score and its 70/40 bands are unchanged). Savings rate below 10% → low, 10% to under 20% →
+/// medium, 20%+ → good. No monthly income → none (can't be scored).
+enum SavingsLevel { none, low, medium, good }
+
+/// "0.0500" → 500 (ten-thousandths), so the 10% / 20% boundaries compare exactly.
+int _tenThousandths(String fraction) {
+  final p = fraction.trim().split('.');
+  final frac = '${p.length > 1 ? p[1] : ''}0000'.substring(0, 4);
+  return int.parse(p[0]) * 10000 + int.parse(frac);
+}
+
+SavingsLevel savingsLevel(HealthScore h) {
+  final s = h.components['savings']?.raw;
+  if (s == null || s['income'].toString() == '0.00') return SavingsLevel.none;
+  final rate = _tenThousandths(s['savings_rate'].toString());
+  if (rate < 1000) return SavingsLevel.low; // below 10%
+  if (rate < 2000) return SavingsLevel.medium; // 10% to under 20%
+  return SavingsLevel.good; // 20% target or more
+}

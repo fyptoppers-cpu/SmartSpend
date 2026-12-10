@@ -132,7 +132,12 @@ class _HealthScoreScreenState extends State<HealthScoreScreen> {
                   const Text('Score breakdown', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                   for (final key in _componentOrder)
                     if (hs.components[key] != null)
-                      _ComponentRow(component: hs.components[key]!, weakest: hs.weakest == key),
+                      _ComponentRow(
+                        component: hs.components[key]!,
+                        weakest: hs.weakest == key,
+                        // D21: the savings part has its own red/amber/green
+                        levelColor: key == 'savings' ? savingsColor(savingsLevel(hs)) : null,
+                      ),
                 ],
               ),
             ),
@@ -230,10 +235,11 @@ class _ErrorBanner extends StatelessWidget {
 /// One component: title, points earned out of its weight, a bar, and one plain detail line
 /// built only from the numbers the API returned.
 class _ComponentRow extends StatelessWidget {
-  const _ComponentRow({required this.component, required this.weakest});
+  const _ComponentRow({required this.component, required this.weakest, this.levelColor});
 
   final HealthComponent component;
   final bool weakest;
+  final Color? levelColor; // D21 colour (savings only)
 
   String get _detail {
     final r = component.raw;
@@ -284,11 +290,13 @@ class _ComponentRow extends StatelessWidget {
               value: max == 0 ? 0 : (earned / max).clamp(0.0, 1.0),
               minHeight: 8,
               backgroundColor: AppColors.divider,
-              color: weakest ? AppColors.primary : AppColors.green,
+              color: levelColor ?? (weakest ? AppColors.primary : AppColors.green),
             ),
           ),
           const SizedBox(height: 4),
-          Text(_detail, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+          Text(_detail,
+              key: ValueKey('component_detail_${component.key}'),
+              style: TextStyle(fontSize: 12, color: levelColor ?? AppColors.muted)),
           if (weakest) ...[
             const SizedBox(height: 6),
             const TagChip('Needs attention', fg: AppColors.primaryDark, bg: AppColors.primarySoft),

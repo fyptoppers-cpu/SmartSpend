@@ -406,7 +406,10 @@ class _HealthCard extends StatelessWidget {
                           key: const Key('health_spend_line'),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: savingsLevel(h) == SavingsLevel.none ? FontWeight.w400 : FontWeight.w600,
+                              color: savingsColor(savingsLevel(h)))), // D21
                     ],
                   ],
                 ),

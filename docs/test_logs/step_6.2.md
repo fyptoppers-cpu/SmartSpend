@@ -1,8 +1,8 @@
 # Step 6.2 — Health Score gauge + details screen (FR-10)
 
 Branch `step-6.2-health-ui` (from `step-6.1-health-score`) · 2026-12-11.
-Automated: `mobile/test/health_score_ui_test.dart` (fake server via `MockClient`, no network): **18 passed** (14 + 4 for the user's follow-up A/B).
-Whole Flutter suite run twice: **83 passed**, **83 passed** (identical). `flutter analyze`: 0 errors, 0 warnings (19 info, all the existing `flutter/material.dart` deprecation notice).
+Automated: `mobile/test/health_score_ui_test.dart` (fake server via `MockClient`, no network): **21 passed** (14 + 4 for follow-up A/B + 3 for D21).
+Whole Flutter suite run twice: **86 passed**, **86 passed** (identical). `flutter analyze`: 0 errors, 0 warnings (19 info, all the existing `flutter/material.dart` deprecation notice).
 
 ## Automated
 
@@ -26,6 +26,9 @@ Whole Flutter suite run twice: **83 passed**, **83 passed** (identical). `flutte
 | UI-16 | `healthSpendLine` with savings_rate 0.6300, spend 37000.00; and income 0 | "Saving 63% of income this month · Rs 37,000.00 spent"; "Rs 37,000.00 spent this month · set your income to score savings" | same | Pass |
 | UI-17 | dashboard card | live savings line shown under the top message | same | Pass |
 | UI-18 | dashboard first load, then refreshTick 1 (score 87.50), then tick 2 (same score) | no message on first load; "Health Score: 87.50 (−12.50)"; "Health Score: 87.50 (no change)"; 3 `GET /health-score` | first run: `ScaffoldMessenger` looked up during `initState` (assertion) → lookup moved after the await; then Pass | Pass |
+| UI-19 | `savingsLevel` at 0.0000, 0.0500, 0.0999, 0.1000, 0.1999, 0.2000, 0.6300, 1.0000; income 0 | low, low, low, medium, medium, good, good, good; none (D21) | same | Pass |
+| UI-20 | dashboard, savings 5%, score 81.25 GREEN | savings line red; overall gauge still green | same | Pass |
+| UI-21 | details, savings 10% | savings bar + detail amber; Budget (weakest) keeps primary; Trend green | same | Pass |
 
 ## Manual (on a phone or emulator against the local Step 6.1 backend)
 
@@ -42,3 +45,7 @@ Whole Flutter suite run twice: **83 passed**, **83 passed** (identical). `flutte
 User report: "the Health Score doesn't update when I add expenses / change the balance".
 Finding (backend log + health_score_logs): the app DID re-fetch after every change; scores were 100.00 because spend 0 → 10,000 → 40,000 on income 100,000 keeps the savings rate (100% → 90% → 60%) above the 20% target, so S stays capped at 1 (SRDS §5.6.3). The wallet balance is not an HS input; changing that is a spec change (not done).
 User chose A + B: (A) live line on the card "Saving X% of income this month · Rs Y spent"; (B) after each data change a message "Health Score: N (±d)" / "(no change)", queued after the add screen's own message. Tests UI-15..18.
+
+## User follow-up 2 (2026-12-11)
+1. "Gauge is green at 5% savings": correct per SRDS (5% → S 0.25 → 6.25 of 25 pts; no budgets/history → 81.25). User chose D21: colour the savings part red < 10%, amber 10–<20%, green ≥ 20%; overall gauge unchanged. Tests UI-19..21.
+2. "No way to delete an expense": not in FR-04..06. User chose a separate step after 6.2 approval, soft delete → TRACK 2.3 (planned).
