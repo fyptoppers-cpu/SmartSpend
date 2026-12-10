@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
 
 import 'api_client.dart';
 import 'models.dart';
@@ -9,8 +10,9 @@ enum SessionStatus { loading, signedOut, signedIn }
 /// Holds the logged-in user and the JWT (stored in the Android Keystore via
 /// flutter_secure_storage, SRDS Fig 5.4). Logout = forget the token.
 class Session extends ChangeNotifier {
-  Session() {
-    api = ApiClient(tokenProvider: () => _token, onUnauthorized: _expire);
+  /// [httpClient] is for tests (a fake server); the app uses the default client.
+  Session({http.Client? httpClient}) {
+    api = ApiClient(tokenProvider: () => _token, onUnauthorized: _expire, httpClient: httpClient);
   }
 
   static const _tokenKey = 'smartspend_token';

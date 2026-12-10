@@ -6,11 +6,13 @@ import '../core/models.dart';
 import '../core/session.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/health_gauge.dart';
 import 'add_transaction_screen.dart';
+import 'health_score_screen.dart';
 import 'profile_screen.dart';
 
-/// Live dashboard (FR-06): balance, this month's totals, days to salary, latest transactions.
-/// Health Score (Module 6), Safe-to-Spend (Module 7) and bills (Step B.1) show "coming soon".
+/// Live dashboard (FR-06, FR-10): balance, this month's totals, days to salary, latest transactions,
+/// Health Score gauge. Safe-to-Spend (Module 7) and bills (Step B.1) show "coming soon".
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onSimulate, required this.onChanged, required this.refreshTick});
 
@@ -27,6 +29,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   List<TxItem> _recent = [];
   String? _error;
   bool _loading = true;
+  HealthScore? _health;
+  String? _healthError;
 
   @override
   void initState() {
@@ -42,6 +46,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> _load() async {
     final api = context.read<Session>().api;
+    final health = _loadHealth(); // independent: a Health Score failure never hides the balance
     try {
       final results = await Future.wait([
         api.get('/wallet/summary'),
@@ -59,6 +64,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
       if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+    await health;
+  }
+
+  Future<void> _loadHealth() async {
+    try {
+      final res = await context.read<Session>().api.get('/health-score');
+      if (!mounted) return;
+      setState(() {
+        _health = HealthScore.fromJson(res as Map<String, dynamic>);
+        _healthError = null;
+      });
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _healthError = e.message);
     }
   }
 
@@ -218,17 +237,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
             const SizedBox(height: 14),
-            const AppCard(
-              child: Row(
-                children: [
-                  Icon(Icons.speed, color: AppColors.primary, size: 32),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Text('Spending Health Score and bill reminders unlock in the next modules.',
-                        style: TextStyle(color: AppColors.muted)),
-                  ),
-                ],
-              ),
+            _HealthCard(
+              health: _health,
+              error: _healthError,
+              onRetry: _loadHealth,
+              onOpen: (h) => Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => HealthScoreScreen(initial: h))),
             ),
           ],
         ),
@@ -312,6 +326,72 @@ class _QuickAction extends StatelessWidget {
               Text(label,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: fg)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Dashboard Health Score card (FR-10): gauge, band, the top message; tap for details.
+class _HealthCard extends StatelessWidget {
+  const _HealthCard({required this.health, required this.error, required this.onRetry, required this.onOpen});
+
+  final HealthScore? health;
+  final String? error;
+  final VoidCallback onRetry;
+  final void Function(HealthScore) onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = health;
+    if (h == null) {
+      return AppCard(
+        key: const Key('health_card'),
+        child: error == null
+            ? const Row(children: [
+                SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                SizedBox(width: 12),
+                Expanded(child: Text('Calculating your Health Score…', style: TextStyle(color: AppColors.muted))),
+              ])
+            : Row(children: [
+                const Icon(Icons.speed, color: AppColors.muted),
+                const SizedBox(width: 10),
+                const Expanded(child: Text("Couldn't load your Health Score.")),
+                TextButton(onPressed: onRetry, child: const Text('Retry')),
+              ]),
+      );
+    }
+    return Material(
+      color: AppColors.card,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        key: const Key('health_card'),
+        borderRadius: BorderRadius.circular(20),
+        onTap: () => onOpen(h),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              HealthGauge(score: h.score, band: h.band),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Spending Health Score', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+                    const SizedBox(height: 2),
+                    Text(bandLabel(h.band),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: bandColor(h.band))),
+                    const SizedBox(height: 4),
+                    if (h.messages.isNotEmpty)
+                      Text(h.messages.first, maxLines: 2, overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 13)),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right, color: AppColors.muted),
             ],
           ),
         ),

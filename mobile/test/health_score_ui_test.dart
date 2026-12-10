@@ -1,0 +1,251 @@
+// Step 6.2: Health Score gauge, dashboard card and details screen (FR-10), with a fake server.
+// No network: Session gets a MockClient. Run with `flutter test`.
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:provider/provider.dart';
+import 'package:smartspend_mobile/core/models.dart';
+import 'package:smartspend_mobile/core/session.dart';
+import 'package:smartspend_mobile/screens/dashboard_screen.dart';
+import 'package:smartspend_mobile/screens/health_score_screen.dart';
+import 'package:smartspend_mobile/theme/app_theme.dart';
+import 'package:smartspend_mobile/widgets/health_gauge.dart';
+
+/// Shape copied from the Step 6.1 API (test HA01: 93.33 GREEN, Food over budget).
+Map<String, dynamic> hsJson({
+  String score = '93.33',
+  String band = 'GREEN',
+  List<String> messages = const ['Food is PKR 5,000.00 over budget', 'Spending is forecast to rise 8.3% over last month'],
+  String? weakest = 'budget',
+}) =>
+    {
+      'score': score,
+      'band': band,
+      'b': '0.8571',
+      's': '1.0000',
+      't': '0.9167',
+      'a': '0.0000',
+      'computed_at': '2026-12-11T09:30:00+05:00',
+      'explanation': {
+        'month': '2026-12-01',
+        'predictor': 'moving_average_3m',
+        'weakest': weakest,
+        'messages': messages,
+        'components': {
+          'budget': {
+            'value': '0.8571', 'weight': '0.35', 'weighted_points': '30.00', 'total_budget': '35000.00',
+            'total_overspend': '5000.00',
+            'overspent': [
+              {'category': 'Food', 'limit': '20000.00', 'spent': '25000.00', 'over': '5000.00'}
+            ],
+          },
+          'savings': {
+            'value': '1.0000', 'weight': '0.25', 'weighted_points': '25.00', 'income': '100000.00',
+            'month_spend': '37000.00', 'savings_rate': '0.6300', 'target': '0.20',
+          },
+          'trend': {
+            'value': '0.9167', 'weight': '0.20', 'weighted_points': '18.33', 'last_month': '60000.00',
+            'predicted': '65000.00', 'change_pct': '8.33',
+          },
+          'anomaly': {'value': '0.0000', 'weight': '0.20', 'weighted_points': '20.00', 'anomalous': 0, 'total': 3},
+        },
+      },
+    };
+
+const historyJson = [
+  {'hs_id': 'h2', 'score': '93.33', 'band': 'GREEN', 'b': '0.8571', 's': '1.0000', 't': '0.9167', 'a': '0.0000',
+   'computed_at': '2026-12-11T09:30:00+05:00'},
+  {'hs_id': 'h1', 'score': '65.00', 'band': 'YELLOW', 'b': '1.0000', 's': '0.0000', 't': '0.5000', 'a': '0.0000',
+   'computed_at': '2026-12-10T18:05:00+05:00'},
+];
+
+const summaryJson = {
+  'current_balance': '163000.00', 'monthly_income': '100000.00', 'emergency_reserve': '10000.00',
+  'next_salary_date': null, 'days_to_salary': null, 'month_income': '200000.00', 'month_expense': '37000.00',
+  'safe_to_spend': null,
+};
+
+/// Fake backend: [routes] maps a path to (status, body). Records every call as "METHOD /path".
+MockClient fakeServer(Map<String, (int, Object)> routes, List<String> calls) => MockClient((req) async {
+      calls.add('${req.method} ${req.url.path}');
+      final r = routes[req.url.path];
+      if (r == null) return http.Response('{"error":{"code":"NOT_FOUND","message":"x","fields":{}}}', 404);
+      return http.Response(jsonEncode(r.$2), r.$1, headers: {'content-type': 'application/json'});
+    });
+
+Future<void> pumpApp(WidgetTester tester, Widget home, MockClient server) async {
+  tester.view.physicalSize = const Size(420, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final session = Session(httpClient: server)..api.baseUrl = 'https://api.test';
+  await tester.pumpWidget(ChangeNotifierProvider<Session>.value(
+    value: session,
+    child: MaterialApp(home: home), // plain theme: AppTheme.light() would fetch Inter from the network
+  ));
+  await tester.pumpAndSettle();
+}
+
+Color arcColor(WidgetTester tester) {
+  final paint = tester.widget<CustomPaint>(find.byKey(const Key('health_gauge_arc')).first);
+  return (paint.painter as GaugePainter).color;
+}
+
+void main() {
+  group('models', () {
+    test('HealthScore.fromJson keeps API strings and parses the explanation', () {
+      final h = HealthScore.fromJson(hsJson());
+      expect((h.score, h.band, h.b, h.s, h.t, h.a), ('93.33', 'GREEN', '0.8571', '1.0000', '0.9167', '0.0000'));
+      expect(h.messages.first, 'Food is PKR 5,000.00 over budget');
+      expect(h.weakest, 'budget');
+      expect(h.month, '2026-12-01');
+      expect(h.components.keys, ['budget', 'savings', 'trend', 'anomaly']);
+      expect(h.components.values.map((c) => c.maxPoints), ['35', '25', '20', '20']);
+      expect(h.components['trend']!.weightedPoints, '18.33');
+    });
+
+    test('weakest null (all on track) is allowed', () {
+      final h = HealthScore.fromJson(hsJson(weakest: null, messages: ['All four areas are on track.']));
+      expect(h.weakest, isNull);
+    });
+
+    test('HealthHistoryItem.fromJson', () {
+      final h = HealthHistoryItem.fromJson(historyJson[1]);
+      expect((h.id, h.score, h.band), ('h1', '65.00', 'YELLOW'));
+    });
+  });
+
+  group('gauge colour follows the server band', () {
+    for (final (score, band, color) in [
+      ('70.00', 'GREEN', AppColors.green),
+      ('69.99', 'YELLOW', AppColors.warning),
+      ('40.00', 'YELLOW', AppColors.warning),
+      ('39.99', 'RED', AppColors.red),
+    ]) {
+      testWidgets('$score $band', (tester) async {
+        await tester.pumpWidget(MaterialApp(home: Scaffold(body: HealthGauge(score: score, band: band))));
+        expect(arcColor(tester), color);
+        expect(find.text(score), findsOneWidget);
+        expect(find.bySemanticsLabel('Health score $score out of 100, ${bandLabel(band)}'), findsOneWidget);
+      });
+    }
+
+    testWidgets('band wins over the number (no client-side thresholds)', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: Scaffold(body: HealthGauge(score: '75.00', band: 'RED'))));
+      expect(arcColor(tester), AppColors.red);
+    });
+  });
+
+  group('details screen', () {
+    testWidgets('shows score, band, messages, 4 components with points, history newest first', (tester) async {
+      final calls = <String>[];
+      await pumpApp(tester, HealthScoreScreen(initial: HealthScore.fromJson(hsJson())),
+          fakeServer({'/health-score/history': (200, historyJson)}, calls));
+
+      expect(find.text('93.33'), findsWidgets);
+      expect(find.byKey(const Key('band_chip')), findsOneWidget);
+      expect(find.text('Green'), findsOneWidget);
+      expect(find.text('Food is PKR 5,000.00 over budget'), findsOneWidget);
+      expect(find.text('Spending is forecast to rise 8.3% over last month'), findsOneWidget);
+      for (final (key, points) in [('budget', '30.00 / 35'), ('savings', '25.00 / 25'), ('trend', '18.33 / 20'),
+          ('anomaly', '20.00 / 20')]) {
+        expect(find.descendant(of: find.byKey(ValueKey('component_$key')), matching: find.text(points)),
+            findsOneWidget, reason: key);
+      }
+      expect(find.text('Over budget: Food'), findsOneWidget);
+      expect(find.text('Saving 63% of income (target 20%)'), findsOneWidget);
+      expect(find.text('Forecast Rs 65,000.00 vs Rs 60,000.00 last month'), findsOneWidget);
+      expect(find.text('0 of 3 expenses this month'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('component_budget')), matching: find.text('Needs attention')),
+          findsOneWidget);
+      expect(find.text('Needs attention'), findsOneWidget);
+
+      final h2 = tester.getTopLeft(find.byKey(const ValueKey('history_h2'))).dy;
+      final h1 = tester.getTopLeft(find.byKey(const ValueKey('history_h1'))).dy;
+      expect(h2 < h1, isTrue, reason: 'server order (newest first) is kept');
+      expect(calls, ['GET /health-score/history'], reason: 'opening details must not recompute (no extra log row)');
+    });
+
+    testWidgets('all on track: no "Needs attention", tick icon', (tester) async {
+      await pumpApp(
+          tester,
+          HealthScoreScreen(
+              initial: HealthScore.fromJson(hsJson(score: '100.00', weakest: null,
+                  messages: ['All four areas are on track.']))),
+          fakeServer({'/health-score/history': (200, <Object>[])}, []));
+      expect(find.text('All four areas are on track.'), findsOneWidget);
+      expect(find.text('Needs attention'), findsNothing);
+      expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
+      expect(find.text('No scores yet.'), findsOneWidget);
+    });
+
+    testWidgets('history error shows Retry and keeps the score visible', (tester) async {
+      final calls = <String>[];
+      await pumpApp(tester, HealthScoreScreen(initial: HealthScore.fromJson(hsJson())),
+          fakeServer({'/health-score/history': (500, {'error': {'code': 'X', 'message': 'Server error', 'fields': {}}})},
+              calls));
+      expect(find.text('Server error'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+      expect(find.text('93.33'), findsWidgets);
+      expect(calls, ['GET /health-score/history'], reason: 'an HTTP 500 is a real answer: GET is not retried');
+    });
+
+    testWidgets('pull to refresh recomputes once and shows the new score', (tester) async {
+      final calls = <String>[];
+      await pumpApp(tester, HealthScoreScreen(initial: HealthScore.fromJson(hsJson())),
+          fakeServer({
+            '/health-score/history': (200, historyJson),
+            '/health-score': (200, hsJson(score: '65.00', band: 'YELLOW')),
+          }, calls));
+      // RefreshIndicator arms after ~25% of the viewport height (2400 px here), so pull 1000 px
+      await tester.fling(find.byType(ListView), const Offset(0, 1000), 1000);
+      await tester.pumpAndSettle();
+      expect(calls.where((c) => c == 'GET /health-score').length, 1);
+      expect(find.text('Yellow'), findsOneWidget);
+      expect(arcColor(tester), AppColors.warning);
+    });
+  });
+
+  group('dashboard card', () {
+    Widget dashboard() => DashboardScreen(onSimulate: () {}, onChanged: () {}, refreshTick: 0);
+
+    testWidgets('shows gauge, band and top message; tap opens details', (tester) async {
+      final calls = <String>[];
+      await pumpApp(
+          tester,
+          Scaffold(body: dashboard()),
+          fakeServer({
+            '/wallet/summary': (200, summaryJson),
+            '/transactions': (200, {'items': <Object>[], 'total': 0, 'page': 1, 'page_size': 3}),
+            '/health-score': (200, hsJson()),
+            '/health-score/history': (200, historyJson),
+          }, calls));
+      final card = find.byKey(const Key('health_card'));
+      expect(find.descendant(of: card, matching: find.text('93.33')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.text('Green')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.text('Food is PKR 5,000.00 over budget')), findsOneWidget);
+      expect(calls.where((c) => c == 'GET /health-score').length, 1);
+
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+      expect(find.byType(HealthScoreScreen), findsOneWidget);
+      expect(calls.where((c) => c == 'GET /health-score').length, 1, reason: 'details reuses the loaded score');
+    });
+
+    testWidgets('Health Score failure does not hide the balance', (tester) async {
+      await pumpApp(
+          tester,
+          Scaffold(body: dashboard()),
+          fakeServer({
+            '/wallet/summary': (200, summaryJson),
+            '/transactions': (200, {'items': <Object>[], 'total': 0, 'page': 1, 'page_size': 3}),
+            '/health-score': (500, {'error': {'code': 'X', 'message': 'Server error', 'fields': {}}}),
+          }, []));
+      expect(find.text("Couldn't load your Health Score."), findsOneWidget);
+      expect(find.text('Rs 163,000.00'), findsOneWidget);
+      expect(find.byType(HealthGauge), findsNothing);
+    });
+  });
+}

@@ -34,7 +34,7 @@ Owner: K = Kafayat Ullah (AI/logic) · H = Hamza Rauf (app/API/DB) — per PROP 
 | 5.2 | LSTM training (Colab), time split | FR-21 | K | [ ] |
 | 5.3 | Forecast integration + Analytics screen | FR-21, PR-04 | K+H | [ ] |
 | 6.1 | Health Score engine + log + explanations + sensitivity | FR-22 | K | [~] awaiting approval (branch step-6.1-health-score) | step_6.1.md | 2026-12-11 |
-| 6.2 | HS gauge + details screen | FR-10 | H | [ ] |
+| 6.2 | HS gauge + details screen | FR-10 | H | [~] awaiting manual check + approval (branch step-6.2-health-ui) | step_6.2.md | 2026-12-11 |
 | 7.1 | Safe-to-Spend + decision engine | FR-23, PR-03 | K | [ ] |
 | 7.2 | Simulator UI cards | FR-11 | H | [ ] |
 | 8.1 | Greedy rescue + exhaustive check + atomic accept/decline | FR-24, SR-05 | K | [ ] |

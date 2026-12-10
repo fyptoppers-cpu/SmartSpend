@@ -1,24 +1,23 @@
 # SESSION HANDOFF
 Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤ 40 lines).
 
-**Updated:** 2026-12-11 · **Phase:** Session 1 · **Progress:** Step 6.1 Health Score built on branch `step-6.1-health-score` (not pushed/merged)
+**Updated:** 2026-12-11 · **Phase:** Session 1 · **Progress:** 6.1 (backend) + 6.2 (Flutter) Health Score built on branches; neither pushed/merged
 
 ## State
 - **Cloud backend:** https://smartspend-jc57.onrender.com (/health 200, DB connected). Render redeploys on every `git push` to main. Free tier sleeps → ~60 s cold start
-- **DONE (last):** 6.1 (user-approved jump): pure engine `app/engines/health_score.py`, service `services/health.py` (D20), `GET /health-score`, `GET /health-score/history?limit=1..100`. Engine 50/50 (no DB), API 15 + HA11 latency skipped (RUN_LATENCY_TESTS=1, Step 11.1). Full pytest twice: 170 passed, 1 skipped. Swagger check on dev DB found 4-dp format bug on special paths → fixed (single quantize point) Test log docs/test_logs/step_6.1.md. TRACK 6.1 = [~] until user approves
-- **Before that:** 11.2 partly: Flutter v0.3.0+3 defaults to the Render URL, wake-up screen (GET /health, 75 s), GET retried once / POST-PUT-PATCH never, release manifest HTTPS-only, label "SmartSpend AI". analyze 0 errors, `flutter test` 65/65, APK `mobile/build/app/outputs/flutter-apk/app-release.apk` (49.7 MB)
-- **NEXT (needs user's yes):** Step 6.2 — Health Score gauge + details screen (Flutter, FR-10)
+- **DONE (last):** 6.2 on `step-6.2-health-ui` (branched from 6.1): dashboard Health Score card (gauge colour from server band), details screen (messages, 4 components with points, history, pull-to-refresh). flutter test 79/79 twice, analyze 0 errors. Manual rows M-01..06 in docs/test_logs/step_6.2.md still to fill
+- **Before that:** 6.1 on `step-6.1-health-score`: engine + /health-score + /history; pytest 170 passed, 1 skipped (twice)
+- **NEXT (needs user's yes):** user runs the manual checks for 6.2 and approves 6.1 + 6.2; then decide merge order (6.1 → main, then 6.2). Render serves main, so the APK shows "Couldn't load your Health Score" until 6.1 is merged and pushed
 - **ALSO PENDING:** Step C phone test results (APK on real phone → docs/test_logs/step_30pct_app.md); uncommitted `mobile/web/` (Edge dev run, user hasn't said whether to commit)
 - **THEN:** §3 train categorizer (/health then shows tfidf_lr_v1; re-run the skipped latency test) → Step 3.1 Kaggle dataset profile
 - **Step 11.1 note:** Run RUN_LATENCY_TESTS=1 against Render for GET /health-score (and the categorizer latency test). Check that Render's region is close to Supabase's (Sydney); if not, that is the PR-01 fix, not query merging.
 - **BLOCKED ON:** nothing. D15 (PyTorch) gets confirmed before Module 5.
 
 ## Step log (newest first)
+- 6.2 | HS card + details screen + 14 widget tests | mobile/lib/{core/models.dart,core/session.dart,widgets/health_gauge.dart,screens/health_score_screen.dart,screens/dashboard_screen.dart}, test/health_score_ui_test.dart
 - 6.1 | HS engine + D20 service + 2 endpoints + 53 tests | backend/app/{engines,services/health.py,routers/health.py}, models (Budget, Bill, HealthScoreLog), schemas, PLAN D20
 - 11.2-partial | Render default URL, wake-up, retry rules, release manifest, v0.3.0+3, APK | mobile/lib/core/*, screens/waking_screen.dart, test/api_retry_test.dart, RUN_30_PERCENT "Cloud backend"
 - 30%-run | laptop setup, migrations, pytest 104/1 skip, no code fixes needed | docs/test_logs/step_30pct_backend.md, mobile/ (flutter create, pubspec, minSdk 26, debug cleartext)
-- 30%-code | backend+tests, ML, Flutter API wiring | backend/**, ml/**, mobile/lib/**, docs/guides/RUN_30_PERCENT.md
-- U.1-code | UI screens | mobile/lib/**
 
 ## Key facts for the next session
 - API: /health, /auth/{register,login,me}, /profile, /categories, /wallet/summary, /transactions[/income|/expense|/{id}|/{id}/category], /ai/categorize, /admin/{users,stats,ai/health}, **/health-score** (computes + logs), **/health-score/history?limit=** (newest first)

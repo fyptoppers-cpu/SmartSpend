@@ -103,3 +103,66 @@ String formatMoney(String amount, {bool withSign = false, bool negative = false}
 
 String isoDate(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// One Health Score component from GET /health-score explanation.components (FR-22).
+/// Values stay as the API's decimal strings ("0.8571", "30.00"); nothing is recomputed here.
+class HealthComponent {
+  HealthComponent.fromJson(this.key, Map<String, dynamic> j)
+      : value = j['value'].toString(),
+        weight = j['weight'].toString(),
+        weightedPoints = j['weighted_points'].toString(),
+        raw = j;
+
+  final String key; // budget | savings | trend | anomaly
+  final String value;
+  final String weight;
+  final String weightedPoints;
+  final Map<String, dynamic> raw;
+
+  /// Maximum points for this component: weight × 100. The API sends weights with 2 dp
+  /// ("0.35", "0.20"), so dropping the point gives the whole number: "0.35" → "35".
+  String get maxPoints => int.parse(weight.replaceAll('.', '')).toString();
+}
+
+/// GET /health-score (Step 6.1). Score/band come from the server (D20 h): the app never
+/// re-applies the 70/40 thresholds.
+class HealthScore {
+  HealthScore.fromJson(Map<String, dynamic> j)
+      : score = j['score'].toString(),
+        band = j['band'] as String,
+        b = j['b'].toString(),
+        s = j['s'].toString(),
+        t = j['t'].toString(),
+        a = j['a'].toString(),
+        messages = List<String>.from((j['explanation'] as Map)['messages'] as List),
+        weakest = (j['explanation'] as Map)['weakest'] as String?,
+        month = (j['explanation'] as Map)['month'] as String?,
+        components = {
+          for (final e in (((j['explanation'] as Map)['components'] as Map?) ?? const {}).entries)
+            e.key as String: HealthComponent.fromJson(e.key as String, Map<String, dynamic>.from(e.value as Map)),
+        },
+        computedAt = DateTime.parse(j['computed_at'] as String);
+
+  final String score; // "93.33"
+  final String band; // GREEN | YELLOW | RED
+  final String b, s, t, a;
+  final List<String> messages;
+  final String? weakest;
+  final String? month; // "2026-12-01"
+  final Map<String, HealthComponent> components;
+  final DateTime computedAt;
+}
+
+/// GET /health-score/history item (newest first from the server).
+class HealthHistoryItem {
+  HealthHistoryItem.fromJson(Map<String, dynamic> j)
+      : id = j['hs_id'] as String,
+        score = j['score'].toString(),
+        band = j['band'] as String,
+        computedAt = DateTime.parse(j['computed_at'] as String);
+
+  final String id;
+  final String score;
+  final String band;
+  final DateTime computedAt;
+}
