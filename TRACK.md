@@ -33,7 +33,7 @@ Owner: K = Kafayat Ullah (AI/logic) · H = Hamza Rauf (app/API/DB) — per PROP 
 | 5.1 | Spend series + forecast baselines | FR-21 | K | [ ] |
 | 5.2 | LSTM training (Colab), time split | FR-21 | K | [ ] |
 | 5.3 | Forecast integration + Analytics screen | FR-21, PR-04 | K+H | [ ] |
-| 6.1 | Health Score engine + log + explanations + sensitivity | FR-22 | K | [ ] |
+| 6.1 | Health Score engine + log + explanations + sensitivity | FR-22 | K | [~] awaiting approval (branch step-6.1-health-score) | step_6.1.md | 2026-12-11 |
 | 6.2 | HS gauge + details screen | FR-10 | H | [ ] |
 | 7.1 | Safe-to-Spend + decision engine | FR-23, PR-03 | K | [ ] |
 | 7.2 | Simulator UI cards | FR-11 | H | [ ] |
@@ -44,7 +44,7 @@ Owner: K = Kafayat Ullah (AI/logic) · H = Hamza Rauf (app/API/DB) — per PROP 
 | 10.1 | Admin user governance + audit log | FR-15 | H | [ ] |
 | 10.2 | Admin category management | FR-16 | H | [ ] |
 | 10.3 | Admin analytics + AI health + adapter switch | FR-17, 18 | H+K | [ ] |
-| 11.1 | Full integration + performance tests | PR-01..05 | K+H | [ ] |
+| 11.1 | Full integration + performance tests. **Note (from 6.1):** Run RUN_LATENCY_TESTS=1 against Render for GET /health-score (and the categorizer latency test). Check that Render's region is close to Supabase's (Sydney); if not, that is the PR-01 fix, not query merging. | PR-01..05 | K+H | [ ] |
 | 11.2 | HTTPS cloud deployment + final docs | SRDS 3.4.4, 4.3.4 | H | [~] partly: Render deploy (https://smartspend-jc57.onrender.com) + release APK v0.3.0 defaults to it; final docs pending |
 
 Progress: 0 / 33 build steps (Planning done)

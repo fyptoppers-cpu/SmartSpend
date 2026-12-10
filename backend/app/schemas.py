@@ -208,3 +208,26 @@ class AdminUserOut(BaseModel):
     role: str
     is_active: bool
     created_at: datetime
+
+
+# ---------- health score (FR-22) ----------
+class HealthScoreOut(BaseModel):
+    score: Decimal
+    band: Literal["GREEN", "YELLOW", "RED"]
+    b: Decimal
+    s: Decimal
+    t: Decimal
+    a: Decimal
+    explanation: dict
+    computed_at: datetime
+
+
+class HealthScoreHistoryItem(BaseModel):
+    hs_id: UUID
+    score: Decimal
+    band: Literal["GREEN", "YELLOW", "RED"]
+    b: Decimal
+    s: Decimal
+    t: Decimal
+    a: Decimal
+    computed_at: datetime

@@ -97,3 +97,39 @@ class AdminAuditLog(Base):
     target_user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
     details: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = _created()
+
+
+class Budget(Base):
+    __tablename__ = "budgets"
+    budget_id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"))
+    category_id: Mapped[int] = mapped_column(SmallInteger, ForeignKey("categories.category_id"))
+    month: Mapped[date] = mapped_column(Date)  # always the 1st of the month (CHECK in 0001_init)
+    tier: Mapped[str] = mapped_column(String(10))
+    limit_amount: Mapped[Decimal] = mapped_column(Numeric(14, 2))
+    spent_amount: Mapped[Decimal] = mapped_column(Numeric(14, 2), default=Decimal("0"))
+
+
+class Bill(Base):
+    __tablename__ = "bills"
+    bill_id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"))
+    title: Mapped[str] = mapped_column(String(100))
+    amount: Mapped[Decimal] = mapped_column(Numeric(14, 2))
+    due_date: Mapped[date] = mapped_column(Date)
+    recurrence: Mapped[str] = mapped_column(String(7), default="NONE")
+    is_paid: Mapped[bool] = mapped_column(Boolean, default=False)
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class HealthScoreLog(Base):
+    __tablename__ = "health_score_logs"
+    hs_id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"))
+    score_value: Mapped[Decimal] = mapped_column(Numeric(5, 2))
+    b_score: Mapped[Decimal] = mapped_column(Numeric(5, 4))
+    s_score: Mapped[Decimal] = mapped_column(Numeric(5, 4))
+    t_score: Mapped[Decimal] = mapped_column(Numeric(5, 4))
+    a_score: Mapped[Decimal] = mapped_column(Numeric(5, 4))
+    explanation: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
