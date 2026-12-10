@@ -386,7 +386,7 @@ class _HealthCard extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              HealthGauge(score: h.score, band: h.band),
+              HealthGauge(score: h.score, band: h.band, color: displayColor(h), statusLabel: displayLabel(h)),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -394,8 +394,9 @@ class _HealthCard extends StatelessWidget {
                   children: [
                     const Text('Spending Health Score', style: TextStyle(fontSize: 13, color: AppColors.muted)),
                     const SizedBox(height: 2),
-                    Text(bandLabel(h.band),
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: bandColor(h.band))),
+                    Text(displayLabel(h), // D22: follows savings when it is the more serious signal
+                        key: const Key('health_status_label'),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: displayColor(h))),
                     const SizedBox(height: 4),
                     if (h.messages.isNotEmpty)
                       Text(h.messages.first, maxLines: 2, overflow: TextOverflow.ellipsis,

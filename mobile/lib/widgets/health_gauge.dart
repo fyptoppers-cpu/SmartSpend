@@ -23,18 +23,23 @@ String bandLabel(String band) => switch (band) {
 /// Semicircle 0–100 Spending Health Score gauge (FR-10).
 /// [score] is the API's decimal string, e.g. "93.33"; it is parsed only to draw the arc.
 class HealthGauge extends StatelessWidget {
-  const HealthGauge({super.key, required this.score, required this.band, this.width = 120});
+  const HealthGauge(
+      {super.key, required this.score, required this.band, this.width = 120, this.color, this.statusLabel});
 
   final String score;
   final String band;
   final double width;
+
+  /// D22: arc colour / status word when savings overrides the band (see [displayColor]).
+  final Color? color;
+  final String? statusLabel;
 
   @override
   Widget build(BuildContext context) {
     final value = (double.tryParse(score) ?? 0) / 100;
     final height = width * 0.6;
     return Semantics(
-      label: 'Health score $score out of 100, ${bandLabel(band)}',
+      label: 'Health score $score out of 100, ${statusLabel ?? bandLabel(band)}',
       excludeSemantics: true, // the label already says the score; don't read the number twice
       child: SizedBox(
         width: width,
@@ -45,7 +50,7 @@ class HealthGauge extends StatelessWidget {
             CustomPaint(
               key: const Key('health_gauge_arc'),
               size: Size(width, height),
-              painter: GaugePainter(value, bandColor(band), stroke: width / 10),
+              painter: GaugePainter(value, color ?? bandColor(band), stroke: width / 10),
             ),
             Padding(
               padding: EdgeInsets.only(bottom: width / 30),
@@ -91,3 +96,28 @@ Color savingsColor(SavingsLevel level) => switch (level) {
       SavingsLevel.good => AppColors.green,
       SavingsLevel.none => AppColors.muted,
     };
+
+// ---------- D22 (user, 2026-12-11): gauge colour also follows the savings level ----------
+// The arc colour and status word take the MORE SERIOUS of the official band (from the score,
+// SRDS 70/40) and the D21 savings level. The score, the stored band and the thresholds are unchanged.
+
+int _bandSeverity(String band) => switch (band) { 'GREEN' => 0, 'YELLOW' => 1, _ => 2 };
+
+int _savingsSeverity(SavingsLevel l) => switch (l) {
+      SavingsLevel.low => 2,
+      SavingsLevel.medium => 1,
+      _ => 0, // good, or no income set: no override
+    };
+
+/// True when low savings makes the gauge look worse than the official band.
+bool savingsOverridesBand(HealthScore h) => _savingsSeverity(savingsLevel(h)) > _bandSeverity(h.band);
+
+/// Arc / status colour shown to the user.
+Color displayColor(HealthScore h) =>
+    savingsOverridesBand(h) ? savingsColor(savingsLevel(h)) : bandColor(h.band);
+
+/// Status word: the band name, or the savings reason when savings overrides it.
+String displayLabel(HealthScore h) {
+  if (!savingsOverridesBand(h)) return bandLabel(h.band);
+  return savingsLevel(h) == SavingsLevel.low ? 'Low savings' : 'Savings below target';
+}

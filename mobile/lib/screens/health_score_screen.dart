@@ -91,9 +91,20 @@ class _HealthScoreScreenState extends State<HealthScoreScreen> {
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
               child: Column(
                 children: [
-                  HealthGauge(score: hs.score, band: hs.band, width: 200),
+                  HealthGauge(
+                      score: hs.score,
+                      band: hs.band,
+                      width: 200,
+                      color: displayColor(hs),
+                      statusLabel: displayLabel(hs)),
                   const SizedBox(height: 10),
-                  _BandChip(band: hs.band),
+                  _BandChip(label: displayLabel(hs), color: displayColor(hs)),
+                  if (savingsOverridesBand(hs)) ...[
+                    const SizedBox(height: 4),
+                    Text('Score band: ${bandLabel(hs.band)}',
+                        key: const Key('official_band'),
+                        style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                  ],
                   const SizedBox(height: 8),
                   Text('Updated ${formatStamp(hs.computedAt)}',
                       style: const TextStyle(fontSize: 12, color: AppColors.muted)),
@@ -195,17 +206,18 @@ class _HealthScoreScreenState extends State<HealthScoreScreen> {
 }
 
 class _BandChip extends StatelessWidget {
-  const _BandChip({required this.band});
-  final String band;
+  const _BandChip({required this.label, required this.color});
+  final String label;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    final c = bandColor(band);
+    final c = color;
     return Container(
       key: const Key('band_chip'),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(color: c.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
-      child: Text(bandLabel(band), style: TextStyle(color: c, fontWeight: FontWeight.w700)),
+      child: Text(label, style: TextStyle(color: c, fontWeight: FontWeight.w700)),
     );
   }
 }

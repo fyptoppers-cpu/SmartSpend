@@ -1,8 +1,8 @@
 # Step 6.2 — Health Score gauge + details screen (FR-10)
 
 Branch `step-6.2-health-ui` (from `step-6.1-health-score`) · 2026-12-11.
-Automated: `mobile/test/health_score_ui_test.dart` (fake server via `MockClient`, no network): **21 passed** (14 + 4 for follow-up A/B + 3 for D21).
-Whole Flutter suite run twice: **86 passed**, **86 passed** (identical). `flutter analyze`: 0 errors, 0 warnings (19 info, all the existing `flutter/material.dart` deprecation notice).
+Automated: `mobile/test/health_score_ui_test.dart` (fake server via `MockClient`, no network): **24 passed** (14 + 4 follow-up A/B + 3 D21 + 3 D22).
+Whole Flutter suite run twice: **89 passed**, **89 passed** (identical). `flutter analyze`: 0 errors, 0 warnings (19 info, all the existing `flutter/material.dart` deprecation notice).
 
 ## Automated
 
@@ -27,8 +27,11 @@ Whole Flutter suite run twice: **86 passed**, **86 passed** (identical). `flutte
 | UI-17 | dashboard card | live savings line shown under the top message | same | Pass |
 | UI-18 | dashboard first load, then refreshTick 1 (score 87.50), then tick 2 (same score) | no message on first load; "Health Score: 87.50 (−12.50)"; "Health Score: 87.50 (no change)"; 3 `GET /health-score` | first run: `ScaffoldMessenger` looked up during `initState` (assertion) → lookup moved after the await; then Pass | Pass |
 | UI-19 | `savingsLevel` at 0.0000, 0.0500, 0.0999, 0.1000, 0.1999, 0.2000, 0.6300, 1.0000; income 0 | low, low, low, medium, medium, good, good, good; none (D21) | same | Pass |
-| UI-20 | dashboard, savings 5%, score 81.25 GREEN | savings line red; overall gauge still green | same | Pass |
+| UI-20 | dashboard, savings 5%, score 81.25 GREEN | savings line red; arc red; status "Low savings"; score text 81.25 | Originally asserted "arc stays green" (D21). Requirement reversed by the user (D22) → test updated, now Pass | Pass |
 | UI-21 | details, savings 10% | savings bar + detail amber; Budget (weakest) keeps primary; Trend green | same | Pass |
+| UI-22 | D22 combinations: GREEN+63%, GREEN+20%, GREEN+19.99%, GREEN+10%, GREEN+9.99%, GREEN+5%, YELLOW+15%, YELLOW+5%, RED+15%, RED+63%, no income | green/Green; green/Green; amber/Savings below target; amber; red/Low savings; red; amber/Yellow; red/Low savings; red/Red; red/Red; green/Green | same | Pass |
+| UI-23 | details, GREEN band, savings 10% | amber arc, chip "Savings below target", "Score band: Green", semantics label updated | same | Pass |
+| UI-24 | details, GREEN band, savings 63% | green arc, no "Score band" line | same | Pass |
 
 ## Manual (on a phone or emulator against the local Step 6.1 backend)
 
@@ -49,3 +52,6 @@ User chose A + B: (A) live line on the card "Saving X% of income this month · R
 ## User follow-up 2 (2026-12-11)
 1. "Gauge is green at 5% savings": correct per SRDS (5% → S 0.25 → 6.25 of 25 pts; no budgets/history → 81.25). User chose D21: colour the savings part red < 10%, amber 10–<20%, green ≥ 20%; overall gauge unchanged. Tests UI-19..21.
 2. "No way to delete an expense": not in FR-04..06. User chose a separate step after 6.2 approval, soft delete → TRACK 2.3 (planned).
+
+## User follow-up 3 (2026-12-11, screenshot)
+"Green arc at 81.25 contradicts the red savings line": user asked for the arc to follow the savings colours. D22: arc + status word = more serious of band and savings level; official band still shown on details ("Score band: Green"); score/band/thresholds unchanged. UI-20 updated (requirement reversed), UI-22..24 added.

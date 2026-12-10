@@ -353,7 +353,9 @@ void main() {
           [AppColors.muted, AppColors.red, AppColors.warning, AppColors.green]);
     });
 
-    testWidgets('card: 5% savings line is red while the overall gauge stays green', (tester) async {
+    // Requirement changed by the user (D22): the arc now follows low savings, so this test was
+    // updated from "gauge stays green" to "gauge turns red, status 'Low savings'".
+    testWidgets('card: 5% savings → line, arc and status are all red', (tester) async {
       await pumpApp(
           tester,
           Scaffold(body: DashboardScreen(onSimulate: () {}, onChanged: () {}, refreshTick: 0)),
@@ -365,7 +367,10 @@ void main() {
       final line = tester.widget<Text>(find.byKey(const Key('health_spend_line')));
       expect(line.data, startsWith('Saving 5% of income this month'));
       expect(line.style!.color, AppColors.red);
-      expect(arcColor(tester), AppColors.green, reason: 'overall band is unchanged (SRDS formula)');
+      expect(arcColor(tester), AppColors.red, reason: 'D22: low savings overrides the green band colour');
+      final status = tester.widget<Text>(find.byKey(const Key('health_status_label')));
+      expect((status.data, status.style!.color), ('Low savings', AppColors.red));
+      expect(find.text('81.25'), findsOneWidget, reason: 'the score itself is unchanged');
     });
 
     testWidgets('details: savings bar amber at 10%, other bars keep their colours', (tester) async {
@@ -380,6 +385,52 @@ void main() {
           AppColors.warning);
       expect(barColor('budget'), AppColors.primary, reason: 'weakest keeps its highlight');
       expect(barColor('trend'), AppColors.green);
+    });
+  });
+
+  group('D22 gauge follows the more serious of band and savings', () {
+    HealthScore hs(String band, String rate, {String income = '100000.00'}) {
+      final j = hsJson(band: band);
+      final sv = ((j['explanation'] as Map)['components'] as Map)['savings'] as Map;
+      sv['savings_rate'] = rate;
+      sv['income'] = income;
+      return HealthScore.fromJson(j);
+    }
+
+    test('combinations', () {
+      for (final (band, rate, color, label, overrides) in [
+        ('GREEN', '0.6300', AppColors.green, 'Green', false), // savings fine → band
+        ('GREEN', '0.2000', AppColors.green, 'Green', false), // exactly on target
+        ('GREEN', '0.1999', AppColors.warning, 'Savings below target', true),
+        ('GREEN', '0.1000', AppColors.warning, 'Savings below target', true),
+        ('GREEN', '0.0999', AppColors.red, 'Low savings', true),
+        ('GREEN', '0.0500', AppColors.red, 'Low savings', true),
+        ('YELLOW', '0.1500', AppColors.warning, 'Yellow', false), // same severity → band wins
+        ('YELLOW', '0.0500', AppColors.red, 'Low savings', true),
+        ('RED', '0.1500', AppColors.red, 'Red', false), // band already more serious
+        ('RED', '0.6300', AppColors.red, 'Red', false),
+      ]) {
+        final h = hs(band, rate);
+        expect((displayColor(h), displayLabel(h), savingsOverridesBand(h)), (color, label, overrides),
+            reason: '$band $rate');
+      }
+      final noIncome = hs('GREEN', '0.0000', income: '0.00');
+      expect((displayColor(noIncome), displayLabel(noIncome)), (AppColors.green, 'Green'),
+          reason: 'no income set: savings not scored, no override');
+    });
+
+    testWidgets('details: 10% savings → amber arc + chip, official band still shown', (tester) async {
+      await pumpApp(tester, HealthScoreScreen(initial: hs('GREEN', '0.1000')), fakeServer({'/health-score/history': (200, <Object>[])}, []));
+      expect(arcColor(tester), AppColors.warning);
+      expect(find.text('Savings below target'), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const Key('official_band'))).data, 'Score band: Green');
+      expect(find.bySemanticsLabel(RegExp('Savings below target')), findsOneWidget);
+    });
+
+    testWidgets('details: savings on target → no override text', (tester) async {
+      await pumpApp(tester, HealthScoreScreen(initial: hs('GREEN', '0.6300')), fakeServer({'/health-score/history': (200, <Object>[])}, []));
+      expect(arcColor(tester), AppColors.green);
+      expect(find.byKey(const Key('official_band')), findsNothing);
     });
   });
 }
