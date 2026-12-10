@@ -17,15 +17,7 @@ String formatStamp(DateTime t) {
   return '${l.day} ${_months[l.month - 1]}, $h:${l.minute.toString().padLeft(2, '0')} ${l.hour < 12 ? 'AM' : 'PM'}';
 }
 
-const _componentOrder = ['budget', 'savings', 'trend', 'anomaly'];
-const _componentTitles = {
-  'budget': 'Budget adherence',
-  'savings': 'Savings rate',
-  'trend': 'Spending trend',
-  'anomaly': 'Unusual transactions',
-};
-
-/// Health Score details (FR-10): score, band, what's affecting it, the four components and history.
+/// Health Score details (FR-10, D24): score, band, this month's income vs expenses, messages, history.
 /// Opens with the score the dashboard already loaded (no extra log row); pull to refresh recomputes.
 class HealthScoreScreen extends StatefulWidget {
   const HealthScoreScreen({super.key, required this.initial});
@@ -91,23 +83,44 @@ class _HealthScoreScreenState extends State<HealthScoreScreen> {
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
               child: Column(
                 children: [
-                  HealthGauge(
-                      score: hs.score,
-                      band: hs.band,
-                      width: 200,
-                      color: displayColor(hs),
-                      statusLabel: displayLabel(hs)),
+                  HealthGauge(score: hs.score, band: hs.band, width: 200),
                   const SizedBox(height: 10),
-                  _BandChip(label: displayLabel(hs), color: displayColor(hs)),
-                  if (savingsOverridesBand(hs)) ...[
-                    const SizedBox(height: 4),
-                    Text('Score band: ${bandLabel(hs.band)}',
-                        key: const Key('official_band'),
-                        style: const TextStyle(fontSize: 12, color: AppColors.muted)),
-                  ],
+                  _BandChip(label: bandLabel(hs.band), color: bandColor(hs.band)),
                   const SizedBox(height: 8),
                   Text('Updated ${formatStamp(hs.computedAt)}',
                       style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('This month', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 8),
+                  _AmountRow(label: 'Income', amount: hs.monthIncome, rowKey: 'row_income'),
+                  _AmountRow(label: 'Expenses', amount: hs.monthExpense, rowKey: 'row_expenses'),
+                  const Divider(height: 18, color: AppColors.divider),
+                  _AmountRow(label: 'Left', amount: hs.left, rowKey: 'row_left', bold: true),
+                  const SizedBox(height: 10),
+                  if (hs.hasIncome) ...[
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: LinearProgressIndicator(
+                        key: const Key('spent_bar'),
+                        // display only: share of income spent, capped at a full bar
+                        value: ((double.tryParse(hs.spentPct!) ?? 0) / 100).clamp(0.0, 1.0),
+                        minHeight: 8,
+                        backgroundColor: AppColors.divider,
+                        color: bandColor(hs.band),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                  ],
+                  Text(healthSpentLine(hs),
+                      key: const Key('details_spend_line'),
+                      style: TextStyle(fontWeight: FontWeight.w600, color: bandColor(hs.band))),
                 ],
               ),
             ),
@@ -125,30 +138,13 @@ class _HealthScoreScreenState extends State<HealthScoreScreen> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(hs.weakest == null ? Icons.check_circle_outline : Icons.info_outline,
-                              size: 18, color: hs.weakest == null ? AppColors.green : AppColors.primary),
+                          Icon(hs.band == 'GREEN' ? Icons.check_circle_outline : Icons.info_outline,
+                              size: 18, color: hs.band == 'GREEN' ? AppColors.green : AppColors.primary),
                           const SizedBox(width: 8),
                           Expanded(child: Text(m)),
                         ],
                       ),
                     ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            AppCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Score breakdown', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                  for (final key in _componentOrder)
-                    if (hs.components[key] != null)
-                      _ComponentRow(
-                        component: hs.components[key]!,
-                        weakest: hs.weakest == key,
-                        // D21: the savings part has its own red/amber/green
-                        levelColor: key == 'savings' ? savingsColor(savingsLevel(hs)) : null,
-                      ),
                 ],
               ),
             ),
@@ -195,7 +191,9 @@ class _HealthScoreScreenState extends State<HealthScoreScreen> {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Spending trend uses your 3-month average until the AI forecaster arrives in Module 5.',
+              'Score = share of this month\'s income you haven\'t spent. '
+              'Green: 70 or more · Amber: 30 to under 70 · Red: under 30.',
+              key: Key('formula_note'),
               style: TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ],
@@ -244,77 +242,27 @@ class _ErrorBanner extends StatelessWidget {
   }
 }
 
-/// One component: title, points earned out of its weight, a bar, and one plain detail line
-/// built only from the numbers the API returned.
-class _ComponentRow extends StatelessWidget {
-  const _ComponentRow({required this.component, required this.weakest, this.levelColor});
-
-  final HealthComponent component;
-  final bool weakest;
-  final Color? levelColor; // D21 colour (savings only)
-
-  String get _detail {
-    final r = component.raw;
-    switch (component.key) {
-      case 'budget':
-        final over = (r['overspent'] as List?) ?? const [];
-        if (r['total_budget'] == '0.00' && over.isEmpty) return 'No budgets set for this month';
-        if (over.isEmpty) return 'Within all budgets';
-        return 'Over budget: ${over.map((o) => (o as Map)['category']).join(', ')}';
-      case 'savings':
-        if (r['income'] == '0.00') return 'No monthly income set';
-        return 'Saving ${formatFractionPct(r['savings_rate'].toString())} of income (target ${formatFractionPct(r['target'].toString())})';
-      case 'trend':
-        if (r['last_month'] == '0.00') return 'No spending last month to compare';
-        return 'Forecast ${formatMoney(r['predicted'].toString())} vs ${formatMoney(r['last_month'].toString())} last month';
-      default:
-        return '${r['anomalous']} of ${r['total']} expenses this month';
-    }
-  }
-
+/// "Income  Rs 100,000.00". A negative amount (overspent) is shown as "−Rs 10,000.00" in red.
+class _AmountRow extends StatelessWidget {
+  const _AmountRow({required this.label, required this.amount, required this.rowKey, this.bold = false});
+  final String label;
+  final String amount;
+  final String rowKey;
+  final bool bold;
 
   @override
   Widget build(BuildContext context) {
-    final earned = double.tryParse(component.weightedPoints) ?? 0;
-    final max = double.tryParse(component.maxPoints) ?? 1;
+    final negative = amount.startsWith('-');
+    final text = negative ? formatMoney(amount.substring(1), withSign: true, negative: true) : formatMoney(amount);
+    final weight = bold ? FontWeight.w700 : FontWeight.w400;
     return Padding(
-      key: ValueKey('component_${component.key}'),
-      padding: const EdgeInsets.only(top: 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(_componentTitles[component.key] ?? component.key,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
-              ),
-              const SizedBox(width: 8),
-              Text('${component.weightedPoints} / ${component.maxPoints}',
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-            ],
-          ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: max == 0 ? 0 : (earned / max).clamp(0.0, 1.0),
-              minHeight: 8,
-              backgroundColor: AppColors.divider,
-              color: levelColor ?? (weakest ? AppColors.primary : AppColors.green),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(_detail,
-              key: ValueKey('component_detail_${component.key}'),
-              style: TextStyle(fontSize: 12, color: levelColor ?? AppColors.muted)),
-          if (weakest) ...[
-            const SizedBox(height: 6),
-            const TagChip('Needs attention', fg: AppColors.primaryDark, bg: AppColors.primarySoft),
-          ],
-        ],
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(children: [
+        Expanded(child: Text(label, style: TextStyle(fontWeight: weight))),
+        Text(text,
+            key: ValueKey(rowKey),
+            style: TextStyle(fontWeight: weight, color: negative ? AppColors.red : AppColors.text)),
+      ]),
     );
   }
 }

@@ -55,7 +55,7 @@ Need anything else? Ask first, and give the reason.
 - Don't use SQLite, Supabase Auth, or the Supabase client SDK in Flutter. Flutter talks to FastAPI only.
 - Don't call any LLM or external AI API (OpenAI, Anthropic, Gemini). None is in the spec (D16).
 - Don't connect to real banks, move real money, or give investment or tax advice (SRDS 2.2).
-- Don't change HS weights, the 70/40 thresholds, the SafeToSpend formula, or the greedy order.
+- Don't change the Health Score formula or its 70/30 bands (D24, user decision 2026-12-11; replaced the SRDS 4-part formula), the SafeToSpend formula, or the greedy order.
 - Don't ever let a rescue plan touch PROTECTED budgets or the emergency reserve (SR-05).
 - Don't call an anomaly "fraud" in the UI. Use "Unusual transaction" (PROP M4).
 - Don't store plaintext passwords or log passwords or tokens. Don't return `password_hash` in any response.

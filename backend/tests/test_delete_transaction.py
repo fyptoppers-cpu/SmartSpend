@@ -209,9 +209,9 @@ def test_DT13_health_score_ignores_deleted_transactions(client, monkeypatch):
 
     ha = client.get("/health-score", headers=a).json()
     hb = client.get("/health-score", headers=b).json()
-    for key in ("score", "band", "b", "s", "t", "a"):
+    # D24 response keys (the 2.3 version compared the old b/s/t/a components)
+    for key in ("score", "band", "month_income", "month_expense", "left", "spent_pct", "messages"):
         assert ha[key] == hb[key], key
-    assert ha["explanation"]["messages"] == hb["explanation"]["messages"]
     assert balance(client, a) == balance(client, b) == "58000.00"
 
 

@@ -120,53 +120,32 @@ String deletedText(Map<String, dynamic> res) {
 String isoDate(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-/// One Health Score component from GET /health-score explanation.components (FR-22).
-/// Values stay as the API's decimal strings ("0.8571", "30.00"); nothing is recomputed here.
-class HealthComponent {
-  HealthComponent.fromJson(this.key, Map<String, dynamic> j)
-      : value = j['value'].toString(),
-        weight = j['weight'].toString(),
-        weightedPoints = j['weighted_points'].toString(),
-        raw = j;
-
-  final String key; // budget | savings | trend | anomaly
-  final String value;
-  final String weight;
-  final String weightedPoints;
-  final Map<String, dynamic> raw;
-
-  /// Maximum points for this component: weight × 100. The API sends weights with 2 dp
-  /// ("0.35", "0.20"), so dropping the point gives the whole number: "0.35" → "35".
-  String get maxPoints => int.parse(weight.replaceAll('.', '')).toString();
-}
-
-/// GET /health-score (Step 6.1). Score/band come from the server (D20 h): the app never
-/// re-applies the 70/40 thresholds.
+/// GET /health-score (D24): the share of this month's income not yet spent, 0-100.
+/// Score and band come from the server: the app never re-applies the 70/30 thresholds.
+/// Money and percentages stay as the API's decimal strings.
 class HealthScore {
   HealthScore.fromJson(Map<String, dynamic> j)
       : score = j['score'].toString(),
         band = j['band'] as String,
-        b = j['b'].toString(),
-        s = j['s'].toString(),
-        t = j['t'].toString(),
-        a = j['a'].toString(),
-        messages = List<String>.from((j['explanation'] as Map)['messages'] as List),
-        weakest = (j['explanation'] as Map)['weakest'] as String?,
-        month = (j['explanation'] as Map)['month'] as String?,
-        components = {
-          for (final e in (((j['explanation'] as Map)['components'] as Map?) ?? const {}).entries)
-            e.key as String: HealthComponent.fromJson(e.key as String, Map<String, dynamic>.from(e.value as Map)),
-        },
+        month = j['month'] as String,
+        monthIncome = j['month_income'].toString(),
+        monthExpense = j['month_expense'].toString(),
+        left = j['left'].toString(),
+        spentPct = j['spent_pct']?.toString(),
+        messages = List<String>.from(j['messages'] as List),
         computedAt = DateTime.parse(j['computed_at'] as String);
 
-  final String score; // "93.33"
-  final String band; // GREEN | YELLOW | RED
-  final String b, s, t, a;
+  final String score; // "19.00"
+  final String band; // GREEN | YELLOW (shown as "Amber") | RED
+  final String month; // "2026-12-01"
+  final String monthIncome; // "100000.00"
+  final String monthExpense; // "81000.00"
+  final String left; // "19000.00", negative when overspent
+  final String? spentPct; // "81.00"; null when no income this month
   final List<String> messages;
-  final String? weakest;
-  final String? month; // "2026-12-01"
-  final Map<String, HealthComponent> components;
   final DateTime computedAt;
+
+  bool get hasIncome => spentPct != null;
 }
 
 /// GET /health-score/history item (newest first from the server).
@@ -199,41 +178,19 @@ String healthChangeText(String oldScore, String newScore) {
   return 'Health Score: $newScore (${d > 0 ? '+' : '−'}${a ~/ 100}.${(a % 100).toString().padLeft(2, '0')})';
 }
 
-/// "0.6000" → "60%", "0.125" → "12.5%" (display only).
-String formatFractionPct(String fraction) {
-  final p = (double.tryParse(fraction) ?? 0) * 100;
-  final s = p.toStringAsFixed(1);
-  return '${s.endsWith('.0') ? s.substring(0, s.length - 2) : s}%';
+/// "81.00" → "81%", "12.50" → "12.5%", "120.00" → "120%" (string only, no floating point).
+String formatPct(String twoDp) {
+  var t = twoDp;
+  if (t.contains('.')) {
+    t = t.replaceFirst(RegExp(r'0+$'), '');
+    if (t.endsWith('.')) t = t.substring(0, t.length - 1);
+  }
+  return '$t%';
 }
 
-/// Live line for the dashboard card, built from the savings component the server returned,
-/// e.g. "Saving 60% of income this month · Rs 40,000.00 spent". Changes with every expense even
-/// while the score itself stays the same (S is capped once savings reach the 20% target).
-String? healthSpendLine(HealthScore h) {
-  final s = h.components['savings']?.raw;
-  if (s == null) return null;
-  final spent = formatMoney(s['month_spend'].toString());
-  if (s['income'].toString() == '0.00') return '$spent spent this month · set your income to score savings';
-  return 'Saving ${formatFractionPct(s['savings_rate'].toString())} of income this month · $spent spent';
-}
-
-/// D21 (user, 2026-12-11): warning level for the SAVINGS part only (display rule; the overall
-/// score and its 70/40 bands are unchanged). Savings rate below 10% → low, 10% to under 20% →
-/// medium, 20%+ → good. No monthly income → none (can't be scored).
-enum SavingsLevel { none, low, medium, good }
-
-/// "0.0500" → 500 (ten-thousandths), so the 10% / 20% boundaries compare exactly.
-int _tenThousandths(String fraction) {
-  final p = fraction.trim().split('.');
-  final frac = '${p.length > 1 ? p[1] : ''}0000'.substring(0, 4);
-  return int.parse(p[0]) * 10000 + int.parse(frac);
-}
-
-SavingsLevel savingsLevel(HealthScore h) {
-  final s = h.components['savings']?.raw;
-  if (s == null || s['income'].toString() == '0.00') return SavingsLevel.none;
-  final rate = _tenThousandths(s['savings_rate'].toString());
-  if (rate < 1000) return SavingsLevel.low; // below 10%
-  if (rate < 2000) return SavingsLevel.medium; // 10% to under 20%
-  return SavingsLevel.good; // 20% target or more
+/// The line the user asked for (D24), e.g. "Spent 81% of income (Rs 81,000.00 of Rs 100,000.00)".
+String healthSpentLine(HealthScore h) {
+  final spent = formatMoney(h.monthExpense);
+  if (!h.hasIncome) return 'No income recorded this month · $spent spent';
+  return 'Spent ${formatPct(h.spentPct!)} of income ($spent of ${formatMoney(h.monthIncome)})';
 }

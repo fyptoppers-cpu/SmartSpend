@@ -386,7 +386,7 @@ class _HealthCard extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              HealthGauge(score: h.score, band: h.band, color: displayColor(h), statusLabel: displayLabel(h)),
+              HealthGauge(score: h.score, band: h.band),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -394,23 +394,19 @@ class _HealthCard extends StatelessWidget {
                   children: [
                     const Text('Spending Health Score', style: TextStyle(fontSize: 13, color: AppColors.muted)),
                     const SizedBox(height: 2),
-                    Text(displayLabel(h), // D22: follows savings when it is the more serious signal
+                    Text(bandLabel(h.band),
                         key: const Key('health_status_label'),
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: displayColor(h))),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: bandColor(h.band))),
                     const SizedBox(height: 4),
-                    if (h.messages.isNotEmpty)
-                      Text(h.messages.first, maxLines: 2, overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 13)),
-                    if (healthSpendLine(h) != null) ...[
+                    Text(healthSpentLine(h), // D24: "Spent 81% of income (Rs 81,000.00 of Rs 100,000.00)"
+                        key: const Key('health_spend_line'),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: bandColor(h.band))),
+                    if (h.messages.length > 1) ...[
                       const SizedBox(height: 4),
-                      Text(healthSpendLine(h)!,
-                          key: const Key('health_spend_line'),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: savingsLevel(h) == SavingsLevel.none ? FontWeight.w400 : FontWeight.w600,
-                              color: savingsColor(savingsLevel(h)))), // D21
+                      Text(h.messages[1], maxLines: 2, overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 12, color: AppColors.muted)),
                     ],
                   ],
                 ),

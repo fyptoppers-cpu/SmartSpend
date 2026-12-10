@@ -36,6 +36,7 @@ Owner: K = Kafayat Ullah (AI/logic) · H = Hamza Rauf (app/API/DB) — per PROP 
 | 5.3 | Forecast integration + Analytics screen | FR-21, PR-04 | K+H | [ ] |
 | 6.1 | Health Score engine + log + explanations + sensitivity | FR-22 | K | [x] approved, merged to main (local) | step_6.1.md | 2026-12-11 |
 | 6.2 | HS gauge + details screen | FR-10 | H | [x] approved, merged to main (local); manual rows M-01..06 not yet reported | step_6.2.md | 2026-12-11 |
+| 6.3 | Health Score = income vs expenses (D24, replaces the SRDS formula): engine, API, migration 0003, gauge/card/details | FR-10, FR-22 (amended) | K+H | [x] approved, merged to main (local) | step_6.3.md | 2026-12-11 |
 | 7.1 | Safe-to-Spend + decision engine | FR-23, PR-03 | K | [ ] |
 | 7.2 | Simulator UI cards | FR-11 | H | [ ] |
 | 8.1 | Greedy rescue + exhaustive check + atomic accept/decline | FR-24, SR-05 | K | [ ] |

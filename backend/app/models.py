@@ -128,9 +128,9 @@ class HealthScoreLog(Base):
     hs_id: Mapped[uuid.UUID] = _uuid_pk()
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"))
     score_value: Mapped[Decimal] = mapped_column(Numeric(5, 2))
-    b_score: Mapped[Decimal] = mapped_column(Numeric(5, 4))
-    s_score: Mapped[Decimal] = mapped_column(Numeric(5, 4))
-    t_score: Mapped[Decimal] = mapped_column(Numeric(5, 4))
-    a_score: Mapped[Decimal] = mapped_column(Numeric(5, 4))
+    b_score: Mapped[Decimal | None] = mapped_column(Numeric(5, 4), nullable=True)  # unused since D24
+    s_score: Mapped[Decimal | None] = mapped_column(Numeric(5, 4), nullable=True)  # unused since D24
+    t_score: Mapped[Decimal | None] = mapped_column(Numeric(5, 4), nullable=True)  # unused since D24
+    a_score: Mapped[Decimal | None] = mapped_column(Numeric(5, 4), nullable=True)  # unused since D24
     explanation: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text("now()"))

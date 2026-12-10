@@ -220,13 +220,15 @@ class AdminUserOut(BaseModel):
 
 # ---------- health score (FR-22) ----------
 class HealthScoreOut(BaseModel):
+    """D24: score = share of this month's income not yet spent (0-100)."""
     score: Decimal
-    band: Literal["GREEN", "YELLOW", "RED"]
-    b: Decimal
-    s: Decimal
-    t: Decimal
-    a: Decimal
-    explanation: dict
+    band: Literal["GREEN", "YELLOW", "RED"]  # YELLOW is shown as "Amber"
+    month: date
+    month_income: Decimal
+    month_expense: Decimal
+    left: Decimal                 # month_income - month_expense; negative when overspent
+    spent_pct: Decimal | None     # month_expense / month_income x 100; None when there is no income
+    messages: list[str]
     computed_at: datetime
 
 
@@ -234,8 +236,4 @@ class HealthScoreHistoryItem(BaseModel):
     hs_id: UUID
     score: Decimal
     band: Literal["GREEN", "YELLOW", "RED"]
-    b: Decimal
-    s: Decimal
-    t: Decimal
-    a: Decimal
     computed_at: datetime
