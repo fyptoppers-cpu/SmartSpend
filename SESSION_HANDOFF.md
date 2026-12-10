@@ -5,7 +5,7 @@ Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤
 
 ## State
 - **Cloud backend:** https://smartspend-jc57.onrender.com (/health 200, DB connected). Render redeploys on every `git push` to main. Free tier sleeps → ~60 s cold start
-- **DONE (last):** 6.1 (user-approved jump): pure engine `app/engines/health_score.py`, service `services/health.py` (D20), `GET /health-score`, `GET /health-score/history?limit=1..100`. Engine tests 39/39 (no DB), API 14 + HA11 latency skipped (RUN_LATENCY_TESTS=1, Step 11.1). Full pytest twice: 158 passed, 1 skipped. Test log docs/test_logs/step_6.1.md. TRACK 6.1 = [~] until user approves
+- **DONE (last):** 6.1 (user-approved jump): pure engine `app/engines/health_score.py`, service `services/health.py` (D20), `GET /health-score`, `GET /health-score/history?limit=1..100`. Engine 50/50 (no DB), API 15 + HA11 latency skipped (RUN_LATENCY_TESTS=1, Step 11.1). Full pytest twice: 170 passed, 1 skipped. Swagger check on dev DB found 4-dp format bug on special paths → fixed (single quantize point) Test log docs/test_logs/step_6.1.md. TRACK 6.1 = [~] until user approves
 - **Before that:** 11.2 partly: Flutter v0.3.0+3 defaults to the Render URL, wake-up screen (GET /health, 75 s), GET retried once / POST-PUT-PATCH never, release manifest HTTPS-only, label "SmartSpend AI". analyze 0 errors, `flutter test` 65/65, APK `mobile/build/app/outputs/flutter-apk/app-release.apk` (49.7 MB)
 - **NEXT (needs user's yes):** Step 6.2 — Health Score gauge + details screen (Flutter, FR-10)
 - **ALSO PENDING:** Step C phone test results (APK on real phone → docs/test_logs/step_30pct_app.md); uncommitted `mobile/web/` (Edge dev run, user hasn't said whether to commit)

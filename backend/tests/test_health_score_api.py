@@ -106,6 +106,19 @@ def test_HA02_new_user_without_transactions(client):
     assert len(log_rows(user_id())) == 1
 
 
+def test_HA12_new_user_json_strings_are_fixed_precision(client):
+    h = register(client)
+    body = client.get("/health-score", headers=h).json()
+    assert (body["score"], body["b"], body["s"], body["t"], body["a"]) == \
+        ("75.00", "1.0000", "0.0000", "1.0000", "0.0000")
+    comps = body["explanation"]["components"]
+    assert [comps[k]["value"] for k in ("budget", "savings", "trend", "anomaly")] == \
+        ["1.0000", "0.0000", "1.0000", "0.0000"]
+    hist = client.get("/health-score/history", headers=h).json()
+    assert (hist[0]["score"], hist[0]["b"], hist[0]["s"], hist[0]["t"], hist[0]["a"]) == \
+        ("75.00", "1.0000", "0.0000", "1.0000", "0.0000")
+
+
 # ---------- month boundary: Dec 31 → Jan 1 ----------
 
 def test_HA03_dec31_counts_as_last_month_on_jan1(client, monkeypatch):

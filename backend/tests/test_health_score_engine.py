@@ -218,6 +218,61 @@ def test_HS22_deterministic_across_runs():
     assert json.dumps(first.explanation, sort_keys=True) == json.dumps(second.explanation, sort_keys=True)
 
 
+# ---------- exact output strings (str(value), not Decimal equality) ----------
+
+def strings(r):
+    return (str(r.b), str(r.s), str(r.t), str(r.a), str(r.score))
+
+
+@pytest.mark.parametrize("case, kwargs, expected", [
+    ("brand-new user, all 0", {},
+     ("1.0000", "0.0000", "1.0000", "0.0000", "75.00")),
+    ("income 0", {"month_spend": "5000.00", "last_month": "4000.00", "predicted": "4000.00",
+                  "anomalous": 0, "total_txns": 3},
+     ("1.0000", "0.0000", "1.0000", "0.0000", "75.00")),
+    ("last_month 0", {"income": "100000.00", "month_spend": "10000.00", "predicted": "9000.00",
+                      "total_txns": 2},
+     ("1.0000", "1.0000", "1.0000", "0.0000", "100.00")),
+    ("no budgets, no transactions", {"income": "100000.00"},
+     ("1.0000", "1.0000", "1.0000", "0.0000", "100.00")),
+    ("B clamped to 0", {"budgets": [BudgetInput("Shopping", D("10000.00"), D("45000.00"))],
+                        "income": "100000.00", "month_spend": "45000.00"},
+     ("0.0000", "1.0000", "1.0000", "0.0000", "65.00")),
+    ("T clamped to 0", {"income": "100000.00", "month_spend": "20000.00", "last_month": "20000.00",
+                        "predicted": "60000.00"},
+     ("1.0000", "1.0000", "0.0000", "0.0000", "80.00")),
+    ("all worst", {"budgets": [BudgetInput("Food", D("100.00"), D("500.00"))], "predicted": "30000.00",
+                   "last_month": "10000.00", "anomalous": 5, "total_txns": 5},
+     ("0.0000", "0.0000", "0.0000", "1.0000", "0.00")),
+    ("worked example", {"budgets": WORKED_BUDGETS, "income": "100000.00", "month_spend": "70000.00",
+                        "predicted": "71500.00", "last_month": "65000.00", "anomalous": 2, "total_txns": 40},
+     ("0.9167", "1.0000", "0.9000", "0.0500", "94.08")),
+])
+def test_HS27_exact_strings(case, kwargs, expected):
+    assert strings(hs(**kwargs)) == expected
+
+
+def test_HS28_explanation_value_strings_are_4dp_on_special_paths():
+    e = hs().explanation["components"]
+    assert [e[k]["value"] for k in ("budget", "savings", "trend", "anomaly")] == \
+        ["1.0000", "0.0000", "1.0000", "0.0000"]
+
+
+# ---------- savings wording: spend == income vs spend > income ----------
+
+def test_HS29_spend_equal_to_income_says_reaching():
+    r = hs(income="100000.00", month_spend="100000.00")
+    assert str(r.s) == "0.0000"
+    assert "You've spent PKR 100,000.00 this month, reaching your PKR 100,000.00 income" in r.explanation["messages"]
+    assert not any("more than" in m for m in r.explanation["messages"])
+
+
+def test_HS30_spend_above_income_says_more_than():
+    r = hs(income="100000.00", month_spend="100000.01")
+    assert "You've spent PKR 100,000.01 this month, more than your PKR 100,000.00 income" in r.explanation["messages"]
+    assert not any("reaching" in m for m in r.explanation["messages"])
+
+
 # ---------- engine speed (no DB, no network) ----------
 
 def test_HS26_engine_is_fast_on_50_budgets():

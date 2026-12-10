@@ -129,27 +129,30 @@ def compute_health_score(
         total_budget = sum((bud.limit for bud in budgets), _ZERO)
         overspent = [(bud, bud.spent - bud.limit) for bud in budgets if bud.spent > bud.limit]
         total_over = sum((over for _, over in overspent), _ZERO)
-        b = _q4(_clamp(_ONE - total_over / max(total_budget, _ONE)))
+        b_raw = _ONE - total_over / max(total_budget, _ONE)
 
         # S: savings rate against the 20% target
         if income == 0:
             savings_rate = _ZERO
-            s = _ZERO
+            s_raw = _ZERO
         else:
             savings_rate = max(_ZERO, income - month_spend) / income
-            s = _q4(_clamp(savings_rate / SAVINGS_TARGET))
+            s_raw = savings_rate / SAVINGS_TARGET
 
         # T: forecast trend versus last month
         if last_month == 0:
             change = _ZERO
-            t = _ONE
+            t_raw = _ONE
         else:
             change = (predicted - last_month) / last_month
-            t = _q4(_clamp(_ONE - max(_ZERO, change)))
+            t_raw = _ONE - max(_ZERO, change)
 
         # A: share of unusual transactions this month
-        a = _ZERO if total_txns == 0 else _q4(_clamp(Decimal(anomalous) / Decimal(total_txns)))
+        a_raw = _ZERO if total_txns == 0 else Decimal(anomalous) / Decimal(total_txns)
 
+        # The ONE place where components are clamped and rounded (4 dp) and the score rounded (2 dp),
+        # so every path, special cases included, returns the same precision.
+        b, s, t, a = (_q4(_clamp(x)) for x in (b_raw, s_raw, t_raw, a_raw))
         values = {"budget": b, "savings": s, "trend": t, "anomaly": _ONE - a}
         score = _q2(_HUNDRED * sum((WEIGHTS[k] * values[k] for k in _ORDER), _ZERO))
 
@@ -203,8 +206,10 @@ def _message(key, components, overspent, income, month_spend, savings_rate, chan
     if key == "savings":
         if income == 0:
             return "No monthly income is set, so savings can't be scored"
-        if month_spend >= income:
+        if month_spend > income:
             return f"You've spent {_money(month_spend)} this month, more than your {_money(income)} income"
+        if month_spend == income:
+            return f"You've spent {_money(month_spend)} this month, reaching your {_money(income)} income"
         return f"You're saving {_pct(savings_rate)} of income; the target is {_pct(SAVINGS_TARGET)}"
     if key == "trend":
         return f"Spending is forecast to rise {_pct(change)} over last month"
