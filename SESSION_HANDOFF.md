@@ -1,27 +1,24 @@
 # SESSION HANDOFF
 Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤ 40 lines).
 
-**Updated:** 2026-12-11 · **Phase:** Session 1 · **Progress:** 6.1 (backend) + 6.2 (Flutter) Health Score built on branches; neither pushed/merged
+**Updated:** 2026-12-11 · **Phase:** Session 1 · **Progress:** 6.1 + 6.2 approved and merged into local main (NOT pushed); 2.3 built on its branch
 
 ## State
-- **Cloud backend:** https://smartspend-jc57.onrender.com (/health 200, DB connected). Render redeploys on every `git push` to main. Free tier sleeps → ~60 s cold start
-- **DONE (last):** 6.2 on `step-6.2-health-ui` (branched from 6.1): dashboard Health Score card (gauge colour from server band), details screen (messages, 4 components with points, history, pull-to-refresh). flutter test 79/79 twice, analyze 0 errors. Manual rows M-01..06 in docs/test_logs/step_6.2.md still to fill
-- **Before that:** 6.1 on `step-6.1-health-score`: engine + /health-score + /history; pytest 170 passed, 1 skipped (twice)
-- **NEXT (needs user's yes):** user runs the manual checks for 6.2 and approves 6.1 + 6.2; then decide merge order (6.1 → main, then 6.2). Render serves main, so the APK shows "Couldn't load your Health Score" until 6.1 is merged and pushed
-- **PLANNED (user, 2026-12-11):** Step 2.3 delete transaction (soft delete, balance restored, income delete refused if balance < 0) after 6.2 approval. D21 savings colour added in 6.2
-- **ALSO PENDING:** Step C phone test results (APK on real phone → docs/test_logs/step_30pct_app.md); uncommitted `mobile/web/` (Edge dev run, user hasn't said whether to commit)
+- **Cloud backend:** https://smartspend-jc57.onrender.com (/health 200, DB connected). Render redeploys on every `git push` to main. Free tier sleeps → ~60 s cold start. Render still runs pre-6.1 code until main is pushed
+- **DONE (last):** 2.3 on `step-2.3-delete-transaction`: migration 0002 (`transactions.deleted_at`, applied to dev + test DBs), `DELETE /transactions/{id}` (soft delete, D23), every read filters deleted rows (list, by id, override, summary, Health Score), bin icon + confirm dialog in the Transactions list. Bonus fix: summary month totals now "0.00", not "0". Tests: backend DT01..16, Flutter TD-01..09 (98/98 twice)
+- **NEXT (needs user's yes):** user confirms D23 details + runs manual M-01..04 (docs/test_logs/step_2.3.md) and 6.2's M-01..06; approve 2.3 → merge into main; ask before `git push` (push redeploys Render and needs `alembic upgrade head` on the prod DB, i.e. the dev Supabase project)
+- **ALSO PENDING:** Step C phone test results (docs/test_logs/step_30pct_app.md); uncommitted `mobile/web/`, `mobile/.metadata`, `mobile/analysis_options.yaml` (Edge dev run, user hasn't said whether to commit)
 - **THEN:** §3 train categorizer (/health then shows tfidf_lr_v1; re-run the skipped latency test) → Step 3.1 Kaggle dataset profile
 - **Step 11.1 note:** Run RUN_LATENCY_TESTS=1 against Render for GET /health-score (and the categorizer latency test). Check that Render's region is close to Supabase's (Sydney); if not, that is the PR-01 fix, not query merging.
 - **BLOCKED ON:** nothing. D15 (PyTorch) gets confirmed before Module 5.
 
 ## Step log (newest first)
-- 6.2 | HS card + details screen + 14 widget tests | mobile/lib/{core/models.dart,core/session.dart,widgets/health_gauge.dart,screens/health_score_screen.dart,screens/dashboard_screen.dart}, test/health_score_ui_test.dart
-- 6.1 | HS engine + D20 service + 2 endpoints + 53 tests | backend/app/{engines,services/health.py,routers/health.py}, models (Budget, Bill, HealthScoreLog), schemas, PLAN D20
-- 11.2-partial | Render default URL, wake-up, retry rules, release manifest, v0.3.0+3, APK | mobile/lib/core/*, screens/waking_screen.dart, test/api_retry_test.dart, RUN_30_PERCENT "Cloud backend"
-- 30%-run | laptop setup, migrations, pytest 104/1 skip, no code fixes needed | docs/test_logs/step_30pct_backend.md, mobile/ (flutter create, pubspec, minSdk 26, debug cleartext)
+- 2.3 | soft delete + app action + 25 tests | backend/alembic/versions/0002_tx_soft_delete.py, app/{models,schemas}.py, services/{wallet,health}.py, routers/wallet.py, tests/test_delete_transaction.py; mobile/lib/core/{api_client,models}.dart, screens/transactions_screen.dart, test/transaction_delete_test.dart; PLAN D23
+- 6.2 | HS card + details screen + D21/D22 colours + 24 widget tests | mobile/lib/{core/models.dart,widgets/health_gauge.dart,screens/health_score_screen.dart,screens/dashboard_screen.dart}
+- 6.1 | HS engine + D20 service + 2 endpoints + 53 tests | backend/app/{engines,services/health.py,routers/health.py}, PLAN D20
 
 ## Key facts for the next session
-- API: /health, /auth/{register,login,me}, /profile, /categories, /wallet/summary, /transactions[/income|/expense|/{id}|/{id}/category], /ai/categorize, /admin/{users,stats,ai/health}, **/health-score** (computes + logs), **/health-score/history?limit=** (newest first)
+- API: /health, /auth/{register,login,me}, /profile, /categories, /wallet/summary, /transactions[/income|/expense|/{id} GET+DELETE|/{id}/category], /ai/categorize, /admin/{users,stats,ai/health}, **/health-score** (computes + logs), **/health-score/history?limit=** (newest first)
 - HS: response {score, band, b, s, t, a, explanation{components, messages≤4, weakest, month, predictor}, computed_at}; predictor = `predict_month_spend()` (3-month mean) until Step 5.3
 - Errors: {"error":{code,message,fields}}; money = decimal strings; client_ref UUID per form
 - Categorizer: ml/src/train_categorizer.py → ml/models/categorizer_tfidf_lr_v1.joblib (not trained yet → keyword_rules fallback)

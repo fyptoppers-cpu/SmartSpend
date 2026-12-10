@@ -45,11 +45,13 @@ def predict_month_spend(db: Session, user: User, today: date) -> Decimal:
 
     # one round trip: per-month totals plus the user's first transaction date (any type)
     first_tx_sq = (select(func.min(Transaction.tx_date))
-                   .where(Transaction.user_id == user.user_id).scalar_subquery())
+                   .where(Transaction.user_id == user.user_id, Transaction.deleted_at.is_(None))
+                   .scalar_subquery())
     month_col = cast(func.date_trunc("month", Transaction.tx_date), Date)
     rows = db.execute(
         select(month_col, func.sum(Transaction.amount), first_tx_sq)
-        .where(Transaction.user_id == user.user_id, Transaction.tx_type == "EXPENSE",
+        .where(Transaction.user_id == user.user_id, Transaction.deleted_at.is_(None),
+               Transaction.tx_type == "EXPENSE",
                Transaction.tx_date >= oldest, Transaction.tx_date < current)
         .group_by(month_col)
     ).all()
@@ -86,7 +88,8 @@ def get_health_score(db: Session, user: User) -> HealthScoreOut:
             func.count(),
             func.sum(case((Transaction.is_anomaly, 1), else_=0)),
         )
-        .where(Transaction.user_id == user.user_id, Transaction.tx_type == "EXPENSE",
+        .where(Transaction.user_id == user.user_id, Transaction.deleted_at.is_(None),
+               Transaction.tx_type == "EXPENSE",
                Transaction.tx_date >= prev, Transaction.tx_date < end)
         .group_by(month_col, Transaction.category_id)
     ).all()

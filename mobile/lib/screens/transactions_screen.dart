@@ -34,6 +34,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   String? _error;
   Timer? _debounce;
   int _request = 0; // ignores answers to outdated searches
+  final Set<String> _deleting = {}; // double-tap guard: one DELETE per row at a time
 
   @override
   void initState() {
@@ -100,6 +101,49 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       widget.onChanged();
     } on ApiException catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  Future<void> _delete(TxItem tx) async {
+    if (_deleting.contains(tx.id)) return;
+    final kind = tx.isIncome ? 'income' : 'expense';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Delete this $kind?'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${tx.merchant} · ${formatMoney(tx.amount)} · ${isoDate(tx.date)}',
+                style: const TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(height: 10),
+            Text(deleteConfirmText(tx)),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          FilledButton(
+            key: const Key('confirm_delete'),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.red),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _deleting.add(tx.id));
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final res = await context.read<Session>().api.delete('/transactions/${tx.id}') as Map<String, dynamic>;
+      messenger.showSnackBar(SnackBar(key: const Key('tx_deleted_snackbar'), content: Text(deletedText(res))));
+      widget.onChanged(); // reloads this list, the dashboard balance and the Health Score
+    } on ApiException catch (e) {
+      messenger.showSnackBar(SnackBar(key: const Key('tx_delete_error'), content: Text(e.message)));
+      if (e.status == 404) _reload(); // already deleted elsewhere: drop the stale row
+    } finally {
+      if (mounted) setState(() => _deleting.remove(tx.id));
     }
   }
 
@@ -215,7 +259,12 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                   children: [
                     for (final (i, tx) in entry.value.indexed) ...[
                       if (i > 0) const Divider(height: 1, color: AppColors.divider),
-                      _TxRow(tx: tx, onTagTap: () => _override(tx)),
+                      _TxRow(
+                        tx: tx,
+                        onTagTap: () => _override(tx),
+                        onDelete: () => _delete(tx),
+                        deleting: _deleting.contains(tx.id),
+                      ),
                     ],
                   ],
                 ),
@@ -234,7 +283,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
             if (_items.isNotEmpty)
               const Padding(
                 padding: EdgeInsets.only(top: 12),
-                child: Text('Tap a category tag to correct it',
+                child: Text('Tap a category tag to correct it, or the bin icon to delete',
                     textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: AppColors.muted)),
               ),
           ],
@@ -245,9 +294,11 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
 }
 
 class _TxRow extends StatelessWidget {
-  const _TxRow({required this.tx, required this.onTagTap});
+  const _TxRow({required this.tx, required this.onTagTap, required this.onDelete, required this.deleting});
   final TxItem tx;
   final VoidCallback onTagTap;
+  final VoidCallback onDelete;
+  final bool deleting;
 
   @override
   Widget build(BuildContext context) {
@@ -291,6 +342,19 @@ class _TxRow extends StatelessWidget {
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: tx.isIncome ? const Color(0xFF15803D) : AppColors.text)),
+          SizedBox(
+            width: 40,
+            child: deleting
+                ? const Center(
+                    child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)))
+                : IconButton(
+                    key: Key('delete_${tx.id}'),
+                    tooltip: 'Delete',
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.muted),
+                    onPressed: onDelete,
+                  ),
+          ),
         ],
       ),
     );

@@ -13,8 +13,12 @@ from app.core.config import settings
 from app.core.errors import AppError
 from app.models import Category, CategoryOverride, Transaction, User, WalletProfile
 from app.schemas import (
-    ExpenseIn, IncomeIn, TxCategory, TxOut, TxPage, WalletSummaryOut,
+    ExpenseIn, IncomeIn, TxCategory, TxDeleteOut, TxOut, TxPage, WalletSummaryOut,
 )
+
+# Soft-deleted rows (Step 2.3) are kept for audit but excluded from every read
+LIVE = Transaction.deleted_at.is_(None)
+_CENT = Decimal("0.01")
 
 
 def tx_out(tx: Transaction) -> TxOut:
@@ -119,7 +123,7 @@ def list_transactions(db: Session, user: User, *, q: str | None, tx_type: str | 
                       page: int, page_size: int) -> TxPage:
     if date_from and date_to and date_from > date_to:
         raise AppError(400, "INVALID_RANGE", "date_from must be on or before date_to.")
-    conds = [Transaction.user_id == user.user_id]
+    conds = [Transaction.user_id == user.user_id, LIVE]
     if q and q.strip():
         conds.append(Transaction.merchant.ilike(f"%{_escape_like(q.strip())}%", escape="\\"))
     if tx_type:
@@ -141,9 +145,38 @@ def list_transactions(db: Session, user: User, *, q: str | None, tx_type: str | 
 
 def get_own_transaction(db: Session, user: User, transaction_id: UUID) -> Transaction:
     tx = db.get(Transaction, transaction_id)
-    if tx is None or tx.user_id != user.user_id:  # never reveal that another user's record exists
+    # 404 for another user's record (never reveal it exists) and for a deleted one
+    if tx is None or tx.user_id != user.user_id or tx.deleted_at is not None:
         raise AppError(404, "NOT_FOUND", "Transaction not found.")
     return tx
+
+
+def delete_transaction(db: Session, user: User, transaction_id: UUID) -> TxDeleteOut:
+    """Soft delete (Step 2.3, D23): undo the transaction's effect on the balance and mark the row deleted,
+    in one DB transaction. Deleting income is refused if the balance would go below 0 (D8)."""
+    # Same lock order as add_income/add_expense (wallet first), so concurrent requests cannot deadlock
+    profile = _lock_profile(db, user)
+    tx = db.scalar(
+        select(Transaction).where(Transaction.transaction_id == transaction_id,
+                                  Transaction.user_id == user.user_id, LIVE)
+        .with_for_update(of=Transaction).execution_options(populate_existing=True)
+    )
+    if tx is None:
+        db.rollback()
+        raise AppError(404, "NOT_FOUND", "Transaction not found.")
+    if tx.tx_type == "EXPENSE":
+        profile.current_balance = profile.current_balance + tx.amount
+    else:
+        if tx.amount > profile.current_balance:
+            db.rollback()
+            raise AppError(400, "INSUFFICIENT_BALANCE",
+                           f"Can't delete this income: it is {tx.amount} but your balance is only "
+                           f"{profile.current_balance}. Deleting it would make the balance negative.")
+        profile.current_balance = profile.current_balance - tx.amount
+    tx.deleted_at = clock.now()
+    db.commit()
+    return TxDeleteOut(transaction_id=tx.transaction_id, tx_type=tx.tx_type, amount=tx.amount,
+                       deleted_at=tx.deleted_at, current_balance=profile.current_balance)
 
 
 def override_category(db: Session, user: User, transaction_id: UUID, category_id: int) -> TxOut:
@@ -172,7 +205,7 @@ def summary(db: Session, user: User) -> WalletSummaryOut:
     month_start = today.replace(day=1)
     sums = dict(db.execute(
         select(Transaction.tx_type, func.coalesce(func.sum(Transaction.amount), 0))
-        .where(Transaction.user_id == user.user_id, Transaction.tx_date >= month_start,
+        .where(Transaction.user_id == user.user_id, LIVE, Transaction.tx_date >= month_start,
                Transaction.tx_date <= today)
         .group_by(Transaction.tx_type)
     ).all())
@@ -183,6 +216,7 @@ def summary(db: Session, user: User) -> WalletSummaryOut:
         emergency_reserve=p.emergency_reserve,
         next_salary_date=p.next_salary_date,
         days_to_salary=days,
-        month_income=Decimal(sums.get("INCOME", 0)),
-        month_expense=Decimal(sums.get("EXPENSE", 0)),
+        # quantize: an empty month comes back from COALESCE as integer 0; money is always 2 dp
+        month_income=Decimal(sums.get("INCOME", 0)).quantize(_CENT),
+        month_expense=Decimal(sums.get("EXPENSE", 0)).quantize(_CENT),
     )

@@ -87,12 +87,14 @@ class ApiClient {
   Future<dynamic> post(String path, Map<String, dynamic> body) => _send('POST', path, body: body);
   Future<dynamic> put(String path, Map<String, dynamic> body) => _send('PUT', path, body: body);
   Future<dynamic> patch(String path, Map<String, dynamic> body) => _send('PATCH', path, body: body);
+  Future<dynamic> delete(String path) => _send('DELETE', path);
 
   ApiException _unreachable() => ApiException(0, 'NETWORK',
       'Cannot reach the SmartSpend server at $baseUrl. Is the backend running? Check the server address (⚙).');
 
-  /// GET is retried once on a timeout or network error. POST/PUT/PATCH are never
-  /// retried automatically (client_ref already protects against duplicates).
+  /// GET is retried once on a timeout or network error. POST/PUT/PATCH/DELETE are never
+  /// retried automatically (client_ref already protects against duplicates; a retried DELETE
+  /// whose first attempt did go through would show a confusing "not found").
   Future<dynamic> _send(String method, String path,
       {Map<String, String>? query, Map<String, dynamic>? body}) async {
     if (method != 'GET') return _sendOnce(method, path, query: query, body: body);

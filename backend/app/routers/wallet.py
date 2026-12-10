@@ -11,7 +11,7 @@ from app.core.db import get_db
 from app.deps import get_current_user, require_user
 from app.models import Category, User
 from app.schemas import (
-    CategorizeIn, CategorizeOut, CategoryOut, CategoryPatchIn, ExpenseIn, IncomeIn, TxCategory, TxOut,
+    CategorizeIn, CategorizeOut, CategoryOut, CategoryPatchIn, ExpenseIn, IncomeIn, TxCategory, TxDeleteOut, TxOut,
     TxPage, WalletSummaryOut,
 )
 from app.services import wallet
@@ -58,6 +58,12 @@ def list_transactions(
 @router.get("/transactions/{transaction_id}", response_model=TxOut)
 def get_transaction(transaction_id: UUID, user: User = Depends(require_user), db: Session = Depends(get_db)):
     return wallet.tx_out(wallet.get_own_transaction(db, user, transaction_id))
+
+
+@router.delete("/transactions/{transaction_id}", response_model=TxDeleteOut)
+def delete_transaction(transaction_id: UUID, user: User = Depends(require_user), db: Session = Depends(get_db)):
+    """Soft delete: the balance is restored, the row is kept (marked deleted) and hidden from all reads."""
+    return wallet.delete_transaction(db, user, transaction_id)
 
 
 @router.patch("/transactions/{transaction_id}/category", response_model=TxOut)

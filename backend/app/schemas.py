@@ -167,6 +167,14 @@ class TxOut(BaseModel):
     created_at: datetime
 
 
+class TxDeleteOut(BaseModel):
+    transaction_id: UUID
+    tx_type: str
+    amount: Decimal
+    deleted_at: datetime
+    current_balance: Decimal
+
+
 class TxPage(BaseModel):
     items: list[TxOut]
     total: int

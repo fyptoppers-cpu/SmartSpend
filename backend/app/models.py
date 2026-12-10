@@ -1,4 +1,4 @@
-"""ORM classes mirroring alembic/versions/0001_init.py (the migration is the source of truth
+"""ORM classes mirroring alembic/versions/ (the migrations are the source of truth
 for constraints; these classes are for querying)."""
 import uuid
 from datetime import date, datetime
@@ -73,6 +73,7 @@ class Transaction(Base):
     tx_date: Mapped[date] = mapped_column(Date)
     client_ref: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))
     created_at: Mapped[datetime] = _created()
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # 0002
 
     category: Mapped[Category | None] = relationship(lazy="joined")
 

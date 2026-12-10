@@ -101,6 +101,22 @@ String formatMoney(String amount, {bool withSign = false, bool negative = false}
   return '${sign}Rs $out$cents';
 }
 
+/// Body of the "Delete this transaction?" dialog (Step 2.3). The server does the maths;
+/// this only explains what will happen to the balance.
+String deleteConfirmText(TxItem tx) {
+  final money = formatMoney(tx.amount);
+  return tx.isIncome
+      ? '$money will be taken out of your balance. '
+          "If your balance is lower than that, the delete will be refused."
+      : '$money will be added back to your balance.';
+}
+
+/// Snackbar after a successful delete, from the DELETE /transactions/{id} response.
+String deletedText(Map<String, dynamic> res) {
+  final what = res['tx_type'] == 'INCOME' ? 'Income' : 'Expense';
+  return '$what deleted. Balance: ${formatMoney(res['current_balance'].toString())}';
+}
+
 String isoDate(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
