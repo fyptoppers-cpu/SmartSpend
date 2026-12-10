@@ -109,7 +109,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                       color: Colors.white,
                                       child: ListTile(
                                         leading: CircleAvatar(
-                                          backgroundColor: const Color(0xFFCCEDE8),
+                                          backgroundColor: AppColors.primarySoft,
                                           child: Text((u['full_name'] as String).trim().isEmpty
                                               ? '?'
                                               : (u['full_name'] as String).trim()[0].toUpperCase()),

@@ -260,7 +260,7 @@ class _TxRow extends StatelessWidget {
       else if (tx.needsConfirmation)
         TagChip('Other · Confirm category', fg: const Color(0xFF374151), bg: const Color(0xFFE5E7EB), onTap: onTagTap)
       else if (tx.source == 'AI')
-        TagChip('AI · $catName $pct%', fg: const Color(0xFF0F5F58), bg: const Color(0xFFCCEDE8), onTap: onTagTap)
+        TagChip('AI · $catName $pct%', fg: AppColors.primaryDark, bg: AppColors.primarySoft, onTap: onTagTap)
       else
         TagChip('You set · $catName', fg: const Color(0xFF1E3A8A), bg: const Color(0xFFDBEAFE), onTap: onTagTap),
       if (tx.isAnomaly) const TagChip('Unusual amount', fg: Color(0xFF9A3412), bg: Color(0xFFFFEDD5)),

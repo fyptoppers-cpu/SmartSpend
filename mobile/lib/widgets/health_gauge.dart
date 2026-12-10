@@ -59,7 +59,7 @@ class _GaugePainter extends CustomPainter {
       ..strokeWidth = stroke
       ..strokeCap = StrokeCap.round;
 
-    canvas.drawArc(rect, math.pi, math.pi, false, arc(const Color(0xFFE3ECEB)));
+    canvas.drawArc(rect, math.pi, math.pi, false, arc(AppColors.divider));
     canvas.drawArc(
         rect, math.pi, math.pi * value.clamp(0.0, 1.0), false, arc(color));
   }

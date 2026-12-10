@@ -60,7 +60,7 @@ class WelcomeScreen extends StatelessWidget {
                     const Text(
                       'Your Spending Health Score, a Green / Yellow / Red check on '
                       'every planned purchase, and a Rescue Plan when money gets tight.',
-                      style: TextStyle(fontSize: 16, height: 1.5, color: Color(0xFFB7D3CF)),
+                      style: TextStyle(fontSize: 16, height: 1.5, color: Color(0xFFE7DCD0)),
                     ),
                     const SizedBox(height: 32),
                     const _FeatureTile(
@@ -86,8 +86,8 @@ class WelcomeScreen extends StatelessWidget {
                       height: 56,
                       child: FilledButton(
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.accent,
-                          foregroundColor: const Color(0xFF062A2A),
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
                           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                           shape: const StadiumBorder(),
                         ),
@@ -106,7 +106,7 @@ class WelcomeScreen extends StatelessWidget {
                     TextButton(
                       onPressed: () => _open(context, register: false),
                       style: TextButton.styleFrom(
-                        foregroundColor: const Color(0xFFCFE7E3),
+                        foregroundColor: AppColors.onDarkMuted,
                         minimumSize: const Size.fromHeight(44),
                       ),
                       child: const Text('I already have an account · Log in'),
@@ -134,7 +134,7 @@ class _FeatureTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFF10292F),
+        color: AppColors.darkCard,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.darkBorder),
       ),
@@ -143,7 +143,7 @@ class _FeatureTile extends StatelessWidget {
           Container(
             width: 40,
             height: 40,
-            decoration: const BoxDecoration(color: Color(0xFF0E4F4A), shape: BoxShape.circle),
+            decoration: const BoxDecoration(color: Color(0xFF44332A), shape: BoxShape.circle),
             child: Icon(icon, size: 20, color: AppColors.accent),
           ),
           const SizedBox(width: 14),

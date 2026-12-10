@@ -62,6 +62,17 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Lemon Milk (Marsnev, free for personal/educational use): brand, headings, money amounts.
+  fonts:
+    - family: LemonMilk
+      fonts:
+        - asset: assets/fonts/LEMONMILK-Regular.otf
+          weight: 400
+        - asset: assets/fonts/LEMONMILK-Medium.otf
+          weight: 500
+        - asset: assets/fonts/LEMONMILK-Bold.otf
+          weight: 700
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

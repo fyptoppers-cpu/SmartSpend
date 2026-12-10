@@ -92,9 +92,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   },
                   child: CircleAvatar(
                     radius: 22,
-                    backgroundColor: const Color(0xFFCCEDE8),
+                    backgroundColor: AppColors.primarySoft,
                     child: Text(user?.initials ?? '?',
-                        style: const TextStyle(color: Color(0xFF0F5F58), fontWeight: FontWeight.w700)),
+                        style: const TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.w700)),
                   ),
                 ),
                 const SizedBox(width: 12),

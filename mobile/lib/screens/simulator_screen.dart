@@ -206,7 +206,7 @@ class _RescuePlanCard extends StatelessWidget {
           Text('SmartSpend Rescue Plan', style: AppTheme.heading(18)),
           const SizedBox(height: 4),
           const Text('Cover the Rs 22,600 gap by trimming flexible budgets, largest first.',
-              style: TextStyle(fontSize: 13, color: Color(0xFF4B5B5E))),
+              style: TextStyle(fontSize: 13, color: AppColors.muted)),
           const SizedBox(height: 12),
           for (final (name, available, cut) in _cuts)
             Padding(
