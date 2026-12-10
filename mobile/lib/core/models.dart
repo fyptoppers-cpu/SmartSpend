@@ -166,3 +166,37 @@ class HealthHistoryItem {
   final String band;
   final DateTime computedAt;
 }
+
+/// "87.50" → 8750 (hundredths), so score changes are exact integer maths, never floating point.
+int _hundredths(String score) {
+  final p = score.trim().split('.');
+  final frac = '${p.length > 1 ? p[1] : ''}00'.substring(0, 2);
+  return int.parse(p[0]) * 100 + int.parse(frac);
+}
+
+/// Message shown after a transaction changes data, e.g. "Health Score: 87.50 (−12.50)"
+/// or "Health Score: 100.00 (no change)".
+String healthChangeText(String oldScore, String newScore) {
+  final d = _hundredths(newScore) - _hundredths(oldScore);
+  if (d == 0) return 'Health Score: $newScore (no change)';
+  final a = d.abs();
+  return 'Health Score: $newScore (${d > 0 ? '+' : '−'}${a ~/ 100}.${(a % 100).toString().padLeft(2, '0')})';
+}
+
+/// "0.6000" → "60%", "0.125" → "12.5%" (display only).
+String formatFractionPct(String fraction) {
+  final p = (double.tryParse(fraction) ?? 0) * 100;
+  final s = p.toStringAsFixed(1);
+  return '${s.endsWith('.0') ? s.substring(0, s.length - 2) : s}%';
+}
+
+/// Live line for the dashboard card, built from the savings component the server returned,
+/// e.g. "Saving 60% of income this month · Rs 40,000.00 spent". Changes with every expense even
+/// while the score itself stays the same (S is capped once savings reach the 20% target).
+String? healthSpendLine(HealthScore h) {
+  final s = h.components['savings']?.raw;
+  if (s == null) return null;
+  final spent = formatMoney(s['month_spend'].toString());
+  if (s['income'].toString() == '0.00') return '$spent spent this month · set your income to score savings';
+  return 'Saving ${formatFractionPct(s['savings_rate'].toString())} of income this month · $spent spent';
+}

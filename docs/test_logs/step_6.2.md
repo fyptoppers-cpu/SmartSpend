@@ -1,8 +1,8 @@
 # Step 6.2 — Health Score gauge + details screen (FR-10)
 
 Branch `step-6.2-health-ui` (from `step-6.1-health-score`) · 2026-12-11.
-Automated: `mobile/test/health_score_ui_test.dart` (fake server via `MockClient`, no network): **14 passed**.
-Whole Flutter suite run twice: **79 passed**, **79 passed** (identical). `flutter analyze`: 0 errors, 0 warnings (19 info, all the existing `flutter/material.dart` deprecation notice).
+Automated: `mobile/test/health_score_ui_test.dart` (fake server via `MockClient`, no network): **18 passed** (14 + 4 for the user's follow-up A/B).
+Whole Flutter suite run twice: **83 passed**, **83 passed** (identical). `flutter analyze`: 0 errors, 0 warnings (19 info, all the existing `flutter/material.dart` deprecation notice).
 
 ## Automated
 
@@ -22,6 +22,10 @@ Whole Flutter suite run twice: **79 passed**, **79 passed** (identical). `flutte
 | UI-12 | details, pull to refresh, server now 65.00 YELLOW | exactly 1 `GET /health-score`, chip "Yellow", amber arc | first run: refresh never fired, list not scrollable when content fits → `AlwaysScrollableScrollPhysics` added; test's pull was also too short for the 2400 px test view (now 1000 px); then Pass | Pass |
 | UI-13 | dashboard with summary + health | card shows 93.33, "Green", top message; 1 `GET /health-score`; tap opens details without recomputing | first run: loading row overflowed (no `Expanded`) → fixed; then Pass | Pass |
 | UI-14 | dashboard, `/health-score` → 500 | "Couldn't load your Health Score." + Retry; balance Rs 163,000.00 still shown; no gauge | same | Pass |
+| UI-15 | `healthChangeText` 100.00→87.50, 87.50→100.00, same, 75.00→74.99, 39.99→40.00 | "(−12.50)", "(+12.50)", "(no change)", "(−0.01)", "(+0.01)" (integer hundredths, no floats) | same | Pass |
+| UI-16 | `healthSpendLine` with savings_rate 0.6300, spend 37000.00; and income 0 | "Saving 63% of income this month · Rs 37,000.00 spent"; "Rs 37,000.00 spent this month · set your income to score savings" | same | Pass |
+| UI-17 | dashboard card | live savings line shown under the top message | same | Pass |
+| UI-18 | dashboard first load, then refreshTick 1 (score 87.50), then tick 2 (same score) | no message on first load; "Health Score: 87.50 (−12.50)"; "Health Score: 87.50 (no change)"; 3 `GET /health-score` | first run: `ScaffoldMessenger` looked up during `initState` (assertion) → lookup moved after the await; then Pass | Pass |
 
 ## Manual (on a phone or emulator against the local Step 6.1 backend)
 
@@ -33,3 +37,8 @@ Whole Flutter suite run twice: **79 passed**, **79 passed** (identical). `flutte
 | M-04 | Pull down on details | Score recomputes; a new row appears at the top of Recent scores | | |
 | M-05 | Stop the backend, pull to refresh on Dashboard | Health card shows "Couldn't load…" + Retry; rest of the dashboard behaves as before | | |
 | M-06 | 360 px-wide phone, largest system font | No yellow/black overflow stripes on the card or details | | |
+
+## User follow-up (2026-12-11, Edge on the dev DB)
+User report: "the Health Score doesn't update when I add expenses / change the balance".
+Finding (backend log + health_score_logs): the app DID re-fetch after every change; scores were 100.00 because spend 0 → 10,000 → 40,000 on income 100,000 keeps the savings rate (100% → 90% → 60%) above the 20% target, so S stays capped at 1 (SRDS §5.6.3). The wallet balance is not an HS input; changing that is a spec change (not done).
+User chose A + B: (A) live line on the card "Saving X% of income this month · Rs Y spent"; (B) after each data change a message "Health Score: N (±d)" / "(no change)", queued after the add screen's own message. Tests UI-15..18.

@@ -245,7 +245,7 @@ class _ComponentRow extends StatelessWidget {
         return 'Over budget: ${over.map((o) => (o as Map)['category']).join(', ')}';
       case 'savings':
         if (r['income'] == '0.00') return 'No monthly income set';
-        return 'Saving ${_pct(r['savings_rate'].toString())} of income (target ${_pct(r['target'].toString())})';
+        return 'Saving ${formatFractionPct(r['savings_rate'].toString())} of income (target ${formatFractionPct(r['target'].toString())})';
       case 'trend':
         if (r['last_month'] == '0.00') return 'No spending last month to compare';
         return 'Forecast ${formatMoney(r['predicted'].toString())} vs ${formatMoney(r['last_month'].toString())} last month';
@@ -254,12 +254,6 @@ class _ComponentRow extends StatelessWidget {
     }
   }
 
-  /// "0.6300" → "63%", "0.125" → "12.5%" (display only).
-  static String _pct(String fraction) {
-    final p = (double.tryParse(fraction) ?? 0) * 100;
-    final s = p.toStringAsFixed(1);
-    return '${s.endsWith('.0') ? s.substring(0, s.length - 2) : s}%';
-  }
 
   @override
   Widget build(BuildContext context) {

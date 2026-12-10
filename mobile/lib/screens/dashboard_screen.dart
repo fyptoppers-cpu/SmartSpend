@@ -41,12 +41,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void didUpdateWidget(DashboardScreen old) {
     super.didUpdateWidget(old);
-    if (old.refreshTick != widget.refreshTick) _load();
+    // data changed (income, expense, category): reload and announce the re-checked score
+    if (old.refreshTick != widget.refreshTick) _load(announce: true);
   }
 
-  Future<void> _load() async {
+  Future<void> _load({bool announce = false}) async {
     final api = context.read<Session>().api;
-    final health = _loadHealth(); // independent: a Health Score failure never hides the balance
+    final health = _loadHealth(announce: announce); // independent: a failure never hides the balance
     try {
       final results = await Future.wait([
         api.get('/wallet/summary'),
@@ -68,14 +69,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
     await health;
   }
 
-  Future<void> _loadHealth() async {
+  Future<void> _loadHealth({bool announce = false}) async {
+    final before = _health;
     try {
       final res = await context.read<Session>().api.get('/health-score');
       if (!mounted) return;
+      final now = HealthScore.fromJson(res as Map<String, dynamic>);
       setState(() {
-        _health = HealthScore.fromJson(res as Map<String, dynamic>);
+        _health = now;
         _healthError = null;
       });
+      // Queued (not replacing) so the add screen's "Saved" / "AI: Food" message still shows first.
+      if (announce && before != null) {
+        // looked up here (after the await), never during initState
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+          key: const Key('health_change_snackbar'),
+          content: Text(healthChangeText(before.score, now.score)),
+          duration: const Duration(seconds: 3),
+        ));
+      }
     } on ApiException catch (e) {
       if (mounted) setState(() => _healthError = e.message);
     }
@@ -388,6 +400,14 @@ class _HealthCard extends StatelessWidget {
                     if (h.messages.isNotEmpty)
                       Text(h.messages.first, maxLines: 2, overflow: TextOverflow.ellipsis,
                           style: const TextStyle(fontSize: 13)),
+                    if (healthSpendLine(h) != null) ...[
+                      const SizedBox(height: 4),
+                      Text(healthSpendLine(h)!,
+                          key: const Key('health_spend_line'),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                    ],
                   ],
                 ),
               ),

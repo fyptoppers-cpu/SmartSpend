@@ -248,4 +248,81 @@ void main() {
       expect(find.byType(HealthGauge), findsNothing);
     });
   });
+
+  group('live line (A) and change message (B)', () {
+    test('healthChangeText: drop, rise, no change, one hundredth', () {
+      expect(healthChangeText('100.00', '87.50'), 'Health Score: 87.50 (−12.50)');
+      expect(healthChangeText('87.50', '100.00'), 'Health Score: 100.00 (+12.50)');
+      expect(healthChangeText('100.00', '100.00'), 'Health Score: 100.00 (no change)');
+      expect(healthChangeText('75.00', '74.99'), 'Health Score: 74.99 (−0.01)');
+      expect(healthChangeText('39.99', '40.00'), 'Health Score: 40.00 (+0.01)');
+    });
+
+    test('healthSpendLine uses the savings component the server sent', () {
+      expect(healthSpendLine(HealthScore.fromJson(hsJson())),
+          'Saving 63% of income this month · Rs 37,000.00 spent');
+      final noIncome = hsJson();
+      final sv = ((noIncome['explanation'] as Map)['components'] as Map)['savings'] as Map;
+      sv['income'] = '0.00';
+      sv['savings_rate'] = '0.0000';
+      expect(healthSpendLine(HealthScore.fromJson(noIncome)),
+          'Rs 37,000.00 spent this month · set your income to score savings');
+    });
+
+    testWidgets('card shows the live savings line', (tester) async {
+      await pumpApp(
+          tester,
+          Scaffold(body: DashboardScreen(onSimulate: () {}, onChanged: () {}, refreshTick: 0)),
+          fakeServer({
+            '/wallet/summary': (200, summaryJson),
+            '/transactions': (200, {'items': <Object>[], 'total': 0, 'page': 1, 'page_size': 3}),
+            '/health-score': (200, hsJson()),
+          }, []));
+      expect(tester.widget<Text>(find.byKey(const Key('health_spend_line'))).data,
+          'Saving 63% of income this month · Rs 37,000.00 spent');
+    });
+
+    testWidgets('a data change announces the re-checked score; first load does not', (tester) async {
+      tester.view.physicalSize = const Size(420, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      var score = '100.00';
+      var band = 'GREEN';
+      var healthCalls = 0;
+      final server = MockClient((req) async {
+        final body = switch (req.url.path) {
+          '/wallet/summary' => summaryJson,
+          '/transactions' => {'items': <Object>[], 'total': 0, 'page': 1, 'page_size': 3},
+          '/health-score' => hsJson(score: score, band: band),
+          _ => <String, Object>{},
+        };
+        if (req.url.path == '/health-score') healthCalls++;
+        return http.Response(jsonEncode(body), 200, headers: {'content-type': 'application/json'});
+      });
+      final session = Session(httpClient: server)..api.baseUrl = 'https://api.test';
+      Widget app(int tick) => ChangeNotifierProvider<Session>.value(
+            value: session,
+            child: MaterialApp(
+                home: Scaffold(body: DashboardScreen(onSimulate: () {}, onChanged: () {}, refreshTick: tick))),
+          );
+      const snack = Key('health_change_snackbar');
+
+      await tester.pumpWidget(app(0));
+      await tester.pumpAndSettle();
+      expect(find.byKey(snack), findsNothing, reason: 'first load is not a change');
+
+      score = '87.50';
+      await tester.pumpWidget(app(1)); // e.g. an expense was saved
+      await tester.pumpAndSettle();
+      expect(find.text('Health Score: 87.50 (−12.50)'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('health_card')), matching: find.text('87.50')), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 4)); // let the first message time out
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(app(2)); // another change that doesn't move the score
+      await tester.pumpAndSettle();
+      expect(find.text('Health Score: 87.50 (no change)'), findsOneWidget);
+      expect(healthCalls, 3);
+    });
+  });
 }
