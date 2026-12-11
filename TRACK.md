@@ -2,7 +2,7 @@
 
 Status: `[ ]` todo · `[~]` code written, waiting for the run + tests on the laptop · `[x]` done (tests pass, test log filled, user approved)
 
-**2026-12-09:** Full 30% code delivered (backend, migration, tests, ML training, Flutter wiring). The ML script was run in Claude's workspace: TF-IDF+LR macro-F1 0.512 on unseen merchants (baselines 0.067 / 0.261) and 0.993 on known merchants with new spellings. Re-run on the laptop. Step 3.1 still needs the Kaggle dataset profile (download required).
+**2026-12-09:** Full 30% code delivered (backend, migration, tests, ML training, Flutter wiring). The ML script was run in Claude's workspace: TF-IDF+LR macro-F1 0.512 on unseen merchants (baselines 0.067 / 0.261) and 0.993 on known merchants with new spellings. Re-run on the laptop: done 2026-12-11, identical results. Step 3.1 still needs the Kaggle dataset profile (download required).
 Owner: K = Kafayat Ullah (AI/logic) · H = Hamza Rauf (app/API/DB) — per PROP §6(c)
 
 ## Session 1 — 30% committee demo (12 steps)
@@ -20,7 +20,7 @@ Owner: K = Kafayat Ullah (AI/logic) · H = Hamza Rauf (app/API/DB) — per PROP 
 | 2.2 | Wallet UI | dashboard balance, add income/expense, history filters | FR-04..06 | H | [~] | step_2.2.md | |
 | 2.3 | Delete transaction (soft delete): DELETE endpoint + app action; balance restored in one DB transaction; row kept, marked deleted (audit); deleting income refused if the balance would go below 0 (D8) | not in FR-04..06; user request 2026-12-11 | H | [x] approved, merged to main (local) | step_2.3.md | 2026-12-11 |
 | 3.1 | Dataset prep | dataset profile report, cleaned + split data | PROP Pt 1, 4 | K | [~] | dataset_profile.md | |
-| 3.2 | Baselines | majority / keyword / TF-IDF+LR metrics + model file | PROP Pt 4 | K | [~] | categorization_baselines.md | |
+| 3.2 | Baselines | majority / keyword / TF-IDF+LR metrics + model file | PROP Pt 4 | K | [~] laptop run 2026-12-11 reproduces the 12-09 metrics exactly (step_3.2_laptop_retrain.md); waiting: team verifies merchant_labels.csv + approval | categorization_baselines.md | 2026-12-11 |
 | 3.3 | AI categorization live | auto-category on expense, confirm, override + log | FR-19, 09; PR-02 | K+H | [~] | step_3.3.md | |
 
 ## Session 2+ — remaining (21 steps)

@@ -9,7 +9,7 @@
   ],
   "threshold": 0.7,
   "C": 10.0,
-  "trained_at": "2026-12-09T15:49:47+00:00",
+  "trained_at": "2026-12-10T23:59:46+00:00",
   "sklearn": "1.9.1",
   "python": "3.11.9",
   "test_sha256": "3e1c910807a3ae957084e861d9fda6e1d367840e7b71f2c229bf0faa41aa70cb",

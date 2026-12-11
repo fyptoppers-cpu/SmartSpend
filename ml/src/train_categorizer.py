@@ -162,6 +162,8 @@ def choose_threshold(probs: np.ndarray, classes, y_true) -> tuple[float, list[di
 
 
 def main() -> None:
+    # The summary contains "≥"/"·"; Windows consoles default to cp1252 and would crash on print
+    sys.stdout.reconfigure(encoding="utf-8")
     df = assign_splits(build_dataset())
     OUT_DATA.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT_DATA, index=False)

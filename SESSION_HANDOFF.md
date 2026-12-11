@@ -1,16 +1,16 @@
 # SESSION HANDOFF
 Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤ 40 lines).
 
-**Updated:** 2026-12-11 · **Phase:** Session 1 · **Progress:** 6.1, 6.2, 2.3, 6.3 approved + merged into local main (NOT pushed)
+**Updated:** 2026-12-11 · **Phase:** Session 1 · **Progress:** 6.1, 6.2, 2.3, 6.3 on GitHub main; categorizer retrained on the laptop (branch step-3.2-laptop-retrain)
 
 ## State
 - **Cloud backend:** https://smartspend-jc57.onrender.com (/health 200, DB connected). Render redeploys on every `git push` to main. Free tier sleeps → ~60 s cold start. Render still runs pre-6.1 code until main is pushed
-- **DONE (last):** 6.3 on `step-6.3-hs-income-ratio`: **D24 replaced the SRDS Health Score** (user decision): score = (this month's income − expenses) / income × 100, bands ≥70 green / 30–<70 amber / <30 red; card + details show "Spent N% of income (Rs X of Rs Y)". Migration 0003 (old b/s/t/a columns nullable) on dev + test DBs. Old HS tests replaced (requirement changed). CLAUDE.md DON'T rule updated
-- **Before that:** 2.3 soft delete (D23), merged to local main
-- **NEXT (needs user's yes):** `git push` main (redeploys Render; prod DB = dev Supabase project, already at migration 0003), then the next PLAN step. Ask first
+- **DONE (last):** categorizer retrain on the laptop: metrics, test hash, report and predictions identical to the 12-09 run (twice); fixed a Windows console crash in ml/src/train_categorizer.py (UTF-8 stdout); categorizer tests 13/13 incl. latency (twice). Log: docs/test_logs/step_3.2_laptop_retrain.md
+- **Before that:** 6.3 (D24 Health Score = income vs expenses) + 2.3 soft delete, pushed to GitHub main (29002fe)
+- **NEXT (needs user's yes):** approve the retrain → merge + push; then Step 3.1 Kaggle dataset profile (user downloads ramyapintchy/personal-finance-data into ml/data/raw/). Team still has to verify ml/data/merchants/merchant_labels.csv
 - **OPEN for Module 7:** the simulator's "projected HS ≥70/40" rule (PLAN §2) predates D24; confirm with the user before Step 7.x
 - **ALSO PENDING:** Step C phone test results (docs/test_logs/step_30pct_app.md); uncommitted `mobile/web/`, `mobile/.metadata`, `mobile/analysis_options.yaml` (Edge dev run, user hasn't said whether to commit)
-- **THEN:** §3 train categorizer (/health then shows tfidf_lr_v1; re-run the skipped latency test) → Step 3.1 Kaggle dataset profile
+- **THEN:** Step 3.1 profile notebook → D15 (PyTorch) confirmation before Module 5
 - **Step 11.1 note:** Run RUN_LATENCY_TESTS=1 against Render for GET /health-score (and the categorizer latency test). Check that Render's region is close to Supabase's (Sydney); if not, that is the PR-01 fix, not query merging.
 - **BLOCKED ON:** nothing. D15 (PyTorch) gets confirmed before Module 5.
 
@@ -24,7 +24,7 @@ Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤
 - API: /health, /auth/{register,login,me}, /profile, /categories, /wallet/summary, /transactions[/income|/expense|/{id} GET+DELETE|/{id}/category], /ai/categorize, /admin/{users,stats,ai/health}, **/health-score** (computes + logs), **/health-score/history?limit=** (newest first)
 - HS (D24): response {score, band, month, month_income, month_expense, left, spent_pct, messages, computed_at}; band YELLOW is labelled "Amber" in the app
 - Errors: {"error":{code,message,fields}}; money = decimal strings; client_ref UUID per form
-- Categorizer: ml/src/train_categorizer.py → ml/models/categorizer_tfidf_lr_v1.joblib (not trained yet → keyword_rules fallback)
+- Categorizer: ml/src/train_categorizer.py → ml/models/categorizer_tfidf_lr_v1.joblib (trained, laptop-reproduced; /health shows tfidf_lr_v1). Run it with backend\.venv\Scripts\python.exe
 - Flutter: provider Session (secure-storage token) → _Root picks Welcome / Profile setup / HomeShell / AdminUsers
 
 ## Gotchas

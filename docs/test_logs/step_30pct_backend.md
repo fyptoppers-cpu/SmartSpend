@@ -22,3 +22,5 @@ Skipped (1): `test_trained_model_latency_p95_under_500ms`. The test skips itself
 Warnings (3, not failures): Starlette says `httpx` with TestClient is deprecated; FastAPI `on_event("startup")` is deprecated (`app/main.py:22`) in favour of lifespan handlers.
 
 Note: about 8.5 s per test, because the Supabase projects are in ap-southeast-2 (Sydney) and each test wipes and re-creates rows over the network.
+
+**Update 2026-12-11:** the categorizer was retrained on the laptop (docs/test_logs/step_3.2_laptop_retrain.md); `test_trained_model_latency_p95_under_500ms` now runs and passes (13 passed in tests/test_categorization.py, twice).
