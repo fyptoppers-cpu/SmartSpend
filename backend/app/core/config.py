@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     admin_seed_name: str = "SmartSpend Admin"
     admin_seed_email: str | None = None
     admin_seed_password: str | None = None
+    # D26: browser origins allowed by CORS (Flutter web dev run on a random localhost port). Empty = CORS off.
+    cors_origin_regex: str = r"^http://(localhost|127\.0\.0\.1)(:\d{1,5})?$"
 
     @property
     def effective_database_url(self) -> str:

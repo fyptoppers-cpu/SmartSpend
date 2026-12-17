@@ -15,7 +15,8 @@ Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤
 - **BLOCKED ON:** nothing. D15 (PyTorch) gets confirmed before Module 5.
 
 ## Step log (newest first)
-- D25 (2026-12-17, uncommitted) | register name rejects digits in any script; symbols allowed | backend/app/schemas.py, tests/test_auth.py (+11); mobile/lib/core/validators.dart, test/validators_test.dart (+13); log docs/test_logs/step_D25.md. Web dev run needs `--web-browser-flag "--disable-web-security"` (backend has no CORS; user hasn't asked for it)
+- D26 (2026-12-17) | CORS for Flutter web dev (localhost/127.0.0.1 any port, no credentials, setting CORS_ORIGIN_REGEX) | backend/app/{main.py,core/config.py}, .env.example, tests/test_cors.py (20); log docs/test_logs/step_D26.md. Edge run no longer needs --disable-web-security
+- D25 (2026-12-17, pushed 5f37450) | register name rejects digits in any script; symbols allowed | backend/app/schemas.py, tests/test_auth.py (+11); mobile/lib/core/validators.dart, test/validators_test.dart (+13); log docs/test_logs/step_D25.md
 - 6.3 | D24 HS = income vs expenses + 70/30 bands, 50 backend + 24 widget tests | backend/app/{engines/health_score.py,services/health.py,schemas.py,models.py}, alembic 0003, tests/test_health_score_{engine,api}.py; mobile/lib/{core/models.dart,widgets/health_gauge.dart,screens/health_score_screen.dart,screens/dashboard_screen.dart}, test/health_score_ui_test.dart
 - 2.3 | soft delete + app action + 25 tests | backend/alembic/versions/0002_tx_soft_delete.py, app/{models,schemas}.py, services/{wallet,health}.py, routers/wallet.py, tests/test_delete_transaction.py; mobile/lib/core/{api_client,models}.dart, screens/transactions_screen.dart, test/transaction_delete_test.dart; PLAN D23
 - 6.2 | HS card + details screen + D21/D22 colours + 24 widget tests | mobile/lib/{core/models.dart,widgets/health_gauge.dart,screens/health_score_screen.dart,screens/dashboard_screen.dart}
