@@ -20,7 +20,6 @@ Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤
 - 6.3 | D24 HS = income vs expenses + 70/30 bands, 50 backend + 24 widget tests | backend/app/{engines/health_score.py,services/health.py,schemas.py,models.py}, alembic 0003, tests/test_health_score_{engine,api}.py; mobile/lib/{core/models.dart,widgets/health_gauge.dart,screens/health_score_screen.dart,screens/dashboard_screen.dart}, test/health_score_ui_test.dart
 - 2.3 | soft delete + app action + 25 tests | backend/alembic/versions/0002_tx_soft_delete.py, app/{models,schemas}.py, services/{wallet,health}.py, routers/wallet.py, tests/test_delete_transaction.py; mobile/lib/core/{api_client,models}.dart, screens/transactions_screen.dart, test/transaction_delete_test.dart; PLAN D23
 - 6.2 | HS card + details screen + D21/D22 colours + 24 widget tests | mobile/lib/{core/models.dart,widgets/health_gauge.dart,screens/health_score_screen.dart,screens/dashboard_screen.dart}
-- 6.1 | HS engine + D20 service + 2 endpoints + 53 tests | backend/app/{engines,services/health.py,routers/health.py}, PLAN D20
 
 ## Key facts for the next session
 - API: /health, /auth/{register,login,me}, /profile, /categories, /wallet/summary, /transactions[/income|/expense|/{id} GET+DELETE|/{id}/category], /ai/categorize, /admin/{users,stats,ai/health}, **/health-score** (computes + logs), **/health-score/history?limit=** (newest first)
