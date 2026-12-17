@@ -9,7 +9,7 @@ Read this first, then CLAUDE.md. Rewrite this file at the end of every step (≤
 - **Before that:** 6.3 (D24 Health Score = income vs expenses) + 2.3 soft delete, pushed to GitHub main (29002fe)
 - **NEXT (needs user's yes):** approve the retrain → merge + push; then Step 3.1 Kaggle dataset profile (user downloads ramyapintchy/personal-finance-data into ml/data/raw/). Team still has to verify ml/data/merchants/merchant_labels.csv
 - **OPEN for Module 7:** the simulator's "projected HS ≥70/40" rule (PLAN §2) predates D24; confirm with the user before Step 7.x
-- **ALSO PENDING:** Step C phone test results (docs/test_logs/step_30pct_app.md); uncommitted `mobile/web/`, `mobile/.metadata`, `mobile/analysis_options.yaml` (Edge dev run, user hasn't said whether to commit)
+- **ALSO PENDING:** Step C phone test results (docs/test_logs/step_30pct_app.md). Flutter web files committed (cf5179d); Edge dev run: `flutter run -d edge --dart-define=API_BASE_URL=http://localhost:8000` (D26 CORS, no browser flag)
 - **THEN:** Step 3.1 profile notebook → D15 (PyTorch) confirmation before Module 5
 - **Step 11.1 note:** Run RUN_LATENCY_TESTS=1 against Render for GET /health-score (and the categorizer latency test). Check that Render's region is close to Supabase's (Sydney); if not, that is the PR-01 fix, not query merging.
 - **BLOCKED ON:** nothing. D15 (PyTorch) gets confirmed before Module 5.
