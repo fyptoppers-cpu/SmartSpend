@@ -92,6 +92,29 @@ def test_role_cannot_be_self_assigned_and_injection_text_is_plain_data(client):
         assert c.execute(text("SELECT count(*) FROM users")).scalar_one() == 1
 
 
+@pytest.mark.parametrize("name", [
+    "12345",            # only digits
+    "Ali Raza 2",       # trailing digit
+    "4li Raza",         # leading digit
+    "Ayesha 0 Khan",    # zero in the middle
+    "علی رضا ۱۲",       # Urdu (Extended Arabic-Indic) digits
+    "علی ٣",            # Arabic-Indic digit
+    "  99  ",           # digits wrapped in spaces
+])
+def test_register_name_with_digits_rejected(client, name):
+    r = client.post("/auth/register", json={"full_name": name, "email": "digits@example.com", "password": PASSWORD})
+    assert r.status_code == 422
+    assert "full_name" in r.json()["error"]["fields"]
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM users")).scalar_one() == 0
+
+
+@pytest.mark.parametrize("name", ["O'Brien-Khan", "Muhammad A. Khan", "Zainab (Zee)", "Li"])
+def test_register_name_symbols_without_digits_accepted(client, name):
+    r = client.post("/auth/register", json={"full_name": name, "email": "sym@example.com", "password": PASSWORD})
+    assert r.status_code == 201 and r.json()["user"]["full_name"] == name
+
+
 def test_unicode_name_kept(client):
     r = client.post("/auth/register", json={"full_name": "عائشہ خان", "email": "urdu@example.com", "password": PASSWORD})
     assert r.status_code == 201 and r.json()["user"]["full_name"] == "عائشہ خان"

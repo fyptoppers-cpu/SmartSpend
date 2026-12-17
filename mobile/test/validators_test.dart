@@ -4,6 +4,22 @@ import 'package:smartspend_mobile/core/models.dart';
 import 'package:smartspend_mobile/core/validators.dart';
 
 void main() {
+  group('name (2–100 chars, D25: no digits)', () {
+    test('valid', () => expect(validateName('Ayesha Khan'), isNull));
+    test('Urdu letters', () => expect(validateName('عائشہ خان'), isNull));
+    test('symbols allowed', () => expect(validateName("O'Brien-Khan"), isNull));
+    test('initial with dot', () => expect(validateName('Muhammad A. Khan'), isNull));
+    test('2 chars ok', () => expect(validateName('Li'), isNull));
+    test('1 char', () => expect(validateName('A'), isNotNull));
+    test('only spaces', () => expect(validateName('   '), isNotNull));
+    test('101 chars', () => expect(validateName('A' * 101), isNotNull));
+    test('only digits', () => expect(validateName('12345'), 'Name cannot contain numbers'));
+    test('trailing digit', () => expect(validateName('Ali Raza 2'), isNotNull));
+    test('leading digit', () => expect(validateName('4li Raza'), isNotNull));
+    test('Urdu digits', () => expect(validateName('علی رضا ۱۲'), isNotNull));
+    test('Arabic-Indic digit', () => expect(validateName('علی ٣'), isNotNull));
+  });
+
   group('password (D7: 8–72 bytes, letter + digit)', () {
     test('valid', () => expect(validateNewPassword('Wallet2026'), isNull));
     test('7 chars', () => expect(validateNewPassword('Abc1234'), isNotNull));

@@ -7,8 +7,12 @@ String? validateName(String? v) {
   final s = (v ?? '').trim();
   if (s.length < 2) return 'Enter your full name';
   if (s.length > 100) return 'At most 100 characters';
+  if (_digit.hasMatch(s)) return 'Name cannot contain numbers';
   return null;
 }
+
+/// D25: any decimal digit in any script (0-9, Urdu ۰-۹, Arabic ٠-٩), same as the backend.
+final _digit = RegExp(r'\p{Nd}', unicode: true);
 
 final _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 

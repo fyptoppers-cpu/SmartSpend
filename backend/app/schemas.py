@@ -52,7 +52,11 @@ class RegisterIn(In):
     @field_validator("full_name", mode="before")
     @classmethod
     def _name(cls, v):
-        return clean_text(v, "Full name", 2, 100)
+        name = clean_text(v, "Full name", 2, 100)
+        # D25: no digits in any script (0-9, Urdu ۰-۹, Arabic ٠-٩); symbols are still allowed
+        if any(unicodedata.category(ch) == "Nd" for ch in name):
+            raise ValueError("Full name cannot contain numbers")
+        return name
 
     @field_validator("email", mode="before")
     @classmethod
